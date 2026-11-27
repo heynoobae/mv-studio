@@ -5,6 +5,7 @@ Both **Antigravity** and **Gemini Desktop** (via Linked Folder) work directly on
 
 ## Directory Layout
 - `engine/`: Shared studio runtime (`studio.html`, `studio-core.js`, `serve.mjs`, `render.mjs`, `check.mjs`, `new-project.mjs`). Avoid modifying `engine/` during per-song chapter work unless fixing a shared bug.
+- `VISUAL_CRAFT_GUIDE.md`: Shared cinematography, framing, motion, character-rig, and transition craft rules (distilled from `Demo.mp4`). Always apply these principles when storyboarding and animating.
 - `projects/_template/`: Reusable starter template for new songs.
 - `projects/<slug>/`: Individual MV projects (`config.js`, `lyrics.js`, `shared.js`, `STORYBOARD.md`, `ANIMATION_GUIDE.md`, `HANDOFF.md`, `ch/ch01.js` ...).
 

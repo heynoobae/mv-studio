@@ -1,6 +1,7 @@
 # Animation Guide (Deterministic p5.js + p5.brush)
 
 Every chapter file (`ch/chXX.js`) exports `export function draw(ctx)`.
+Also follow root `VISUAL_CRAFT_GUIDE.md` for framing, camera motion, expressions, parallax, and transitions.
 
 ## Golden Rules
 1. **Pure function of time (`ctx.t`, `ctx.localT`, `ctx.progress`)**:
