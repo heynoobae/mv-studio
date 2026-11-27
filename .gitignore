@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.mp4
+*.mov
+*.flac
+*.wav
+*.mp3
+*.m4a
+projects/*/.previews/
+projects/*/frames/
+projects/*/output/
