@@ -3,18 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Reusable deterministic p5.js + p5.brush MV studio with local MCP server for Gemini Desktop",
+  "description": "Reusable deterministic p5.js + p5.brush MV studio for Antigravity and Gemini Desktop",
   "scripts": {
     "dev": "node engine/serve.mjs",
     "new": "node engine/new-project.mjs",
-    "render": "node engine/render.mjs",
-    "mcp": "node mcp/server.mjs"
+    "check": "node engine/check.mjs",
+    "render": "node engine/render.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.1",
     "p5": "^1.11.3",
     "p5.brush": "^1.1.4",
-    "puppeteer": "^24.0.0",
-    "zod": "^3.24.2"
+    "puppeteer": "^24.0.0"
   }
 }

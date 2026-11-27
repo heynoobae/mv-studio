@@ -15,4 +15,4 @@ Every chapter file (`ch/chXX.js`) exports `export function draw(ctx)`.
    - Reserve `brush.fill(...)` + `brush.bleed(...)` for **large painterly washes** (3–8 per frame). For many small particles, stars, or petals, use lightweight `p.circle` / `p.ellipse` or ink strokes (`brush.set('HB', ...)`) so headless rendering stays fast.
    - Keep polygon vertex counts moderate for smooth rendering speed.
 4. **Visual Verification Loop**:
-   - After editing a chapter, call MCP `render_preview(project, t)` at key timestamps (start, mid, climax, end of chapter) and inspect the rendered PNG before moving on.
+   - After editing a chapter, run `npm run check -- <slug>` and render key timestamps (`npm run render -- --project <slug> --preview-t <sec>`) or preview live in `npm run dev -- <slug>` before moving on.
