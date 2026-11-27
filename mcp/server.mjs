@@ -341,5 +341,40 @@ server.tool(
   }
 );
 
+// 13. get_project_context
+server.tool(
+  'get_project_context',
+  'One-shot session resume bundle: returns HANDOFF.md, config.js, git branch/status/recent commits, and project file list so a new session can resume with zero context loss.',
+  {
+    project: z.string().describe('Project folder name under projects/, e.g. "zhiwo" or "_template"'),
+  },
+  async ({ project }) => {
+    const projectDir = resolveSafe(path.join('projects', project));
+    if (!fs.existsSync(projectDir)) {
+      return { content: [{ type: 'text', text: `Project not found: ${project}` }], isError: true };
+    }
+    const readIfExists = (rel) => {
+      const full = path.join(projectDir, rel);
+      return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '(not created yet)';
+    };
+    const branch = runGit(['rev-parse', '--abbrev-ref', 'HEAD']);
+    const status = runGit(['status', '--short']) || '(clean)';
+    const log = runGit(['log', '-5', '--oneline', '--decorate']) || '(no commits)';
+    const files = walkFiles(projectDir, ROOT);
+
+    const bundle = [
+      `=== PROJECT CONTEXT: ${project} ===`,
+      `Git Branch: ${branch}`,
+      `Git Status:\n${status}`,
+      `Recent Commits:\n${log}`,
+      `Project Files:\n${files.join('\n')}`,
+      `\n--- HANDOFF.md ---\n${readIfExists('HANDOFF.md')}`,
+      `\n--- config.js ---\n${readIfExists('config.js')}`,
+    ].join('\n\n');
+
+    return { content: [{ type: 'text', text: bundle }] };
+  }
+);
+
 const transport = new StdioServerTransport();
 await server.connect(transport);

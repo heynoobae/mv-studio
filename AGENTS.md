@@ -24,3 +24,10 @@ Both **Antigravity** and **Gemini Desktop** work on the **same local workspace**
    - Before major edits in Gemini Desktop, create/switch to a working branch via `git_branch` (e.g. `feat/<slug>-ch03`).
    - Commit clean milestones with `git_commit` after visual verification passes.
    - Never commit audio/video binaries (`*.mp3`, `*.flac`, `*.mp4`) or `.previews/` / `frames/`.
+5. **Session Continuity & Handoff (Zero Context Loss)**:
+   - **On every new session / after context compaction**: NEVER rely on chat memory. Immediately call `get_project_context(project)` (or read `projects/<slug>/HANDOFF.md`, `STORYBOARD.md`, and `ANIMATION_GUIDE.md`) before making edits.
+   - **Before every commit or session switch**: Update `projects/<slug>/HANDOFF.md` with:
+     - Updated chapter status table (`pending` / `in_progress` / `verified`) & verified preview timestamps;
+     - Any newly locked visual/technical decisions (so future sessions stay visually consistent);
+     - Any bugs/lessons learned;
+     - Exact "Next Immediate Action" for the next session.

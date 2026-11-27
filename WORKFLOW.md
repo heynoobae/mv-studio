@@ -33,6 +33,21 @@
 - 文件操作：`list_files`、`read_file`、`write_file`、`edit_file`、`search_text`
 - Git 安全操作：`git_status`、`git_diff`、`git_log`、`git_branch`、`git_commit`
 - 质量校验与视觉自检：**`check_project`**（语法/配置检查）、**`render_preview`**（渲染指定时间点 `t` 的截图并直接发回给 Gemini 肉眼检查！）
+- 一键跨会话接续：**`get_project_context`**（打包返回 `HANDOFF.md`、`config.js`、Git 状态/最近提交和文件列表，新会话 1 秒恢复上下文）
+
+---
+
+## 一点五、防上下文爆掉 & 无缝切会话机制
+
+做长 MV 最怕聊太长上下文爆掉、会话崩掉，或者在 Antigravity 和 Gemini 之间来回切时丢设定。这套工作流用**文件落盘 + 一键恢复**来彻底解决：
+
+1. **每个项目内置一份动态接续档 `projects/<slug>/HANDOFF.md`**：
+   - 记录当前分支、各章节完成状态表、已敲定的视觉/配色/构图铁律、踩过的坑、以及下一棒的精确待办。
+2. **每完成 1~2 个章节就强制落盘（Checkpoint）**：
+   - 让 AI 更新 `HANDOFF.md` + `git_commit`；
+   - **主动开新会话**（不要硬撑超长对话！每 1~2 章开一次新对话既省额度又保持模型智商在线）。
+3. **新会话“一句话无缝接续”提示词**：
+   > 「请调用 `get_project_context("<slug>")` 恢复项目状态，并阅读 `AGENTS.md` 与 `projects/<slug>/STORYBOARD.md`。按照 `HANDOFF.md` 里的 Next Immediate Action 继续推进下一章，完成后先 `check_project` + `render_preview` 视觉自检，再更新 `HANDOFF.md` 并 `git_commit`。」
 
 ---
 
