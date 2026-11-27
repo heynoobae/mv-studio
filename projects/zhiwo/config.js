@@ -1,7 +1,6 @@
 export const config = {
   title: '知我',
   artist: '国风堂 / 哦漏',
-  // Path relative to workspace root (starts with /)
   audio: '/知我/国风堂,哦漏 - 知我.mp3',
   width: 1920,
   height: 1080,
@@ -9,36 +8,91 @@ export const config = {
   boilFps: 8,
   duration: 277.4,
   seed: 20191008,
-  background: '#162038',
-  lyricFont: 'Songti SC, Hiragino Mincho ProN, Noto Serif SC, PingFang SC, serif',
+  background: '#f2ede3',
+  lyricFont: 'ZhiwoPoem, ZhiwoBrush, Songti SC, serif',
+  fonts: [
+    { family: 'ZhiwoBrush', url: 'assets/fonts/MaShanZheng-Regular.ttf' },
+    { family: 'ZhiwoPoem', url: 'assets/fonts/ZhiMangXing-Regular.ttf' },
+  ],
+  assets: {
+    qinStand: 'assets/chars/qin_stand.png',
+  },
+  // Default core ink-wash palette (clean Xuan paper, zero murky beige/sage!)
   palette: {
-    paper: '#f4ede1',       // 仿古暖宣纸底
-    ink: '#1e1b18',         // 深松烟墨描边（2.5~4px 清晰手绘轮廓）
-    nightSky: '#162038',    // 深靛星河夜空
-    starlight: '#e8f1ff',   // 碎银星辉
-    jadeDark: '#2f6b64',    // 宋画石青深山
-    jadeLight: '#5fa399',   // 宋画石绿远岫
-    amber: '#f2b14d',       // 温酒/提灯暖金
-    goldString: '#f5c76b',  // 七弦流光 & 剑气金芒
-    begonia: '#d94b54',     // 海棠绯红
-    cinnabar: '#c4342d',    // 朱砂落款印章 & 断弦火花
-    mist: '#94a7ba',        // 黎明薄雾霜蓝
-    ash: '#262930',         // 孤冢冷墨灰
-    snow: '#eeece7',        // 落花/残霜素白
-    robeWhite: '#f5f2ea',   // 佩剑琴侠素袍
-    robeTeal: '#3f7674',    // 佩剑琴侠青衫滚边
-    strawCloak: '#9e8259',  // 蓑衣剑客斗笠蓑衣暖褐
+    paper: '#f8f5ef',
+    silkBase: '#e8e5df',
+    silkShadow: '#d8d6d0',
+    mistSage: '#8e9094',
+    jadeLight: '#6489ba',
+    jadeDark: '#264470',
+    cliffSlate: '#2b2d30',
+    ink: '#1f2022',
+    nightSky: '#1b2b44',
+    nightSkyLow: '#345482',
+    starlight: '#ffffff',
+    amber: '#f0b954',
+    goldString: '#f5c768',
+    godRayGold: '#fff4d4',
+    flameOrange: '#e06938',
+    begonia: '#cf3834',
+    cinnabar: '#b8322e',
+    crimsonDark: '#8c2220',
+    mist: '#d9e3f2',
+    ash: '#3b3c3f',
+    snow: '#f9f9fb',
+  },
+  // Locked Gate 1 Three-Mood Emotional Color-Collision Palettes (按剧情情绪联动!)
+  moods: {
+    // 1. 黑白水墨 × 朱砂红碰撞 (Ch01 序幕 / Ch07后段孤冢 / Ch08 绝弦 / Ch09 极静残梦)
+    bwr: {
+      skyTop: '#f8f5ef', skyBot: '#e8e5df', skyWash: '#c9c8c4', skyWashOp: 26,
+      collisionWash: null, collisionOp: 0,
+      moonHaloOp: 46, rayHex: '#fff8e2', rayAlpha: 38,
+      mtnFar: '#8e9094', mtnFarOp: 56, mtnNear: '#2b2d30', mtnNearOp: 78,
+      riverWash: '#b6b8ba', riverWashOp: 38,
+      cloudFill: '#f6f3ed', cloudShadow: '#d8d6d0', cloudLine: '#4a4c50',
+      stringHex: '#e0a94c', inkHex: '#1f2022', boatWash: '#3b3b3d',
+      charTint: '#faf8f2', petalHex: '#c93430', sealHex: '#b8322e',
+      wordColor1: '#1e1f22', wordColor2: '#a82c28', wordColor3: '#4a4c50',
+      wordWash1: '#d2d2ce', wordWash2: '#ecc4be',
+    },
+    // 2. 清冽青花靛蓝 × 朱砂赤金碰撞 (Ch02 初遇 / Ch03 高山流水 / Ch05 剑舞星河 / Ch10 史诗尾声)
+    indigo: {
+      skyTop: '#f3f5fa', skyBot: '#d9e3f2', skyWash: '#6e94c4', skyWashOp: 34,
+      collisionWash: '#3c67a3', collisionOp: 42,
+      moonHaloOp: 58, rayHex: '#fff0c4', rayAlpha: 44,
+      mtnFar: '#6489ba', mtnFarOp: 62, mtnNear: '#264470', mtnNearOp: 82,
+      riverWash: '#84a6d1', riverWashOp: 44,
+      cloudFill: '#f4f6fb', cloudShadow: '#c7d5ea', cloudLine: '#385782',
+      stringHex: '#f0b954', inkHex: '#1b2b44', boatWash: '#334663',
+      charTint: '#f7f9ff', petalHex: '#d43d38', sealHex: '#bd332e',
+      wordColor1: '#1b3152', wordColor2: '#b3322d', wordColor3: '#345482',
+      wordWash1: '#bed2ec', wordWash2: '#f5d49a',
+    },
+    // 3. 苍劲浓墨 × 炽霞红金碰撞 (Ch04 温酒知音 / Ch06 海棠别约 / Ch07前段海棠烂漫)
+    crimson_glow: {
+      skyTop: '#f9f1e6', skyBot: '#eadad0', skyWash: '#e0a98d', skyWashOp: 34,
+      collisionWash: '#d45a4a', collisionOp: 54,
+      moonHaloOp: 66, rayHex: '#ffecc2', rayAlpha: 48,
+      mtnFar: '#6b6466', mtnFarOp: 58, mtnNear: '#292629', mtnNearOp: 82,
+      riverWash: '#9e8f8c', riverWashOp: 42,
+      cloudFill: '#f8efe4', cloudShadow: '#dcc6b8', cloudLine: '#4c3e3c',
+      stringHex: '#f5c258', inkHex: '#211d1e', boatWash: '#3d3332',
+      charTint: '#fff7ed', petalHex: '#c72c2a', sealHex: '#ad2a26',
+      wordColor1: '#231e1f', wordColor2: '#a62824', wordColor3: '#524342',
+      wordWash1: '#e6c5b8', wordWash2: '#f5cb8c',
+    },
   },
   chapters: [
-    { id: 'ch01', name: '01 序幕 · 星河孤舟', file: 'ch01.js', start: 0, end: 33 },
-    { id: 'ch02', name: '02 初遇 · 夜江长歌', file: 'ch02.js', start: 33, end: 56 },
-    { id: 'ch03', name: '03 知音 · 琴剑初鸣', file: 'ch03.js', start: 56, end: 78 },
-    { id: 'ch04', name: '04 叹世 · 明月温酒', file: 'ch04.js', start: 78, end: 101 },
-    { id: 'ch05', name: '05 间奏 · 剑舞星河', file: 'ch05.js', start: 101, end: 124 },
-    { id: 'ch06', name: '06 别约 · 换信海棠', file: 'ch06.js', start: 124, end: 147 },
-    { id: 'ch07', name: '07 赴约 · 孤冢残剑', file: 'ch07.js', start: 147, end: 182 },
-    { id: 'ch08', name: '08 绝弦 · 碎琴断悲心', file: 'ch08.js', start: 182, end: 206 },
-    { id: 'ch09', name: '09 残梦 · 霜月告别', file: 'ch09.js', start: 206, end: 229 },
-    { id: 'ch10', name: '10 尾声 · 执剑入星河', file: 'ch10.js', start: 229, end: 277.4 },
+    { id: 'ch01', name: '01 序幕 · 星河孤舟', file: 'ch01.js', start: 0, end: 33, mood: 'bwr' },
+    { id: 'ch02', name: '02 初遇 · 夜江长歌', file: 'ch02.js', start: 33, end: 56, mood: 'indigo' },
+    { id: 'ch03', name: '03 知音 · 琴剑初鸣', file: 'ch03.js', start: 56, end: 78, mood: 'indigo' },
+    { id: 'ch04', name: '04 叹世 · 明月温酒', file: 'ch04.js', start: 78, end: 101, mood: 'crimson_glow' },
+    { id: 'ch05', name: '05 间奏 · 剑舞星河', file: 'ch05.js', start: 101, end: 124, mood: 'indigo' },
+    { id: 'ch06', name: '06 别约 · 换信海棠', file: 'ch06.js', start: 124, end: 147, mood: 'crimson_glow' },
+    { id: 'ch07', name: '07 赴约 · 孤冢残剑', file: 'ch07.js', start: 147, end: 182, mood: 'bwr' },
+    { id: 'ch08', name: '08 绝弦 · 碎琴断悲心', file: 'ch08.js', start: 182, end: 206, mood: 'bwr' },
+    { id: 'ch09', name: '09 残梦 · 霜月告别', file: 'ch09.js', start: 206, end: 229, mood: 'bwr' },
+    { id: 'ch10', name: '10 尾声 · 执剑入星河', file: 'ch10.js', start: 229, end: 277.4, mood: 'indigo' },
   ],
 };

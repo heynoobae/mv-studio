@@ -9,3 +9,4 @@ node_modules/
 projects/*/.previews/
 projects/*/frames/
 projects/*/output/
+projects/*/assets/raw/

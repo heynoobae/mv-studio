@@ -169,7 +169,35 @@ async function boot() {
     scrubber.max = String(config.duration);
     scrubber.value = String(currentT);
 
+    // Preload any custom fonts declared in config.fonts before creating canvas
+    if (Array.isArray(config.fonts) && config.fonts.length > 0 && typeof FontFace !== 'undefined') {
+      await Promise.all(
+        config.fonts.map(async (f) => {
+          try {
+            const url = f.url.startsWith('/') ? f.url : `${base}/${f.url}`;
+            const face = new FontFace(f.family, `url("${encodeURI(url)}")`);
+            const loaded = await face.load();
+            document.fonts.add(loaded);
+          } catch (err) {
+            console.warn(`Failed to load font ${f.family}:`, err);
+          }
+        })
+      );
+      await document.fonts.ready;
+    }
+
     const sketch = (p) => {
+      const assets = {};
+      p.preload = () => {
+        if (config.assets && typeof config.assets === 'object') {
+          for (const [key, url] of Object.entries(config.assets)) {
+            if (!url) continue;
+            const src = url.startsWith('/') ? url : `${base}/${url}`;
+            assets[key] = p.loadImage(encodeURI(src));
+          }
+        }
+      };
+
       p.setup = () => {
         const cnv = p.createCanvas(config.width, config.height, p.WEBGL);
         cnv.parent('stage-wrap');
@@ -236,6 +264,7 @@ async function boot() {
             chapterIndex: index,
             lyric,
             shared,
+            assets,
             utils,
           };
 
