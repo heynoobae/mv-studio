@@ -9,7 +9,12 @@
 打开 **Gemini.app → 设置 → 任务**：
 1. 打开 **「使用任务模式委托工作」**（推荐同时打开「让此 Mac 保持唤醒状态以运行任务」）；
 2. 在 **「关联的文件夹」** 中添加 `/Users/heynoobae/Desktop/Video`；
-3. 在 **「用量限额」** 中建议关闭「自动选择模型」，并在任务输入框右下角手动锁定 **`Neon`** 以保证画面与代码质量。
+3. 在 **「用量限额」** 中关闭「自动选择模型」，并在任务输入框右下角手动锁定 **`4 Neon`**；
+4. 在 **「自定义 → 连接器 → 关联应用 → + 自定义 → 本地 MCP」** 中添加精简版 `mv-studio` MCP：
+   - **Name**：`mv-studio`
+   - **说明**：`MV Studio 视觉渲染自检、语法校验与 Git 工具`
+   - **命令**：`/opt/homebrew/bin/node /Users/heynoobae/Desktop/Video/mcp/server.mjs`
+   - **Allow full file access**：**勾选**（因为 Puppeteer 需要读取 `~/.cache/puppeteer` 里的无头 Chrome）
 
 ---
 

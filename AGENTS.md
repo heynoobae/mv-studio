@@ -19,10 +19,8 @@ Both **Antigravity** and **Gemini Desktop** (via Linked Folder) work directly on
 3. **Performance & Watercolor Balance**:
    - Reserve `brush.fill(...)` + `brush.bleed(...)` for 3–8 large painterly washes per frame. Use lightweight `p5` shapes or ink strokes (`brush.set('HB', ...)`) for small particles, rain, petals, or stars.
 4. **Verify Every Chapter**:
-   - If terminal access is available, run:
-     1. `npm run check -- <slug>` to catch syntax/config errors.
-     2. `npm run render -- --project <slug> --preview-t <sec>` at key timestamps (start, mid, climax, end) and inspect the PNG in `projects/<slug>/.previews/`.
-   - Otherwise, ask the user to preview via `npm run dev -- <slug>` or share preview screenshots for visual polish.
+   - In **Gemini Desktop** (with `mv-studio` MCP): call `check_project(project)` and `render_preview(project, t)` at key timestamps (start, mid, climax, end) and **visually inspect the returned PNG** before moving on.
+   - In **Antigravity / terminal**: run `npm run check -- <slug>` and `npm run render -- --project <slug> --preview-t <sec>` and inspect the PNG in `projects/<slug>/.previews/`.
 5. **Git Hygiene**:
    - Commit clean milestones after visual verification passes.
    - Never commit audio/video binaries (`*.mp3`, `*.flac`, `*.mp4`) or `.previews/` / `frames/` / `output/`.
