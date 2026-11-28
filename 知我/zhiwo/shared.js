@@ -691,6 +691,42 @@ export function drawCharSprite(ctx, assetKey, {
   return true;
 }
 
+// Multi-frame smooth sprite sequence driver (supports cross-fade blending & deterministic frame cycling)
+export function drawCharSpriteSeq(ctx, assetKeys, {
+  frameIndex = null,
+  fps = 4,
+  blend = true,
+  ...spriteOpts
+} = {}) {
+  const keys = (assetKeys || []).filter((k) => {
+    const img = ctx.assets?.[k];
+    return Boolean(img && img.width && img.height);
+  });
+  if (keys.length === 0) return false;
+  if (keys.length === 1) return drawCharSprite(ctx, keys[0], spriteOpts);
+
+  const rawIdx = frameIndex !== null && frameIndex !== undefined
+    ? Math.max(0, frameIndex)
+    : ((ctx.t || 0) * fps) % keys.length;
+  const i0 = Math.floor(rawIdx) % keys.length;
+  const i1 = (i0 + 1) % keys.length;
+  const frac = rawIdx - Math.floor(rawIdx);
+  const baseAlpha = spriteOpts.alpha !== undefined ? spriteOpts.alpha : 255;
+
+  if (!blend || frac < 0.02 || i0 === i1) {
+    return drawCharSprite(ctx, keys[i0], spriteOpts);
+  }
+  if (frac > 0.98) {
+    return drawCharSprite(ctx, keys[i1], spriteOpts);
+  }
+
+  const a0 = Math.round(baseAlpha * (1 - frac));
+  const a1 = Math.round(baseAlpha * frac);
+  const ok0 = drawCharSprite(ctx, keys[i0], { ...spriteOpts, alpha: a0 });
+  const ok1 = drawCharSprite(ctx, keys[i1], { ...spriteOpts, alpha: a1, rimGlowHex: null });
+  return ok0 || ok1;
+}
+
 // THE UNIFIER: Subtle vintage silk-film glaze + soft sepia vignette + organic paper grain
 // Ensures every character sprite, brush stroke, cloud, and effect breathes ONE unified atmosphere!
 export function applySilkFilmGrade(ctx, { glazeAlpha = 22, vignetteAlpha = 52, grainCount = 140 } = {}) {

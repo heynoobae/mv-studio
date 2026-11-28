@@ -16,6 +16,14 @@ export const config = {
   ],
   assets: {
     qinStand: 'assets/chars/qin_stand.png',
+    ch01SwordHilt: 'assets/chars/ch01_sword_hilt_begonia.png',
+    ch01HandPluck1: 'assets/chars/ch01_hand_pluck_01.png',
+    ch01HandPluck2: 'assets/chars/ch01_hand_pluck_02.png',
+    ch01QinCliff1: 'assets/chars/ch01_qin_cliff_01.png',
+    ch01QinCliff2: 'assets/chars/ch01_qin_cliff_02.png',
+    ch01QinPlay1: 'assets/chars/ch01_qin_play_01.png',
+    ch01QinPlay2: 'assets/chars/ch01_qin_play_02.png',
+    ch02RaincoatLantern: 'assets/chars/ch02_raincoat_lantern.png',
   },
   // Default core ink-wash palette (clean Xuan paper, zero murky beige/sage!)
   palette: {
