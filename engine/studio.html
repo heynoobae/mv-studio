@@ -15,27 +15,27 @@
       overflow: hidden;
     }
     body.render-mode #hud { display: none !important; }
-    body.render-mode #stage-wrap { padding: 0; }
+    body.render-mode #stage-wrap { height: 100vh; padding: 0; }
     #stage-wrap {
       width: 100vw;
-      height: 100vh;
+      height: calc(100vh - 56px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-bottom: 56px;
+      padding: 12px;
     }
     #stage-wrap canvas {
       display: block;
       max-width: 100%;
       max-height: 100%;
-      width: auto !important;
-      height: auto !important;
       box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
     }
     body.render-mode #stage-wrap canvas {
       box-shadow: none;
       max-width: none;
       max-height: none;
+      width: auto !important;
+      height: auto !important;
     }
     #hud {
       position: fixed;
@@ -47,27 +47,31 @@
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 0 16px;
       z-index: 100;
       font-size: 13px;
     }
-    #hud button {
+    #hud button,
+    #hud select {
       background: #2b2d36;
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
     }
-    #hud button:hover { background: #3b3e4c; }
+    #hud button:hover,
+    #hud select:hover { background: #3b3e4c; }
     #scrubber { flex: 1; accent-color: #e8b86d; cursor: pointer; }
     #meta {
-      min-width: 240px;
+      min-width: 280px;
       text-align: right;
       font-variant-numeric: tabular-nums;
       color: #ccc;
+      font-size: 12px;
+      white-space: nowrap;
     }
     #error-banner {
       position: fixed;
@@ -95,6 +99,12 @@
     <button id="btn-play">▶ Play</button>
     <button id="btn-prev">-1s</button>
     <button id="btn-next">+1s</button>
+    <select id="res-select" title="Preview Resolution (Offline render is always Full HD)"></select>
+    <select id="fps-select" title="Live Preview FPS Cap">
+      <option value="24">24 fps</option>
+      <option value="16">16 fps</option>
+      <option value="12">12 fps</option>
+    </select>
     <input id="scrubber" type="range" min="0" max="60" step="0.01" value="0" />
     <div id="meta">Loading...</div>
   </div>

@@ -6,7 +6,7 @@ node_modules/
 *.wav
 *.mp3
 *.m4a
-projects/*/.previews/
-projects/*/frames/
-projects/*/output/
-projects/*/assets/raw/
+**/.previews/
+**/frames/
+**/output/
+**/assets/raw/

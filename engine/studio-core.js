@@ -6,6 +6,8 @@ const RENDER_MODE = params.get('render') === '1';
 const INIT_T = Number(params.get('t') || 0);
 const OVERRIDE_W = Number(params.get('w') || 0);
 const OVERRIDE_H = Number(params.get('h') || 0);
+const OVERRIDE_FPS = Number(params.get('fps') || 0);
+const DEFAULT_DEV_PREVIEW_WIDTH = 960;
 
 if (RENDER_MODE) {
   document.body.classList.add('render-mode');
@@ -134,8 +136,28 @@ async function boot() {
       background: '#f5efe6',
       ...configMod.config,
     };
-    if (OVERRIDE_W > 0) config.width = OVERRIDE_W;
-    if (OVERRIDE_H > 0) config.height = OVERRIDE_H;
+    const nativeW = config.width;
+    const nativeH = config.height;
+    config.nativeWidth = nativeW;
+    config.nativeHeight = nativeH;
+
+    if (RENDER_MODE) {
+      // Offline headless render ALWAYS uses full config resolution (or explicit --width/--height)
+      if (OVERRIDE_W > 0) config.width = OVERRIDE_W;
+      if (OVERRIDE_H > 0) config.height = OVERRIDE_H;
+    } else if (OVERRIDE_W > 0 && OVERRIDE_H > 0) {
+      config.width = OVERRIDE_W;
+      config.height = OVERRIDE_H;
+    } else if (OVERRIDE_W > 0) {
+      config.width = OVERRIDE_W;
+      config.height = Math.max(2, Math.round((OVERRIDE_W * nativeH) / nativeW));
+    } else if (nativeW > DEFAULT_DEV_PREVIEW_WIDTH) {
+      // Lightweight default interactive preview resolution (e.g., 960x540 for 1920x1080)
+      config.width = DEFAULT_DEV_PREVIEW_WIDTH;
+      config.height = Math.max(2, Math.round((DEFAULT_DEV_PREVIEW_WIDTH * nativeH) / nativeW));
+    }
+
+    let previewFps = OVERRIDE_FPS > 0 ? OVERRIDE_FPS : Math.min(config.fps || 24, 24);
 
     const lyrics = lyricsMod.lyrics || [];
     const shared = sharedMod;
@@ -159,15 +181,78 @@ async function boot() {
     let currentT = INIT_T;
     let isPlaying = false;
     let lastPerf = performance.now();
+    let lastRenderPerf = 0;
+    let lastRenderedSlot = -1;
+    let avgRenderMs = 0;
+    let measuredFps = 0;
+    let fpsFrames = 0;
+    let fpsWindowStart = performance.now();
+    let scrubPending = false;
 
+    const stageWrap = document.getElementById('stage-wrap');
     const scrubber = document.getElementById('scrubber');
     const metaEl = document.getElementById('meta');
     const btnPlay = document.getElementById('btn-play');
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
+    const resSelect = document.getElementById('res-select');
+    const fpsSelect = document.getElementById('fps-select');
 
     scrubber.max = String(config.duration);
     scrubber.value = String(currentT);
+
+    // Populate interactive HUD resolution & FPS selectors
+    if (!RENDER_MODE && resSelect) {
+      const presets = [
+        { label: 'Fast', w: Math.min(nativeW, 640) },
+        { label: 'Preview', w: Math.min(nativeW, 960) },
+        { label: 'HD', w: Math.min(nativeW, 1280) },
+        { label: 'Full', w: nativeW },
+      ];
+      const seen = new Set();
+      for (const preset of presets) {
+        if (seen.has(preset.w)) continue;
+        seen.add(preset.w);
+        const h = Math.max(2, Math.round((preset.w * nativeH) / nativeW));
+        const opt = document.createElement('option');
+        opt.value = `${preset.w}x${h}`;
+        opt.textContent = `${preset.w}×${h} (${preset.label})`;
+        if (preset.w === config.width && h === config.height) opt.selected = true;
+        resSelect.appendChild(opt);
+      }
+      if (!seen.has(config.width)) {
+        const opt = document.createElement('option');
+        opt.value = `${config.width}x${config.height}`;
+        opt.textContent = `${config.width}×${config.height} (Custom)`;
+        opt.selected = true;
+        resSelect.appendChild(opt);
+      }
+      resSelect.onchange = () => {
+        const [rw, rh] = resSelect.value.split('x').map(Number);
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('w', String(rw));
+        nextUrl.searchParams.set('h', String(rh));
+        nextUrl.searchParams.set('t', currentT.toFixed(2));
+        nextUrl.searchParams.set('fps', String(previewFps));
+        window.location.href = nextUrl.toString();
+      };
+    }
+
+    if (!RENDER_MODE && fpsSelect) {
+      if (![...fpsSelect.options].some((o) => Number(o.value) === previewFps)) {
+        const opt = document.createElement('option');
+        opt.value = String(previewFps);
+        opt.textContent = `${previewFps} fps`;
+        fpsSelect.appendChild(opt);
+      }
+      fpsSelect.value = String(previewFps);
+      fpsSelect.onchange = () => {
+        previewFps = Math.max(1, Number(fpsSelect.value) || 24);
+        lastRenderedSlot = -1;
+        fpsFrames = 0;
+        fpsWindowStart = performance.now();
+      };
+    }
 
     // Preload any custom fonts declared in config.fonts before creating canvas
     if (Array.isArray(config.fonts) && config.fonts.length > 0 && typeof FontFace !== 'undefined') {
@@ -204,6 +289,18 @@ async function boot() {
         p.pixelDensity(1);
         p.noLoop();
 
+        if (!RENDER_MODE) {
+          const fitCanvas = () => {
+            const availW = Math.max(160, (stageWrap?.clientWidth || window.innerWidth) - 24);
+            const availH = Math.max(90, (stageWrap?.clientHeight || window.innerHeight - 56) - 24);
+            const scale = Math.min(availW / config.width, availH / config.height);
+            cnv.elt.style.width = `${Math.round(config.width * scale)}px`;
+            cnv.elt.style.height = `${Math.round(config.height * scale)}px`;
+          };
+          fitCanvas();
+          window.addEventListener('resize', fitCanvas);
+        }
+
         if (window.brush) {
           window.brush.instance(p);
           window.brush.load();
@@ -227,8 +324,18 @@ async function boot() {
         }
       };
 
+      function updateMetaHud(t, ch) {
+        if (RENDER_MODE) return;
+        scrubber.value = String(t.toFixed(2));
+        const perfStr = avgRenderMs > 0
+          ? ` | ${config.width}×${config.height} · ${isPlaying ? measuredFps : previewFps}fps (${Math.round(avgRenderMs)}ms)`
+          : ` | ${config.width}×${config.height}`;
+        metaEl.textContent = `${ch ? ch.name : '-'} | ${t.toFixed(2)}s / ${config.duration.toFixed(1)}s${perfStr}`;
+      }
+
       function renderAtTime(p, t) {
         try {
+          const t0 = performance.now();
           // Deterministic seeds for both p5 and p5.brush
           const frameIndex = Math.round(t * config.fps);
           const seed = (config.seed || 2026) + Math.floor(t * (config.boilFps || 8));
@@ -259,6 +366,7 @@ async function boot() {
             frameIndex,
             width: config.width,
             height: config.height,
+            isPreview: !RENDER_MODE,
             config,
             chapter: ch,
             chapterIndex: index,
@@ -282,15 +390,23 @@ async function boot() {
           }
 
           if (!RENDER_MODE) {
-            scrubber.value = String(t.toFixed(2));
-            metaEl.textContent = `${ch ? ch.name : '-'} | ${t.toFixed(2)}s / ${config.duration.toFixed(1)}s`;
+            const elapsed = performance.now() - t0;
+            avgRenderMs = avgRenderMs === 0 ? elapsed : avgRenderMs * 0.8 + elapsed * 0.2;
+            fpsFrames++;
+            const now = performance.now();
+            if (now - fpsWindowStart >= 500) {
+              measuredFps = Math.round((fpsFrames * 1000) / (now - fpsWindowStart));
+              fpsFrames = 0;
+              fpsWindowStart = now;
+            }
+            updateMetaHud(t, ch);
           }
         } catch (err) {
           showError(err);
         }
       }
 
-      // Interactive playback loop (only when not in headless render mode)
+      // Interactive playback loop throttled to target previewFps (default 24fps)
       function tick(now) {
         if (isPlaying) {
           const dt = (now - lastPerf) / 1000;
@@ -305,8 +421,20 @@ async function boot() {
             isPlaying = false;
             btnPlay.textContent = '▶ Play';
             if (audioEl.src) audioEl.pause();
+            lastRenderedSlot = -1;
+            renderAtTime(p, currentT);
+          } else {
+            const minFrameMs = 1000 / Math.max(1, previewFps);
+            const slot = Math.floor(currentT * previewFps);
+            if (slot !== lastRenderedSlot && now - lastRenderPerf >= minFrameMs * 0.85) {
+              lastRenderedSlot = slot;
+              lastRenderPerf = now;
+              renderAtTime(p, currentT);
+            } else {
+              // Keep scrubber smooth even between throttled frames
+              scrubber.value = String(currentT.toFixed(2));
+            }
           }
-          renderAtTime(p, currentT);
         }
         requestAnimationFrame(tick);
       }
@@ -316,6 +444,10 @@ async function boot() {
           isPlaying = !isPlaying;
           btnPlay.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
           lastPerf = performance.now();
+          lastRenderPerf = 0;
+          lastRenderedSlot = -1;
+          fpsFrames = 0;
+          fpsWindowStart = performance.now();
           if (audioEl.src) {
             if (isPlaying) {
               audioEl.currentTime = currentT;
@@ -327,18 +459,27 @@ async function boot() {
         };
         btnPrev.onclick = () => {
           currentT = Math.max(0, currentT - 1);
+          lastRenderedSlot = -1;
           if (audioEl.src) audioEl.currentTime = currentT;
           renderAtTime(p, currentT);
         };
         btnNext.onclick = () => {
           currentT = Math.min(config.duration, currentT + 1);
+          lastRenderedSlot = -1;
           if (audioEl.src) audioEl.currentTime = currentT;
           renderAtTime(p, currentT);
         };
         scrubber.oninput = () => {
           currentT = Number(scrubber.value);
           if (audioEl.src) audioEl.currentTime = currentT;
-          renderAtTime(p, currentT);
+          if (!scrubPending) {
+            scrubPending = true;
+            requestAnimationFrame(() => {
+              scrubPending = false;
+              lastRenderedSlot = -1;
+              renderAtTime(p, currentT);
+            });
+          }
         };
         window.addEventListener('keydown', (e) => {
           if (e.code === 'Space') {
@@ -346,9 +487,11 @@ async function boot() {
             btnPlay.click();
           } else if (e.code === 'ArrowLeft') {
             currentT = Math.max(0, currentT - 1 / config.fps);
+            lastRenderedSlot = -1;
             renderAtTime(p, currentT);
           } else if (e.code === 'ArrowRight') {
             currentT = Math.min(config.duration, currentT + 1 / config.fps);
+            lastRenderedSlot = -1;
             renderAtTime(p, currentT);
           }
         });
