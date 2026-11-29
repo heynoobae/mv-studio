@@ -22,7 +22,7 @@
   - `assets/a29_mountains_vast.png` (`mountainsVast` · GPT · ✅ **已通过 Gate D2 实拍 `105.1s` 锁定 · 全片质感北极星 3**)
   - `assets/a30_dawn_01_desk.png` (`modernDawnDesk` · GPT · ✅ **已通过 Gate D3 实拍 `113.0s` 锁定**，后续可随 Gate C v5 弹性统一为哑光纸纹水彩)
 - **Next Immediate Action（新会话直接从这里无缝接续！）**:
-  1. **等待用户用 `ASSETS_PLAN.md` 的 Gate C v5（A+C 纸本哑光颗粒水彩 · 现实藏颜版）提示词在 GPT 出 1 张新图**（⚠️ 只附 `a20_ancient_ferry_wide.png` + `a29_mountains_vast.png`，严禁附 `closeup_brow_caress.png` 或旧版 `a03`）；收到后立刻替换 `assets/a03_modern_hero_writing.png` 并跑 `12.6s` 实拍验收，同时评估是否把 `a30` 统一微调为同款哑光纸纹水彩。
+  1. Gate C v5 独立原画已交付，见 [雨窗诗稿-冷雾青灰.png](../../雨窗诗稿-冷雾青灰.png)（1664 × 936）。已目视核对右后侧藏颜、落笔的双手、压纹请柬与雨窗留白。下次接入 MV 时，将此图用于 `modernHeroWriting` 并实拍 `12.6s`，核对镜头裁切后的笔尖、请柬和字幕位置。
   2. 每收到 1 张闸门首图，立刻转存进 `projects/nayibie/assets/`、在 `config.js` 注册 key、并运行 `npm run render -- --project nayibie --preview-t <sec>` 渲染实拍成片帧给用户把关；
   3. 某色温区闸门首图经用户确认满意后，即锁为该区母本，放行该区剩余原画批次（严格遵守**一镜 1~2 焦点 + 85 分「1 生 + 1 微调」止损线**，并同步把 9 组 `★` 微动序列的 `drawAssetCrossfade` 接入对应 `chXX.js`），每验收一批更新本文件并 `git commit`。
 
@@ -40,7 +40,7 @@
 | Chapter | File | Time Range | Assets Ready / Total | Status | Verified Preview `t` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `1/3` (片头已验，待 a01/a02) | `in_progress` | `2.2` |
-| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `1/7` (✅ Gate C a03 已锁定 + 笔尖2帧 + 请柬3帧) | `in_progress` | `12.6` |
+| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `1/7`（a03 v5 独立原画已核图，待接入；笔尖与请柬序列待补） | `in_progress` | `12.6`（旧版） |
 | ch03 | `ch/ch03.js` | `23.74s - 35.58s` | `0/6` (含伞2帧 + 哭湿3帧 + 轻笑回忆) | `pending` | - |
 | ch04 | `ch/ch04.js` | `35.58s - 47.93s` | `0/6` (含 1.5s 反拍蒙太奇) | `pending` | - |
 | ch05 | `ch/ch05.js` | `47.93s - 59.12s` | `0/5` (含墨滴入梦3帧 + 红纱倩影) | `pending` | - |
