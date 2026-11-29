@@ -37,6 +37,7 @@ export const config = {
     modernLookDownSad: 'assets/a13b_modern_hand_brow_shadow.png',
     modernHandWindow: 'assets/a15_modern_hand_window.png',
     modernPenHover: 'assets/a17_ink_01_hover.png',
+    inkDropPaper: 'assets/a18_ink_02_drop.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
     browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
     browCaress: 'assets/closeup_brow_caress.png',
