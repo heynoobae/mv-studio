@@ -22,7 +22,7 @@
   - **Antigravity**：✅ 统筹导演 + 提示词打磨 + 引擎代码/排版/实拍验收 + 归档提交（**严格尽量不调用本机 `image-generator` 生图**）
   - **Kimi**：❌ 淘汰（C 级，不参与生图）
 - **Assets on Disk**
-  - `assets/a01_modern_window_rain.png`（`modernWindowRain`，1664 × 936）。左窗薄纱和雨痕约占四成，右侧留连续雾蓝灰纸纹。镜内缓推 3%，动态雨仅在横向 22%–40% 的玻璃区域。
+  - `modernWindowRain` 使用新版《黄昏雨窗》。左窗素纱与雨痕之间透出一线蜜桃余晖，右侧留出连续的烟蓝暮紫纸面。镜内缓推 3%，动态雨限于横向 22%–40% 的玻璃区域。[黄昏版，1664 × 936](assets/a01_modern_window_rain_dusk.png) · [旧青灰版](assets/a01_modern_window_rain.png)
   - `assets/a02_modern_desk_empty.png`（`modernDeskEmpty`，1664 × 936）。`ch01` 的 `8.37–11.94s` 从斜侧微俯看向空书桌。摊开的米白笔记本尚未落笔，左侧是带淡绯灰丝带的未启请柬，右侧是黑金钢笔。此镜已移除金尘叠层，保留中上方与右上方的青灰留白。
   - `assets/a03_modern_hero_writing.png` (`modernHeroWriting` · GPT Gate C v5.1 · ✅ **已锁版 · `12.6s` 实拍通过**；烟雨青灰 45%–55% 纸本水彩 + 现实藏颜，左窗雨幕已裁剪 `0%–34%`，旧版 3D 风格与 v5 亮白版已归档 `media/46`, `media/47`)
   - 《雨夜写诗》蓝金雨光版已按独立 PNG 核图。桌上半开的香槟色信封斜露花枝象牙卡，人物以四分之三背影藏颜。正式镜头沿用上列 Gate C v5.1 原画。[独立原画，1664 × 936](assets/a03_modern_hero_writing_amber_rain.png)
@@ -63,7 +63,7 @@
 ## 3. Chapter Progress (`0.00s → 119.98s`, 11 Formal Chapters)
 | Chapter | File | Time Range | Assets Ready / Total | Status | Verified Preview `t` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `3/3`（片头、a01 雨窗、a02 空书桌均已实拍） | `verified` | `2.2`, `4.38`, `6.37`, `7.37`, `8.36`, `8.38`, `10.15`, `11.92` |
+| ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `3/3`（片头、a01 黄昏雨窗、a02 空书桌均已实拍） | `verified` | `2.2`, `4.38`, `6.37`, `7.37`, `8.36`, `8.38`, `10.15`, `11.92` |
 | ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` v3 双戒婚礼请柬，待 `a07b`、`a08`） | `in_progress` | `12.6`, `20.84`, `21.10`, `22.28`, `23.35` |
 | ch03 | `ch/ch03.js` | `23.74s - 35.58s` | `0/6` (含伞2帧 + 哭湿3帧 + 轻笑回忆) | `pending` | - |
 | ch04 | `ch/ch04.js` | `35.58s - 47.93s` | `0/6` (含 1.5s 反拍蒙太奇) | `pending` | - |

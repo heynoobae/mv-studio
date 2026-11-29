@@ -21,7 +21,7 @@ export const config = {
   sealFont: 'Baoli SC, Weibei SC, serif',
   // 仅声明本地已落盘的高清工笔水彩原画；后续按 ASSETS_PLAN.md 分批补图后同步在此注册 key
   assets: {
-    modernWindowRain: 'assets/a01_modern_window_rain.png',
+    modernWindowRain: 'assets/a01_modern_window_rain_dusk.png',
     modernDeskEmpty: 'assets/a02_modern_desk_empty.png',
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
     modernInviteClosed: 'assets/a07_modern_invite_01_closed.png',
