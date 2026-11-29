@@ -511,7 +511,7 @@ Gate C v5.1 独立[暮色稿](../../../雨窗诗稿-烟雨青灰暮色.png)（16
 
 ### 现代线 Batch 1 · a02 雨夜无人空书桌（2026-11-29）
 
-内置 ImageGen 以 `a03` 的雨窗、素白纱帘、桌角与三件道具为参照，生成主角入座前的静物中近景。1664 × 936 的 PNG 通过 `modernDeskEmpty` 接入第 1 章 `8.37–11.94s`。[无字原画](../assets/a02_modern_desk_empty.png)
+内置 ImageGen 以 `a03` 的雨窗、素白纱帘、桌角与三件道具为参照，生成主角入座前的静物中近景。1664 × 936 的 PNG 通过 `modernDeskEmpty` 接入第 1 章 `8.37–11.94s`。[初版冷雨原画](media/96_a02_cool_rain_desk.png)
 
 首次引擎预览在桌边与留白处叠入了原有的 14 粒金尘，使淡绯灰丝带之外多了暖色亮点。已移除该镜的金尘绘制。[修正前预览](media/64_a02_gold_dust_preview.png)
 
@@ -637,5 +637,28 @@ Edit this finished watercolor minimally. Glaze the whole ribbon with muted dried
 右上约28%和底部最后22%相连，都是安静、亮度适中可叠深色歌词的烟蓝暮紫木桌水彩薄洗，仅少许极淡木纹，不出现光斑或高反差木节。仅在最右上角贴裁边可见极小的虚焦米白诗纸尖角与一截黑金笔尖。整张画恬静克制，雨暮略有凉意，极少暖色。画面不画歌词、文字、书法、字母、符号、图章、标志、水印、边框。无人无手，没有深红蜡、婚戒、白花圈、亮粉、蝴蝶大结、散落花材、家具杂物或3D塑胶镜面反光。
 
 局部修订这幅已绘好的水彩原画，制作同一张16:9单帧母本的最终构图。优先做精确的位置与比例校正。把信封、蜡封和丝带作为一件完整物件等比缩至目前的80%，连同投影一起左移，使信封矩形本身（不计丝带）的四角在最终画幅按以下坐标排列：左上(21%,38%)，右上(56%,24%)，右下(64%,52%)，左下(29%,66%)，长轴仍向右上轻斜。由此使信封的中心在(43%,46%)附近，包围盒宽42%左右。带尾在桌面左方松弯，离画框左边有一点空气。用同色木纹自然补回腾出的桌面。将右上角的诗纸和笔尖再推向右上并做虚焦，使二者合计局限于 x>94%、y<7% 的极小角落，只依稀可辨纸尖和笔尖。暖光下可以略微读出浅胡桃木的自然纤细纹理、几道画外雨窗映来的朦胧雨痕光影。保留原稿闭合封舌与素面浅玫瑰蜡封、极淡小花枝、一缕淡粉香槟丝带、低饱和烟蓝暮紫与左上蜜桃杏色光、冷压纸哑光矿物颗粒。底部22%和右上留白为同一桌面的清淡薄洗。此为单幅16:9全出血横屏近景，美术原画本身绝无人手、内卡、文字、数字、贴纸、标注、网格、红印章、水印、边框。
+
+</details>
+
+### a02 · 雨暮无人空书桌
+
+男主入座前，左窗低处的蜜桃余晖斜过浅胡桃木桌与空白笔记本。黑金钢笔靠在右纸缘，薄长方奶茶粉请柬合拢放在左侧。第一版的丝带偏松，定稿把小结系在封侧，留出自然垂过桌缘的带尾。整幅沿用 `a03` 的烟蓝暮靛、淡丁香色与冷压纸纹。[黄昏定稿](../assets/a02_modern_desk_empty.png) · [初版冷雨空桌](media/96_a02_cool_rain_desk.png) · [丝带初稿](media/97_a02_dusk_loose_ribbon.png)
+
+1664 × 936 的无字原画用于第一章 8.37–11.94 秒，紧接着切入男主伏案写诗的镜头。
+
+已目检 8.38、10.15、11.00、11.92 秒的引擎画面。缓推过程中，笔记本双页、黑金笔与信封小结均完整可见。
+
+<details>
+<summary>内置 ImageGen 生成提示词与丝带修订</summary>
+
+以附图为同一场戏的色彩与道具母本，从桌前侧重新取景，绘制一幅16:9横屏传统纸本水彩静物《雨暮无人空书桌》。这是画中男子入座之前的几秒。镜头来到桌前侧，以约35°斜俯拍向左侧雨窗下的浅胡桃木桌角，明显比参考图推进一档；在下半画幅可清楚看见信封封口、纸页毛边和笔尖。画幅里完全没有人、椅子、人物阴影、剪影或倒影。
+忠实配色：从附图取低饱和烟蓝暮靛和淡丁香暮紫的中间调、低处渐熄的淡蜜桃杏金余晖。左边缘窄窄一段轻盈的白纱与雨窗透光，水珠和细雨痕只在那窄幅玻璃上；画面中上和右上合计约45%–50%是连贯的烟蓝丁香水彩大留白，安静、明净、纸纹可见。窗外天际线仅是低低的一抹蜜桃霞光晕化在细雨里，极淡温暖的晚照斜扫过一小段桌面、丝带与纸缘；不画太阳、城市建筑、室内家具。浅胡桃木纹用稀薄的干笔擦过，桌缘向暮色洗染中消融，避免清晰硬边拦腰割画。整幅高雅湿润、低饱和，明暗有层次。
+桌面确切只有以下三件，其比例和材质延续附图：
+1. 中偏右（靠近下半画面，展开约占画宽三分之一至四成）安静摊开一本薄薄的米白手工纸笔记本，书脊与纤细毛边能辨。两页必须100%空白，从纸面中心直到四角只有天然纤维与淡水彩明暗；禁止墨痕、笔划、横线、格线和装饰图案。
+2. 一支细长的哑光黑金钢笔安静斜搁在笔记本的右侧纸缘旁，细笔尖贴近页边。笔杆纤秀，以小段暖灰金色笔尖/细箍辨识，绝不反光，不另画笔帽。
+3. 笔记本左侧平放一封横长、薄软、淡奶茶粉/暖香槟色西式婚礼信封。是参考图中同款信封在稍早时刻，已完整合拢：背面三角封舌平贴在封口，V形折缝清楚，内卡全在里面，任何内卡、花枝、额外纸片都不露出。淡粉香槟窄丝带柔和系在信封一侧，一缕带尾沿木纹自然越过近处桌缘轻垂，优雅而小，不遮盖封舌。信封绝无印章、火漆、文字或图徽。
+传统粗纹冷压水彩纸，薄而通透的颜料层在纸凹处积成哑光矿物颗粒，湿画柔边，局部干笔；满版绘画，所有物件手绘。没有人手、手影、椅子、窗外的人、电脑、台灯、杯子、烟具、多余物品、刺眼艳粉、3D高光、可读文字、字母、签名、印章、边框、水印或字幕。
+
+Make one local edit to this finished 16:9 paper watercolor. Where the pale blush champagne ribbon touches the LEFT SIDE of the closed envelope, visibly tie it around the very left end of the envelope with a narrow, flat, loosely knotted ribbon: one delicate small loop, a short end, and the existing flowing tail that falls over the desk edge. The thin wrap should pass around only the leftmost side of the envelope; keep the folded V flap clearly visible and completely shut. The little knot must visibly attach ribbon to envelope, not lie behind or below it. The envelope is thin, matte muted milk-tea blush. Preserve the same frame, pale twilight slate blue and lavender wash, last low peach-apricot light, curtain and rain, empty open notebook with zero marks on both pages, pen angle and right paper edge, walnut grain, watercolour soft edges and matte mineral texture. Keep the broad unbroken upper negative space and every other part of this still life intact. No text or seal, no extra objects, nobody, no chair.
 
 </details>
