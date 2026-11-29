@@ -24,15 +24,22 @@ export function draw(ctx) {
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a20', shotLabel: '宋画天青古渡揭幕' });
     drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 22, mode: 'celadon', seed: 601 });
   } else if (t < 65.15) {
-    // 61.10 - 65.15s: 点题核心大特写《那一别你眉轻抚》（已验收大师级工笔原画 browCaress！）
+    // 61.10 - 65.15s: 点题核心 3 帧微动《那一别你眉轻抚》（将触未触 a20c → 轻贴凝泪 browCaress → 轻拂抽离 a20d）
     const n = utils.invLerp(61.10, 65.15, t);
-    drawAssetShot(dc, ctx, 'browCaress', {
+    const shotOpts = {
       tNorm: n,
       zoomFrom: 1.0,
       zoomTo: 1.055,
       panXFrom: 0.0,
       panXTo: -0.01,
-    });
+    };
+    if (t < 62.90) {
+      const m1 = utils.smoothstep(61.55, 62.35, t);
+      drawAssetCrossfade(dc, ctx, 'browCaressApproach', 'browCaress', m1, shotOpts);
+    } else {
+      const m2 = utils.smoothstep(63.40, 64.55, t);
+      drawAssetCrossfade(dc, ctx, 'browCaress', 'browCaressDrift', m2, shotOpts);
+    }
     // 左侧轻柔提亮留白保障竖排行楷呼吸感
     const leftGrad = dc.createLinearGradient(0, 0, width * 0.28, 0);
     leftGrad.addColorStop(0, 'rgba(244, 246, 242, 0.25)');
@@ -40,7 +47,7 @@ export function draw(ctx) {
     dc.fillStyle = leftGrad;
     dc.fillRect(0, 0, width * 0.28, height);
 
-    drawEtherealParticles2D(dc, ctx, { petalCount: 14, butterflies: 0, goldDust: 24, mode: 'celadon', seed: 602 });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 12, butterflies: 0, goldDust: 22, mode: 'celadon', seed: 619 });
   } else {
     // 65.15 - 71.13s: 「爱尽千帆归来余生以命相护」大留白全景缓推进至垂柳中景（或接千帆远影）
     const n = utils.invLerp(65.15, 71.13, t);

@@ -22,10 +22,14 @@ export const config = {
   // 仅声明本地已落盘的高清工笔水彩原画；后续按 ASSETS_PLAN.md 分批补图后同步在此注册 key
   assets: {
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
+    dreamRedVeil: 'assets/a19_dream_red_veil.png',
+    browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
     browCaress: 'assets/closeup_brow_caress.png',
+    browCaressDrift: 'assets/a20d_brow_caress_03_drift.png',
     ancientFerryWide: 'assets/a20_ancient_ferry_wide.png',
     ancientFerryMid: 'assets/a20b_ancient_ferry_mid.png',
     heroineSmile: 'assets/a22_heroine_smile_01_glance.png',
+    heroineSmileRadiant: 'assets/a22b_heroine_smile_02_radiant.png',
     starnightCouple: 'assets/a24_starnight_couple_moon.png',
     modernDawnDesk: 'assets/a30_dawn_01_desk.png',
     mountainsVast: 'assets/a29_mountains_vast.png',

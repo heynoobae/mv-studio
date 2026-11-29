@@ -45,8 +45,8 @@ export const lyrics = [
       layout: 'diag-stair',
       theme: 'dark',
       anchorX: 0.68,
-      anchorY: 0.30,
-      ribbon: 'sweeping-gold',
+      anchorY: 0.29,
+      ribbon: null,
       segments: [
         { text: '让我', dx: -0.08, dy: -0.05, size: 0.80, color: 'modernSilver', rot: -0.04 },
         { text: '魂牵梦绕', dx: 0.04, dy: 0.07, size: 1.08, color: 'goldBright', rot: 0.01 },
@@ -84,12 +84,12 @@ export const lyrics = [
     poetic: {
       layout: 'diag-stair',
       theme: 'light',
-      anchorX: 0.24,
-      anchorY: 0.22,
-      ribbon: 'upper-arc',
+      anchorX: 0.21,
+      anchorY: 0.24,
+      ribbon: 'left-drape',
       segments: [
-        { text: '我不入蛊', dx: -0.08, dy: -0.04, size: 1.08, color: 'inkDeep', rot: -0.05 },
-        { text: '谁入蛊', dx: 0.10, dy: 0.09, size: 0.96, color: 'vermilion', rot: -0.01 },
+        { text: '我不入蛊', dx: -0.04, dy: -0.04, size: 1.04, color: 'inkDeep', rot: -0.04 },
+        { text: '谁入蛊', dx: 0.05, dy: 0.09, size: 0.94, color: 'vermilion', rot: -0.01 },
       ],
     },
   },

@@ -6,6 +6,7 @@ export function draw(ctx) {
     drawCeladonPaperBase,
     beginArtLayer,
     drawAssetShot,
+    drawAssetCrossfade,
     drawSplitScreenAssets,
     drawPendingAssetCard,
     drawEtherealParticles2D,
@@ -17,12 +18,13 @@ export function draw(ctx) {
   const dc = beginArtLayer(ctx);
 
   if (t < 77.66) {
-    // 71.13 - 77.66s: 红衣女主回眸一笑特写（左侧主体、右侧 35% 干净天青留白给 vertical-right 竖排）
+    // 71.13 - 77.66s: 红衣女主 2 帧微表情连动（初垂眸 a22 → 74.94s「一笑却胜无数」嫣然绽放 a22b）
     const n = utils.invLerp(71.13, 77.66, t);
-    const ok = drawAssetShot(dc, ctx, 'heroineSmile', {
+    const smileMix = utils.smoothstep(74.40, 75.55, t);
+    const ok = drawAssetCrossfade(dc, ctx, 'heroineSmile', 'heroineSmileRadiant', smileMix, {
       tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: 0, panXTo: 0.012,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a22', shotLabel: '红衣女主回眸嫣然一笑大特写' });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a22/a22b', shotLabel: '红衣女主回眸嫣然一笑大特写' });
     drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 24, mode: 'celadon', seed: 719 });
   } else {
     // 77.66 - 83.14s: 双时空斜切分屏共振（左现代执笔 ↔ 右古境奋笔疾书）
