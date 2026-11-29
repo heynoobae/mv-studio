@@ -25,8 +25,11 @@ export function draw(ctx) {
     drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'star', seed: 904 });
   } else if (t < 101.65) {
     // 四帧共用一个固定机位，花瓣与金粉随原画递进。
-    const ok = drawAssetShot(dc, ctx, 'starnightParting', { zoomFrom: 1, zoomTo: 1 });
+    const fixedShot = { zoomFrom: 1, zoomTo: 1 };
+    const ok = drawAssetShot(dc, ctx, 'starnightParting', fixedShot);
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a27', shotLabel: '红衣渐入天青月雾深处' });
+    const petalMix = utils.smoothstep(99.20, 99.54, t);
+    if (petalMix > 0) drawAssetShot(dc, ctx, 'starnightPartingPetals', { ...fixedShot, alpha: petalMix });
   } else if (t < 103.48) {
     const n = utils.invLerp(101.65, 103.48, t);
     const ok = drawAssetShot(dc, ctx, 'singleLeafMist', {

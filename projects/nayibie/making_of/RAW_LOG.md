@@ -921,3 +921,17 @@ EDIT for a two-frame animation. IMAGE 1 is the exact clean background plate, IMA
 Refine this watercolor animation cel, keeping the contact point fixed. Image 1 is the clean, exact still background. Image 2 is the character reference, study the natural fleshy adult male right thumb, three gently extended fingers and broad healthy wrist, especially the warm ochre half-tones between his fingers. Image 3 is a composition draft: the hand is reaching almost horizontally, fingers partly hidden and wrist a little too high/pale. Keep its fingertip contact anchored at the right end of the band on image 1 (60.5%,43%). Let the wrist and tiny sliver of fog-grey linen cuff shift farther DOWN along the right edge: wrist centre around (94%,70%), with the last bit of sleeve cut by the right frame between heights 61% and 82%. The hand therefore leads up and left, while resting almost parallel to the table. It should be in three-quarter view with a little palm side visible, like the book hand in reference 2. Medium-sized male hand in proportion to the envelope, slight warmth and blood in fleshy fingertip pads, normal broad wrist. The index and thumb are in an EASY LOOSE PINCH, pads meeting the pink ribbon without raising the seal. Other relaxed fingers are softly layered with credible joints; show a hint of at least one other finger's edge so the result reads as a hand at rest. Gentle, hesitant gesture. Avoid a tight O-shaped claw, large hand inflated like a glove, gaunt bones, conspicuous veins, white waxy skin, long nails. Very small sleeve cuff from lower right. Draw only the hand, local shadow and a hairline of ribbon flex over the same locked scene as Image 1, only 8% available coverage. Do not redraw the full background. No arm or hand at the top edge. Match the peach dusk light in the hand and matte watercolor texture. Preserve sealed envelope silhouette, sprig, wax and original ribbon, table, paper grain, original vectors of light, pen corner, no text, no new seals or marks. Single full-frame 16:9.
 
 </details>
+
+### a27b · 渐远初化瓣
+
+女主向左前方再迈一步，身高较母本缩小约一成。绯红薄纱的金绣渐隐，约 27 片绯瓣沿裙缘、纱尾向右上方散开。[无字第 2 帧](../assets/a27b_starnight_parting_02_petals.png)
+
+两帧解码为 1664 × 936 的 RGB 图像后，共有 1,388,971 个像素完全一致，占 89.18%。右上题词区（画宽 60% 以右，画高 40% 以上）的全部像素相同。以第 1 帧为固定底图，在 99.20–99.54 秒叠入第 2 帧。核验了 98.70、99.37、99.80、101.60 秒，山线与岸边反光稳定，叠化中点保留短暂的衣影重叠，右上歌词清晰。
+
+<details>
+<summary>内置图像生成提示词</summary>
+
+这是制作手绘动画的相邻两帧。局部编辑参考图1，第2帧《渐远初化瓣》。图1是底片，务必使用原幅构图、原底片位置；图2仅参考绯红薄纱与暖金粉的画法，图2里的男子、满月和场景绝不画入。输出单幅16:9，1664×936。保持图1所有背景物件、夜空中的水彩纸纹、小星点、山脊的轮廓、低雾、水波与石阶的每处纹理、色调、亮度，犹如锁死摄影机，同一张背景纸上换动画赛璐璐。保留右侧和右上方大片绀青留白。
+只画时间向前推进约一拍的细微变化：完全相同的红衣独身女子（同一盘发、发簪、背影、服饰与颜色），沿石岸向左前方迈出轻轻的一小步，身高是母本的91%，只是微微变小。以1664×936画布为尺，原图发顶约(518,276)、鞋底约(552,826)；这帧发顶约(485,286)，脚底约(521,786)，全身从发顶到鞋底约500px，依然是画面里的可辨人物，略抬后脚露出一小点鞋底，另一脚着地，裙褶随之微动。头向着左前方远雾，不转身不露脸。原有绯红金线长纱仍从她右后方随风划出那一道柔和的S弧，但末端与外侧薄裙边变成薄透的水色，轮廓轻散，并有花瓣自然从中脱离。约27片清晰可数的独立花瓣【全图合计约25至30片】：有的带侧锋露出狭长的一侧，有的翻转露出半透明粉绯色瓣腹，穿插少数较暗深绯，大小、角度、间距不等。散作两三处松散小组，沿纱缘自中下向右上微升；最远几枚悬在中右侧山雾上方，不要飘入最右25%或上部35%的歌词天空。近处最大花瓣可以只有一笔水色折痕。几粒极细暖哑金粉从刺绣边透出一缕若断若续的微光，远比花瓣细小、低调，湿画在纸里。不要大片飘带解体或全身消失，第2帧才刚开始，衣形和纱形仍可辨。保持母本的粗纹冷压纸矿物颗粒、透明水彩柔边，宁静清透的绀青普鲁士蓝原调和石岸左侧亮雾。禁摄影、3D、高光、霓虹、星星形状粒子、蝴蝶、灯串、可读文字、印章、水印和画框。锁死背景，切勿改变背景曝光、饱和度、山石机位或新增物体。
+
+</details>
