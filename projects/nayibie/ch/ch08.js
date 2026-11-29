@@ -26,10 +26,9 @@ export function draw(ctx) {
   } else if (t < 89.14) {
     const n = utils.invLerp(86.55, 89.14, t);
     const ok = drawAssetShot(dc, ctx, 'starnightButterflies', {
-      tNorm: n, zoomFrom: 1.02, zoomTo: 1.09, vignette: 0.14,
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.035,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a25', shotLabel: '绯红广袖与漫天鎏金光蝶入蛊' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 30, butterflies: 6, goldDust: 38, mode: 'star', seed: 802 });
   } else if (t < 90.85) {
     // 89.14 - 90.85s: 「恍若隔世的梦」正反打 A · 男主月下凝望（居左看右 →）
     const n = utils.invLerp(89.14, 90.85, t);

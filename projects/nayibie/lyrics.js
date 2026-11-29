@@ -261,11 +261,9 @@ export const lyrics = [
     poetic: {
       layout: 'split-wings',
       theme: 'dark',
-      ribbon: 'sweeping-gold',
-      seal: '入蛊',
       segments: [
-        { text: '我不入蛊', x: 0.22, y: 0.30, size: 1.06, color: 'goldBright', rot: -0.04 },
-        { text: '谁入蛊', x: 0.78, y: 0.56, size: 1.18, color: 'vermilionBright', rot: 0.02 },
+        { text: '我不入蛊', x: 0.18, y: 0.48, size: 1.0, color: 'goldBright' },
+        { text: '谁入蛊', x: 0.82, y: 0.48, size: 1.0, color: 'silkWhite' },
       ],
     },
   },
