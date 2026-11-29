@@ -14,6 +14,13 @@ export const PALETTE = {
   moonWhite: '#f4f6f2',
   silkWhite: '#fbfcfa',
 
+  twilightPaper: '#dfe1ec',
+  twilightLilac: '#a8afc9',
+  twilightIndigo: '#6f7ca6',
+  twilightPeach: '#efc6ae',
+  twilightInk: '#2f3a56',
+  twilightRose: '#7d4756',
+
   modernAbyss: '#101d2e',
   modernIndigo: '#192e47',
   modernGlass: '#29496b',
@@ -120,6 +127,37 @@ export function drawCeladonPaperBase(ctx, opts = {}) {
     brush.bleed(0.36);
     brush.fillTexture(0.35, 0.22);
     brush.circle(goldGlowX, goldGlowY, width * 0.14);
+    brush.noFill();
+  }
+}
+
+export function drawModernTwilightBase(ctx, opts = {}) {
+  const { p, brush, width, height } = ctx;
+  const { glowX = width * 0.24, glowY = height * 0.54 } = opts;
+
+  p.background(PALETTE.twilightPaper);
+
+  if (brush) {
+    brush.noStroke();
+    brush.fill(PALETTE.twilightLilac, 74);
+    brush.bleed(0.32);
+    brush.fillTexture(0.46, 0.28);
+    brush.rect(0, 0, width, height * 0.82);
+
+    brush.fill(PALETTE.twilightIndigo, 46);
+    brush.bleed(0.34);
+    brush.fillTexture(0.44, 0.26);
+    brush.circle(width * 0.72, height * 0.26, width * 0.36);
+
+    brush.fill(PALETTE.twilightPeach, 68);
+    brush.bleed(0.38);
+    brush.fillTexture(0.40, 0.24);
+    brush.circle(glowX, glowY, width * 0.28);
+
+    brush.fill('#f5dfd0', 48);
+    brush.bleed(0.36);
+    brush.fillTexture(0.36, 0.22);
+    brush.circle(glowX + width * 0.06, glowY + height * 0.04, width * 0.16);
     brush.noFill();
   }
 }
@@ -356,9 +394,11 @@ export function drawPurePoetryInterlude2D(dc, ctx, opts = {}) {
   dc.lineCap = 'round';
 
   if (goldArcs) {
-    const col = theme === 'modern' ? '199, 220, 237' : '232, 192, 103';
+    const col = theme === 'twilight' ? '125, 71, 86'
+      : theme === 'modern' ? '199, 220, 237' : '232, 192, 103';
     for (let k = 0; k < 5; k++) {
-      dc.strokeStyle = `rgba(${col}, ${(0.62 - k * 0.09).toFixed(3)})`;
+      const baseAlpha = theme === 'twilight' ? 0.34 : 0.62;
+      dc.strokeStyle = `rgba(${col}, ${(baseAlpha - k * 0.05).toFixed(3)})`;
       dc.lineWidth = (2.3 - k * 0.25) * s;
       dc.beginPath();
       for (let i = 0; i <= 24; i++) {
@@ -373,7 +413,8 @@ export function drawPurePoetryInterlude2D(dc, ctx, opts = {}) {
   }
 
   if (waves) {
-    const wCol = theme === 'star' ? '184, 222, 220' : '76, 128, 135';
+    const wCol = theme === 'twilight' ? '105, 118, 158'
+      : theme === 'star' ? '184, 222, 220' : '76, 128, 135';
     dc.strokeStyle = `rgba(${wCol}, 0.32)`;
     dc.lineWidth = 1.8 * s;
     const arcs = [

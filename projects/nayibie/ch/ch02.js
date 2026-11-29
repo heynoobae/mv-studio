@@ -35,10 +35,15 @@ export function draw(ctx) {
   } else if (t < 20.83) {
     const n = utils.invLerp(18.37, 20.83, t);
     const ok = drawAssetShot(dc, ctx, 'modernHeroProfile', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: -0.01, panXTo: 0.01, vignette: 0.24,
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.05, panXFrom: -0.008, panXTo: 0.008, vignette: 0.12,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06', shotLabel: '垂眸微怔侧颜' });
-    drawRainOverlay2D(dc, ctx, { intensity: 0.55, glassDrops: 8, seed: 203 });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06', shotLabel: '黄昏落笔微怔藏颜近景' });
+    dc.save();
+    dc.beginPath();
+    dc.rect(0, 0, width * 0.24, height);
+    dc.clip();
+    drawRainOverlay2D(dc, ctx, { intensity: 0.42, glassDrops: 6, seed: 203 });
+    dc.restore();
   } else {
     // 母本保持不透明，指尖淡入时桌纹与窗光始终原位可见。
     const fixedShot = { zoomFrom: 1, zoomTo: 1 };

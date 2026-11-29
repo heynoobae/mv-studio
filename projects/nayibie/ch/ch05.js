@@ -10,6 +10,7 @@ export function draw(ctx) {
     drawPendingAssetCard,
     drawEtherealParticles2D,
     drawInkPortalOverlay2D,
+    beatPulse,
     flushArtLayer,
   } = shared;
 
@@ -20,8 +21,17 @@ export function draw(ctx) {
   }
 
   const dc = beginArtLayer(ctx);
+  const pulse = beatPulse(t, 0.75, 0.37, 6.5);
 
-  if (t < 50.95) {
+  if (t < 49.38) {
+    // 47.93 - 49.38s: 「你偷走我心跳」深夜蓝金悬笔停顿近景（与 ch02 黄昏悬笔跨时辰镜像呼应！）
+    const n = utils.invLerp(47.93, 49.38, t);
+    const ok = drawAssetShot(dc, ctx, 'modernHeroProfileNight', {
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06 + pulse * 0.008, panXFrom: 0.006, panXTo: -0.006, vignette: 0.14,
+    });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06_night', shotLabel: '深夜悬笔心跳停顿' });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 12, mode: 'modern', seed: 500 });
+  } else if (t < 50.95) {
     const ok = drawAssetShot(dc, ctx, 'modernPenHover', {
       zoomFrom: 1, zoomTo: 1,
     });

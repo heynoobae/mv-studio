@@ -6,6 +6,7 @@ export function draw(ctx) {
     drawCeladonPaperBase,
     beginArtLayer,
     drawAssetShot,
+    drawAssetCrossfade,
     drawPendingAssetCard,
     drawPurePoetryInterlude2D,
     drawEtherealParticles2D,
@@ -19,12 +20,13 @@ export function draw(ctx) {
   const s = unit(ctx);
 
   if (t < 116.80) {
-    // 111.48 - 116.80s: 梦醒晨光书桌，写满诗卷合起、绯红请柬轻压其下
+    // 111.48 - 116.80s: 梦醒晨光书桌 4 帧序列（a30 无人书桌 → a30b 轻手合卷，后续接入 a30c/a30d）
     const n = utils.invLerp(111.48, 116.80, t);
-    const ok = drawAssetShot(dc, ctx, 'modernDawnDesk', {
-      tNorm: n, zoomFrom: 1.04, zoomTo: 1.0, panXFrom: -0.01, panXTo: 0.01, vignette: 0.08,
+    const closeMix = ctx.assets?.modernDawnCloseBook ? utils.smoothstep(113.40, 114.60, t) : 0;
+    const ok = drawAssetCrossfade(dc, ctx, 'modernDawnDesk', 'modernDawnCloseBook', closeMix, {
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.02, vignette: 0.06,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a30', shotLabel: '梦醒晨光书桌 · 合卷轻压红请柬' });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a30/a30b', shotLabel: '梦醒晨光书桌 · 轻手合卷' });
     drawEtherealParticles2D(dc, ctx, { petalCount: 8, butterflies: 0, goldDust: 20, mode: 'celadon', seed: 1101 });
 
     // 115.60 - 116.80s 柔和溶亮进终幕月白宣纸落款

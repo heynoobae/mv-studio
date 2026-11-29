@@ -3,7 +3,7 @@
 export function draw(ctx) {
   const { width, height, t, utils, shared } = ctx;
   const {
-    drawModernSapphireBase,
+    drawModernTwilightBase,
     beginArtLayer,
     drawPurePoetryInterlude2D,
     drawAssetShot,
@@ -14,39 +14,43 @@ export function draw(ctx) {
     unit,
   } = shared;
 
-  drawModernSapphireBase(ctx, { glowX: width * 0.34, glowY: height * 0.38 });
+  drawModernTwilightBase(ctx, { glowX: width * 0.24, glowY: height * 0.56 });
   const dc = beginArtLayer(ctx);
   const s = unit(ctx);
 
   if (t < 4.37) {
-    // 0.00 - 4.37s: 纯水彩琉璃片头空镜（0.37s 琴音起淡入竖排片名与朱砂印）
+    // 0.00 - 4.37s: 纯水彩黄昏雨暮片头空镜（0.37s 琴音起淡入片名与朱砂印，无缝衔接 B 段暮紫雨窗）
     const titleIn = utils.smoothstep(0.37, 1.45, t);
     const titleOut = 1 - utils.smoothstep(3.60, 4.37, t);
     const a = Math.min(titleIn, titleOut);
 
-    drawPurePoetryInterlude2D(dc, ctx, { theme: 'modern', goldArcs: true, waves: true });
-    drawRainOverlay2D(dc, ctx, { intensity: 0.45, glassDrops: 8, seed: 101 });
+    drawPurePoetryInterlude2D(dc, ctx, { theme: 'twilight', goldArcs: true, waves: true });
+    drawRainOverlay2D(dc, ctx, { intensity: 0.36, glassDrops: 6, seed: 101 });
 
     if (a > 0.01) {
       dc.save();
       dc.textAlign = 'center';
       dc.textBaseline = 'middle';
       dc.font = `${Math.round(height * 0.088)}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
-      dc.fillStyle = `rgba(10, 18, 30, ${(a * 0.55).toFixed(3)})`;
-      dc.fillText('那一别你眉轻抚', width * 0.50 + 3 * s, height * 0.44 + 4 * s);
-      dc.fillStyle = `rgba(244, 248, 250, ${(a * 0.96).toFixed(3)})`;
+      dc.shadowColor = `rgba(248, 244, 242, ${(a * 0.70).toFixed(3)})`;
+      dc.shadowBlur = 12 * s;
+      dc.shadowOffsetX = 0;
+      dc.shadowOffsetY = 0;
+      dc.fillStyle = `rgba(47, 58, 86, ${(a * 0.95).toFixed(3)})`;
       dc.fillText('那一别你眉轻抚', width * 0.50, height * 0.44);
 
+      dc.shadowBlur = 6 * s;
       dc.font = `${Math.round(height * 0.026)}px "Songti SC", "STSong", serif`;
-      dc.fillStyle = `rgba(232, 192, 103, ${(a * 0.88).toFixed(3)})`;
+      dc.fillStyle = `rgba(125, 71, 86, ${(a * 0.88).toFixed(3)})`;
       dc.fillText('C.D  ·  Cathy月月', width * 0.50, height * 0.55);
 
+      dc.shadowBlur = 0;
       drawCinnabarSeal2D(dc, {
         x: width * 0.50 + 380 * s,
         y: height * 0.44 + 4 * s,
         size: 50 * s,
         text: '轻抚',
-        alpha: a * 230,
+        alpha: a * 225,
       });
       dc.restore();
     }
