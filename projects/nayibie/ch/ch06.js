@@ -49,15 +49,24 @@ export function draw(ctx) {
 
     drawEtherealParticles2D(dc, ctx, { petalCount: 12, butterflies: 0, goldDust: 22, mode: 'celadon', seed: 619 });
   } else {
-    // 65.15 - 71.13s: 「爱尽千帆归来余生以命相护」大留白全景缓推进至垂柳中景（或接千帆远影）
+    // 65.15–71.13s：古渡全景 → 垂柳中景 → 江上千帆。
     const n = utils.invLerp(65.15, 71.13, t);
-    const secondKey = shared.hasAsset(ctx, 'ancientSailsMist') ? 'ancientSailsMist' : 'ancientFerryMid';
-    const sailMix = utils.smoothstep(0.52, 0.85, n);
-    const ok = drawAssetCrossfade(dc, ctx, 'ancientFerryWide', secondKey, sailMix, {
+    const hasSails = shared.hasAsset(ctx, 'ancientSailsMist');
+    const midMix = hasSails ? utils.smoothstep(66.37, 67.12, t) : utils.smoothstep(0.52, 0.85, n);
+    const sailMix = hasSails ? utils.smoothstep(68.62, 69.37, t) : 0;
+    const shotOpts = {
       tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: 0.008, panXTo: -0.012,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a20/a20b', shotLabel: '天青古渡全景与垂柳中景' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 22, mode: 'celadon', seed: 603 });
+    };
+    const ok = sailMix > 0
+      ? drawAssetCrossfade(dc, ctx, 'ancientFerryMid', 'ancientSailsMist', sailMix, shotOpts)
+      : drawAssetCrossfade(dc, ctx, 'ancientFerryWide', 'ancientFerryMid', midMix, shotOpts);
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a20/a20b/a21', shotLabel: '古渡与千帆远影' });
+    if (sailMix < 1) {
+      dc.save();
+      dc.globalAlpha *= 1 - sailMix;
+      drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 22, mode: 'celadon', seed: 603 });
+      dc.restore();
+    }
   }
 
   // 59.12 - 59.85s 承接上一章月白天青溶入淡开

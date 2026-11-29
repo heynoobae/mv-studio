@@ -31,6 +31,7 @@ export const config = {
     browCaressDrift: 'assets/a20d_brow_caress_03_drift.png',
     ancientFerryWide: 'assets/a20_ancient_ferry_wide.png',
     ancientFerryMid: 'assets/a20b_ancient_ferry_mid.png',
+    ancientSailsMist: 'assets/a21_ancient_sails_mist.png',
     heroineSmile: 'assets/a22_heroine_smile_01_glance.png',
     heroineSmileRadiant: 'assets/a22b_heroine_smile_02_radiant.png',
     starnightCouple: 'assets/a24_starnight_couple_moon.png',

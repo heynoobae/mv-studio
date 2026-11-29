@@ -662,3 +662,16 @@ Edit this finished watercolor minimally. Glaze the whole ribbon with muted dried
 Make one local edit to this finished 16:9 paper watercolor. Where the pale blush champagne ribbon touches the LEFT SIDE of the closed envelope, visibly tie it around the very left end of the envelope with a narrow, flat, loosely knotted ribbon: one delicate small loop, a short end, and the existing flowing tail that falls over the desk edge. The thin wrap should pass around only the leftmost side of the envelope; keep the folded V flap clearly visible and completely shut. The little knot must visibly attach ribbon to envelope, not lie behind or below it. The envelope is thin, matte muted milk-tea blush. Preserve the same frame, pale twilight slate blue and lavender wash, last low peach-apricot light, curtain and rain, empty open notebook with zero marks on both pages, pen angle and right paper edge, walnut grain, watercolour soft edges and matte mineral texture. Keep the broad unbroken upper negative space and every other part of this still life intact. No text or seal, no extra objects, nobody, no chair.
 
 </details>
+
+### a21 · 爱尽千帆（2026-11-29）
+
+用古渡原画的白昼月白天青配色、重山原画的矿物颗粒与柔边画高处俯江。七叶白帆中，较近的一叶居中下偏左，极淡尾波延向左后方。上半幅的月白纸色留给程序行楷。[无字原画](../assets/a21_ancient_sails_mist.png)
+
+核验第六章的古渡全景、垂柳中景与远帆大远景。68.62 秒开始从中景溶入远帆，69.37 秒起完整呈现山水。花瓣、金蝶与金尘随中景淡出。项目检查通过。
+
+<details>
+<summary>内置 ImageGen 生成提示词</summary>
+
+单张横屏16:9全幅电影水彩原画《爱尽千帆》，不题字。采用图1 a20_ancient_ferry_wide 的宋画白昼月白、淡天青、冰玉青色调；图2 a29_mountains_vast 只用作材质参照，取其粗纹冷压纸哑光矿物沉积、积色和透明湿画的朦胧柔边。全新视点：从高处向开阔江心平远俯望，舟帆远小、江天无际。画面左上和中上整整近半幅保持月白纸色，只有一息透明冰玉薄雾，留给后期行楷；没有山尖、树影、帆或其他任何物件进入这片上部留白。中下至右下是参差相掩的低矮烟雨青山与薄岚，山势层层渐隐，消失在水天之间。大面积平静镜面江水穿过下方开阔河谷，水色淡天青。画中总共六叶彼此分开的极小古式白帆船，每叶各有一面轻柔的素白帆。以中下方一叶略近的帆为视线落点（船身只约画宽的2%），另五叶更小、疏密错落地隐入远雾，帆影轻如米粒，依然能辨识和计数。舟后极淡银白细尾波暗示缓缓远行；江水纹理简净。着色克制、清透、柔亮，干纸细粒藏在薄洗里，略深的淡青向右下聚拢。无岸边人物构图，无任何人形船夫剪影，无建筑、码头、现代物，无近景框景树枝，禁浓墨黑山、夜色和3D光泽，禁汉字、字母、印章、签名、水印、边框。
+
+</details>
