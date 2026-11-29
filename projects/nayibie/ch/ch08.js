@@ -12,7 +12,8 @@ export function draw(ctx) {
     flushArtLayer,
   } = shared;
 
-  drawStarNightBase(ctx, { moonX: width * 0.50, moonY: height * 0.44, moonRadius: width * 0.26 });
+  // ch08 全程由 100% 不透明满幅星夜原画承载，仅填纯底色（避免隐藏层每帧重复跑 p5.brush bleed 拖慢 30 倍渲染）
+  ctx.p.background(shared.PALETTE.starAbyss);
   const dc = beginArtLayer(ctx);
   const pulse = beatPulse(t, 0.75, 0.37, 5.0);
 

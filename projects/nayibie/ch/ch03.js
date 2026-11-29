@@ -26,18 +26,20 @@ export function draw(ctx) {
 
   if (t < 25.58) {
     const n = utils.invLerp(23.74, 25.58, t);
-    const ok = drawAssetShot(dc, ctx, 'memoryUmbrella', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.05 + pulse * 0.008, vignette: 0.10,
-    });
+    const shotOpts = { tNorm: n, zoomFrom: 1.0, zoomTo: 1.05 + pulse * 0.008, vignette: 0.10 };
+    const ok = drawAssetShot(dc, ctx, 'memoryUmbrella', shotOpts);
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a09', shotLabel: '旧日雨中同撑一伞回忆' });
+    const turnMix = utils.smoothstep(24.38, 25.02, t);
+    if (turnMix > 0) drawAssetShot(dc, ctx, 'memoryUmbrellaTurn', { ...shotOpts, alpha: turnMix });
     drawRainOverlay2D(dc, ctx, { intensity: 0.45, glassDrops: 4, seed: 301 });
   } else if (t < 29.62) {
-    // 25.58s 精准卡「梦里我哭湿眼睛」切入俯拍诗页手部特写（a10 3 帧哭湿序列）
+    // 25.58s 精准卡「梦里我哭湿眼睛」切入俯拍诗页手部特写（a10 → a10b → a10c 3 帧哭湿序列）
     const n = utils.invLerp(25.58, 29.62, t);
-    const ok = drawAssetShot(dc, ctx, 'modernTearyEyes', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.05, vignette: 0.14,
-    });
+    const shotOpts = { tNorm: n, zoomFrom: 1.0, zoomTo: 1.05, vignette: 0.14 };
+    const ok = drawAssetShot(dc, ctx, 'modernTearyEyes', shotOpts);
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a10', shotLabel: '梦里哭湿眼睛 · 手按诗页' });
+    const dropMix = utils.smoothstep(27.05, 27.65, t);
+    if (dropMix > 0) drawAssetShot(dc, ctx, 'modernTearyDrop', { ...shotOpts, alpha: dropMix });
     drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 10, mode: 'modern', seed: 302 });
   } else if (t < 32.62) {
     // 29.62s 反拍切入「那些逝去的光阴 有多温馨」

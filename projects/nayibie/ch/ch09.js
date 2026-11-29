@@ -33,10 +33,10 @@ export function draw(ctx) {
   } else if (t < 103.48) {
     const n = utils.invLerp(101.65, 103.48, t);
     const ok = drawAssetShot(dc, ctx, 'singleLeafMist', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.12, vignette: 0.18,
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.08, vignette: 0.14,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a28', shotLabel: '宛若一叶障目 · 前景赤叶特写' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 1, goldDust: 26, mode: 'star', seed: 902 });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 16, mode: 'star', seed: 902 });
   } else {
     const n = utils.invLerp(103.48, 106.73, t);
     const ok = drawAssetShot(dc, ctx, 'mountainsVast', {

@@ -31,18 +31,17 @@ export function draw(ctx) {
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06_night', shotLabel: '深夜悬笔心跳停顿' });
     drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 12, mode: 'modern', seed: 500 });
-  } else if (t < 50.95) {
-    const ok = drawAssetShot(dc, ctx, 'modernPenHover', {
-      zoomFrom: 1, zoomTo: 1,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a17', shotLabel: '笔尖悬停凝墨特写' });
   } else if (t < 54.06) {
-    const n = utils.invLerp(50.95, 54.06, t);
-    const ok = drawAssetShot(dc, ctx, 'inkDropPaper', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.12, vignette: 0.20,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a18', shotLabel: '墨滴坠纸绽开青墨与微红涟漪' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 10, butterflies: 1, goldDust: 24, mode: 'star', seed: 502 });
+    // 49.38 - 54.06s: 墨滴入梦同机位 5 帧序列（目前接入 a17 悬墨 → a18 坠纸初绽平滑叠化）
+    const n = utils.invLerp(49.38, 54.06, t);
+    const shotOpts = { tNorm: n, zoomFrom: 1.0, zoomTo: 1.04, vignette: 0.12 };
+    const ok = drawAssetShot(dc, ctx, 'modernPenHover', shotOpts);
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a17', shotLabel: '笔尖悬停凝墨特写' });
+    const dropMix = utils.smoothstep(50.65, 51.08, t);
+    if (dropMix > 0) {
+      drawAssetShot(dc, ctx, 'inkDropPaper', { ...shotOpts, alpha: dropMix });
+      drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 12, mode: 'star', seed: 502 });
+    }
   } else {
     // 54.06 - 59.12s: 「你嫣然一笑 / 让我魂牵梦绕」雾中绯红轻纱与回眸倩影
     const n = utils.invLerp(54.06, 59.12, t);

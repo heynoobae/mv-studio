@@ -12,7 +12,8 @@ export function draw(ctx) {
     flushArtLayer,
   } = shared;
 
-  drawCeladonPaperBase(ctx, { celadonAmt: 0.92, goldGlowX: width * 0.70, goldGlowY: height * 0.25 });
+  // ch06 全程由 100% 不透明满幅原画承载，仅填纯底色（避免隐藏层每帧重复跑 p5.brush bleed 拖慢 30 倍渲染）
+  ctx.p.background(shared.PALETTE.celadonPaper);
   const dc = beginArtLayer(ctx);
 
   if (t < 61.10) {

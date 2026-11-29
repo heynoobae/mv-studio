@@ -282,12 +282,20 @@ export function drawAssetShot(dc, ctx, assetKey, opts = {}) {
   return true;
 }
 
-// 同构图 2 帧微动作柔化叠化（如闭眼→落泪、手指靠近→轻贴眉梢）
+// 同构图 2 帧微动作柔化叠化（不透明底层 + 顶层 alpha=m 混合，数学上严格等于 B*m + A*(1-m)，零半透明发虚闪烁）
 export function drawAssetCrossfade(dc, ctx, keyA, keyB, mix, opts = {}) {
   const m = ctx.utils.clamp(mix);
-  const okA = m < 0.999 ? drawAssetShot(dc, ctx, keyA, { ...opts, alpha: (1 - m) * (opts.alpha ?? 1) }) : false;
-  const okB = m > 0.001 ? drawAssetShot(dc, ctx, keyB, { ...opts, alpha: m * (opts.alpha ?? 1) }) : false;
-  return okA || okB;
+  const baseAlpha = opts.alpha ?? 1;
+  const hasA = hasAsset(ctx, keyA);
+  const hasB = hasAsset(ctx, keyB);
+  if (hasA && hasB) {
+    const okA = m < 0.999 ? drawAssetShot(dc, ctx, keyA, { ...opts, alpha: baseAlpha }) : false;
+    const okB = m > 0.001 ? drawAssetShot(dc, ctx, keyB, { ...opts, alpha: m * baseAlpha }) : false;
+    return okA || okB;
+  }
+  if (hasA) return drawAssetShot(dc, ctx, keyA, { ...opts, alpha: baseAlpha });
+  if (hasB) return drawAssetShot(dc, ctx, keyB, { ...opts, alpha: baseAlpha });
+  return false;
 }
 
 // 双时空斜切分屏共振（用于「我把回忆写成诗 ↔ 为你奋笔疾书」等跨时空动作匹配）
