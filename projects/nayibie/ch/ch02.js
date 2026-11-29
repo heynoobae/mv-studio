@@ -9,7 +9,6 @@ export function draw(ctx) {
     drawAssetCrossfade,
     drawPendingAssetCard,
     drawRainOverlay2D,
-    drawEtherealParticles2D,
     flushArtLayer,
   } = shared;
 
@@ -34,7 +33,6 @@ export function draw(ctx) {
       tNorm: n, zoomFrom: 1.02, zoomTo: 1.08, panYFrom: 0.01, panYTo: -0.01, vignette: 0.22,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a04', shotLabel: '执笔落墨微距特写' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 16, mode: 'modern', seed: 202 });
   } else if (t < 20.83) {
     const n = utils.invLerp(18.37, 20.83, t);
     const ok = drawAssetShot(dc, ctx, 'modernHeroProfile', {

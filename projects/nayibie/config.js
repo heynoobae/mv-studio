@@ -24,6 +24,7 @@ export const config = {
     modernWindowRain: 'assets/a01_modern_window_rain_dusk.png',
     modernDeskEmpty: 'assets/a02_modern_desk_empty.png',
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
+    modernPenCloseup: 'assets/a04_modern_pen_01.png',
     modernInviteClosed: 'assets/a07_modern_invite_01_closed_twilight.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
     browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
