@@ -849,7 +849,7 @@ Make one local edit to this finished 16:9 paper watercolor. Where the pale blush
 
 ### a07b · 指尖微触丝带（2026-11-29）
 
-右手从偏右的上缘探入，食指与拇指轻碰淡粉丝带，蜡封仍闭合。将 ImageGen 生成的手部、接触阴影及带缘局部合回第 1 帧的固定底图。两张 1664 × 936 PNG 中有 77,385 个 RGB 像素发生变化，95.03% 完全相同。蜡印、花枝、窗光、纸笔及底部 22% 的取样区域均为逐像素相同。镜内在 21.37–21.75 秒叠入第 2 帧，维持母本不透明。[无字第 2 帧](../assets/a07b_modern_invite_02_touch.png)
+右手从偏右的上缘探入，食指与拇指轻碰淡粉丝带，蜡封仍闭合。将 ImageGen 生成的手部、接触阴影及带缘局部合回第 1 帧的固定底图。两张 1664 × 936 PNG 中有 77,385 个 RGB 像素发生变化，95.03% 完全相同。蜡印、花枝、窗光、纸笔及底部 22% 的取样区域均为逐像素相同。镜内在 21.37–21.75 秒叠入第 2 帧，维持母本不透明。[上缘入画初版存档](media/122_blooper_a07b_ghost_hand.png)
 
 <details>
 <summary>内置 ImageGen 局部编辑提示词</summary>
@@ -886,3 +886,21 @@ EDIT for a two-frame animation. IMAGE 1 is the exact clean background plate, IMA
 以 a06 的黄昏桌边视点为参照，向后拉开取景。右手从右下角伸入，拇食指握住笔杆，中指收拢在握位下方。金尖向左上触纸，触点约在幅宽 61%、幅高 59% 处。沿展开书本的可见外缘估算，其投影占画幅约 43%（包含被手挡住的书面）。画面顶部约 42% 留出连续的烟蓝暮紫纸色。[前次反向握笔版](media/137a_a04_prior_reverse_angle.png) · [正式无字首帧](../assets/a04_modern_pen_01.png)
 
 第 2 章沿用原有缓推。已逐张核验 15.38、16.65、17.62、18.35 秒，笔尖与单道淡墨均清晰；18.35 秒的两行题词完整落在上方雾色中。项目检查通过。
+
+### a07b · 指尖轻触丝带，右下入画修订
+
+以 `a07_modern_invite_01_closed_twilight.png` 锁定黄昏桌面，以 `a30b_dawn_02_close_book.png` 参照微暖肤色、腕宽与雾灰袖口。右手从画幅右缘约 71% 高处平缓伸入，拇指与食指在约 (60%, 43%) 处轻搭丝带。浅玫瑰蜡封与三角封舌仍然贴合。[正式无字第 2 帧](../assets/a07b_modern_invite_02_touch.png)
+
+1664 × 936 成图与第 1 帧逐像素比较，120,973 个 RGB 像素发生变化，92.233% 完全一致。下一帧 `a07c` 从这张修订图接续丝带松动的动作。
+
+已核验 20.84、21.56、21.80、22.55、23.35 秒的镜内画面。22.55 秒可见完整触带动作。末句竖排行楷的起点调至幅高 19%，与手腕留出间距。项目检查通过。
+
+<details>
+<summary>内置 ImageGen 生成与手势修订提示词</summary>
+
+精准局部编辑，重做一张 16:9 水彩动画第二帧。图1为固定原片，图2仅为手模。图1整张原样保留，禁止重构桌子、信封、丝带、封舌、花枝、火漆、上缘小纸笔、桃杏窗光和纸面。只把图2中同一位成年男子的健康右手画进图1，重新摆成放松触带的手势。观察图2的拇指根部掌垫、贴着书页的饱满指肚、柔软的关节轮廓、比例相称的、有肉感的腕部和冷灰袖口；用微暖自然的浅蜜桃肤色和透明肉色阴影，指甲短而圆，关节平顺。避免凸骨、青筋、爪形、僵硬、灰白肤色以及过度写实。
+构图和动作优先：这是一只水平伸向桌面的右手，腕关节完全出现在右侧偏下方。画面右边缘在 y=65–74% 处裁住一点浅雾灰棉麻袖口；袖口与正常宽度手腕大致位于 x=90–100%、y=62–76%。绝对不要有任何肢体从顶边或底边伸进来。整个动作是由右下朝左上平缓地探向丝带，掌部和手腕在接触点的右下侧。手掌自然微侧，拇指与食指做细小、放松的浅捏势，两枚指腹轻轻搭在水平穿过蜡封那条带子的右端（x≈60%, y≈43%，原丝带与信封右侧边缘的交点），下沉几毫米，正在犹豫。只有局部带缘微微弯，蜡封和信封始终未动。其余三指向左自然层叠、舒展开来，微弯但不蜷紧。掌宽与腕宽是正常成年男性比例，手背保留肌肉厚度和柔润的明暗，手臂由右框平缓掠入，袖口只露一角。手在本幅是安静的配角，最多占约8%画面。拒绝为了缩小占比而拉长手指或手腕。画面原有的桌沿光和紫灰阴影自然染到掌侧，手腕落下极轻接触影。图1的原始注册位、边界、透视、颗粒和所有颜色务必逐像素对齐，便于和第一帧无缝叠化。无人脸、无文字、无文字印章、无饰物、无水印或边框。只输出完整单幅。
+
+Refine this watercolor animation cel, keeping the contact point fixed. Image 1 is the clean, exact still background. Image 2 is the character reference, study the natural fleshy adult male right thumb, three gently extended fingers and broad healthy wrist, especially the warm ochre half-tones between his fingers. Image 3 is a composition draft: the hand is reaching almost horizontally, fingers partly hidden and wrist a little too high/pale. Keep its fingertip contact anchored at the right end of the band on image 1 (60.5%,43%). Let the wrist and tiny sliver of fog-grey linen cuff shift farther DOWN along the right edge: wrist centre around (94%,70%), with the last bit of sleeve cut by the right frame between heights 61% and 82%. The hand therefore leads up and left, while resting almost parallel to the table. It should be in three-quarter view with a little palm side visible, like the book hand in reference 2. Medium-sized male hand in proportion to the envelope, slight warmth and blood in fleshy fingertip pads, normal broad wrist. The index and thumb are in an EASY LOOSE PINCH, pads meeting the pink ribbon without raising the seal. Other relaxed fingers are softly layered with credible joints; show a hint of at least one other finger's edge so the result reads as a hand at rest. Gentle, hesitant gesture. Avoid a tight O-shaped claw, large hand inflated like a glove, gaunt bones, conspicuous veins, white waxy skin, long nails. Very small sleeve cuff from lower right. Draw only the hand, local shadow and a hairline of ribbon flex over the same locked scene as Image 1, only 8% available coverage. Do not redraw the full background. No arm or hand at the top edge. Match the peach dusk light in the hand and matte watercolor texture. Preserve sealed envelope silhouette, sprig, wax and original ribbon, table, paper grain, original vectors of light, pen corner, no text, no new seals or marks. Single full-frame 16:9.
+
+</details>

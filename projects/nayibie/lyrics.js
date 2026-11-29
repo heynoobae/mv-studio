@@ -85,7 +85,7 @@ export const lyrics = [
       layout: 'vertical-right',
       theme: 'light',
       anchorX: 0.86,
-      anchorY: 0.34,
+      anchorY: 0.19,
       ribbon: null,
       segments: [
         { text: '去做个嘉宾', col: 0, size: 0.78, color: 'twilightInk' },
