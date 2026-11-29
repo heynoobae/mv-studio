@@ -43,6 +43,7 @@ export const config = {
     starnightGazeHeroine: 'assets/a26b_starnight_gaze_heroine.png',
     starnightGazeBoth: 'assets/a26c_starnight_both_close.png',
     starnightHandReach: 'assets/a24b_starnight_hand_reach.png',
+    starnightParting: 'assets/a27_starnight_parting_01.png',
     modernDawnDesk: 'assets/a30_dawn_01_desk.png',
     mountainsVast: 'assets/a29_mountains_vast.png',
   },

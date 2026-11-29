@@ -346,7 +346,7 @@ export const lyrics = [
     poetic: {
       layout: 'diag-stair',
       theme: 'dark',
-      anchorX: 0.26,
+      anchorX: 0.70,
       anchorY: 0.26,
       segments: [
         { text: '一眼', dx: -0.08, dy: -0.05, size: 0.90, color: 'goldBright', rot: -0.04 },

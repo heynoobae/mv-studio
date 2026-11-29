@@ -24,12 +24,9 @@ export function draw(ctx) {
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a24b', shotLabel: '星夜天青广袖伸手触碰飘散红纱' });
     drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'star', seed: 904 });
   } else if (t < 101.65) {
-    const n = utils.invLerp(98.67, 101.65, t);
-    const ok = drawAssetShot(dc, ctx, 'starnightParting', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: 0.01, panXTo: -0.015, vignette: 0.20,
-    });
+    // 四帧共用一个固定机位，花瓣与金粉随原画递进。
+    const ok = drawAssetShot(dc, ctx, 'starnightParting', { zoomFrom: 1, zoomTo: 1 });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a27', shotLabel: '红衣渐入天青月雾深处' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 26, butterflies: 3, goldDust: 30, mode: 'star', seed: 901 });
   } else if (t < 103.48) {
     const n = utils.invLerp(101.65, 103.48, t);
     const ok = drawAssetShot(dc, ctx, 'singleLeafMist', {
