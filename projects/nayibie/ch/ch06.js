@@ -1,0 +1,64 @@
+// Chapter 06 — 副歌一叠 · 眉轻抚与千帆 (59.12s - 71.13s, S06)
+// 59.12s 女声入古境 → 61.10s 精准卡「眉」字切入已验收基准原画 closeup_brow_caress.png！→ 65.15s 爱尽千帆
+export function draw(ctx) {
+  const { width, height, t, utils, shared } = ctx;
+  const {
+    drawCeladonPaperBase,
+    beginArtLayer,
+    drawAssetShot,
+    drawAssetCrossfade,
+    drawPendingAssetCard,
+    drawEtherealParticles2D,
+    flushArtLayer,
+  } = shared;
+
+  drawCeladonPaperBase(ctx, { celadonAmt: 0.92, goldGlowX: width * 0.70, goldGlowY: height * 0.25 });
+  const dc = beginArtLayer(ctx);
+
+  if (t < 61.10) {
+    // 59.12 - 61.10s: 女声弱起初揭宋画天青古渡（60.37s 整拍完全明朗）
+    const n = utils.invLerp(59.12, 61.10, t);
+    const ok = drawAssetShot(dc, ctx, 'ancientFerryWide', {
+      tNorm: n, zoomFrom: 1.05, zoomTo: 1.0, panXFrom: -0.015, panXTo: 0,
+    });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a20', shotLabel: '宋画天青古渡揭幕' });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 22, mode: 'celadon', seed: 601 });
+  } else if (t < 65.15) {
+    // 61.10 - 65.15s: 点题核心大特写《那一别你眉轻抚》（已验收大师级工笔原画 browCaress！）
+    const n = utils.invLerp(61.10, 65.15, t);
+    drawAssetShot(dc, ctx, 'browCaress', {
+      tNorm: n,
+      zoomFrom: 1.0,
+      zoomTo: 1.055,
+      panXFrom: 0.0,
+      panXTo: -0.01,
+    });
+    // 左侧轻柔提亮留白保障竖排行楷呼吸感
+    const leftGrad = dc.createLinearGradient(0, 0, width * 0.28, 0);
+    leftGrad.addColorStop(0, 'rgba(244, 246, 242, 0.25)');
+    leftGrad.addColorStop(1, 'rgba(244, 246, 242, 0)');
+    dc.fillStyle = leftGrad;
+    dc.fillRect(0, 0, width * 0.28, height);
+
+    drawEtherealParticles2D(dc, ctx, { petalCount: 14, butterflies: 0, goldDust: 24, mode: 'celadon', seed: 602 });
+  } else {
+    // 65.15 - 71.13s: 「爱尽千帆归来余生以命相护」大留白全景缓推进至垂柳中景（或接千帆远影）
+    const n = utils.invLerp(65.15, 71.13, t);
+    const secondKey = shared.hasAsset(ctx, 'ancientSailsMist') ? 'ancientSailsMist' : 'ancientFerryMid';
+    const sailMix = utils.smoothstep(0.52, 0.85, n);
+    const ok = drawAssetCrossfade(dc, ctx, 'ancientFerryWide', secondKey, sailMix, {
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: 0.008, panXTo: -0.012,
+    });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a20/a20b', shotLabel: '天青古渡全景与垂柳中景' });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 16, butterflies: 1, goldDust: 22, mode: 'celadon', seed: 603 });
+  }
+
+  // 59.12 - 59.85s 承接上一章月白天青溶入淡开
+  if (t < 59.85) {
+    const fadeIn = 1 - utils.smoothstep(59.12, 59.85, t);
+    dc.fillStyle = `rgba(244, 246, 242, ${fadeIn.toFixed(3)})`;
+    dc.fillRect(0, 0, width, height);
+  }
+
+  flushArtLayer(ctx);
+}
