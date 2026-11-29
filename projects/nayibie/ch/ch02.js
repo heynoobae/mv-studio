@@ -19,10 +19,15 @@ export function draw(ctx) {
   if (t < 15.37) {
     const n = utils.invLerp(11.94, 15.37, t);
     const ok = drawAssetShot(dc, ctx, 'modernHeroWriting', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.05, panXFrom: 0, panXTo: -0.01, vignette: 0.20,
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.05, panXFrom: 0, panXTo: -0.01, vignette: 0.12,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a03', shotLabel: '雨夜窗边伏案写诗' });
-    drawRainOverlay2D(dc, ctx, { intensity: 0.72, glassDrops: 12, seed: 201 });
+    dc.save();
+    dc.beginPath();
+    dc.rect(0, 0, width * 0.34, height);
+    dc.clip();
+    drawRainOverlay2D(dc, ctx, { intensity: 0.52, glassDrops: 8, seed: 201 });
+    dc.restore();
   } else if (t < 18.37) {
     const n = utils.invLerp(15.37, 18.37, t);
     const ok = drawAssetShot(dc, ctx, 'modernPenCloseup', {
