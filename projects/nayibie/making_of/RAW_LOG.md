@@ -691,3 +691,16 @@ Make one local edit to this finished 16:9 paper watercolor. Where the pale blush
 ### a04 · 黄昏执笔起笔（第 1/4 帧）
 
 左下的手轻扶米白纸缘，右手执黑金钢笔从左上向右下触纸。一线杏粉暮光掠过淡墨起笔。第 2 章 15.37–18.37 秒通过 `modernPenCloseup` 调用这张 1664 × 936 原画。在 17.62 秒实拍中，程序金尘落在笔迹旁，因此去掉本镜金尘层。重新核对 15.38、16.65、17.62、18.35 秒，四帧均能分辨笔尖与第一笔。18.35 秒的行楷横跨笔杆上部及指背，笔尖在题字下方。[无字原画](../assets/a04_modern_pen_01.png) · [带金尘的初次实拍](media/122a_a04_pen_gold_dust_17s.png) · [17.62 秒定稿实拍](media/122b_prod_ch02_a04_first_stroke_17s.png)
+
+### a07b · 指尖微触丝带（2026-11-29）
+
+右手从偏右的上缘探入，食指与拇指轻碰淡粉丝带，蜡封仍闭合。将 ImageGen 生成的手部、接触阴影及带缘局部合回第 1 帧的固定底图。两张 1664 × 936 PNG 中有 77,385 个 RGB 像素发生变化，95.03% 完全相同。蜡印、花枝、窗光、纸笔及底部 22% 的取样区域均为逐像素相同。镜内在 21.37–21.75 秒叠入第 2 帧，维持母本不透明。[无字第 2 帧](../assets/a07b_modern_invite_02_touch.png)
+
+<details>
+<summary>内置 ImageGen 局部编辑提示词</summary>
+
+制作电影微动序列的第二帧，只编辑所附的第一张《雨暮未启请柬》。图1就是要保留的完整背景底片，图2仅借男主手指与棉麻袖口的水彩画风。输出单幅16:9。以图1原样作为固定图层，不移动、缩放、改画信封、印蜡、缎带、阴影、木纹、纸张颗粒、笔尖或光斑。只在这张底片上添一个小而精巧的局部动作：一只青年男子的右手由画面右上方探入，手腕由右上边缘裁切，仅微露一点图2式浅雾灰棉麻袖口；手背向镜头，手指斜向左下，手型清俊修长、自然松弛，指节与指甲干净自然，所有手指解剖可信。大拇指和食指尖在**信封靠右侧、玫瑰蜡封右边、淡粉带身与信封右缘相遇的位置（约 x60.5%, y43%）**一上一下，轻点那根淡粉细带的下边，接触、几乎不提起，带缘只出现一丝弯曲。其余三指略收，保留犹豫的空隙。手轻巧，不挡住原有金枝花纹与蜡印，不要把袖子画成一大片，手上无饰物；右手只占有必要的很小的局部，尽可能保留95%原画。淡杏窗光染到指节，右侧烟蓝阴影、透出冷压纸纹的手绘透明水彩，与母本相同，不要写真或三维皮肤。最重要的是一眼看出指肚确实和现有带缘接触。前一帧里的其他一切静止：封舌平贴、无内卡露出，蜡封原位，下方22%逐像素保留。仅此一只右手入镜，无脸无身体，勿添文字、印文、图章、水印或边框。
+
+EDIT for a two-frame animation. IMAGE 1 is the exact clean background plate, IMAGE 2 shows the correct fingertips gesture at the correct ribbon point, but its hand is too large and its cuff hides the far upper-right paper and pen. Use IMAGE 1 as the untouched canvas. Put a smaller, slender version of that same elegant right hand pointing downward to the ribbon: maintain the pad of the index finger and thumb softly touching the very same ribbon point at x60.5%, y42% on Image 1. PIVOT the hand around the fingertip contact so the wrist comes from the TOP edge of the picture, around x74–80%, rather than traversing from the right edge. Angle from upper right down to lower left. The palm must be short and narrow in perspective, hand gracefully foreshortened as it reaches downward from above. Only a very slim little sliver of fog-gray linen cuff clipped by the top border, no extended forearm. Keep the entire hand in the slender diagonal between the contact and the top edge (most of the bounding rectangle stays empty); only ~4% of total picture area contains the new form. Do not draw anything new in the rightmost 16%, where the existing blurry original corner of paper and black/gold pen must remain fully visible exactly as it is in Image 1. Grazing touch only: not picking up the ribbon, just a tiny flex. Preserve the original watercolor hand anatomy and the slight tension in the opposing thumb and index, no face or other body parts. All paper, twig, wax, lilac shadows and peach reflections, envelope folds, left ribbon tail and 22% bottom margin must be pixel-registered with the master. No new seals, writing, marks. A single final landscape animation frame 16:9.
+
+</details>

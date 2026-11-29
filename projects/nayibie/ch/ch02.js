@@ -6,7 +6,6 @@ export function draw(ctx) {
     drawModernSapphireBase,
     beginArtLayer,
     drawAssetShot,
-    drawAssetCrossfade,
     drawPendingAssetCard,
     drawRainOverlay2D,
     flushArtLayer,
@@ -41,13 +40,15 @@ export function draw(ctx) {
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06', shotLabel: '垂眸微怔侧颜' });
     drawRainOverlay2D(dc, ctx, { intensity: 0.55, glassDrops: 8, seed: 203 });
   } else {
-    // 后续微动帧沿用 a07 的固定机位。
+    // 母本保持不透明，指尖淡入时桌纹与窗光始终原位可见。
+    const fixedShot = { zoomFrom: 1, zoomTo: 1 };
+    const closed = drawAssetShot(dc, ctx, 'modernInviteClosed', fixedShot);
+    const touchMix = utils.smoothstep(21.37, 21.75, t);
+    const touched = touchMix > 0 && drawAssetShot(dc, ctx, 'modernInviteTouch', { ...fixedShot, alpha: touchMix });
     const n = utils.invLerp(20.83, 23.74, t);
     const openMix = ctx.assets?.modernInviteOpen ? utils.smoothstep(0.32, 0.78, n) : 0;
-    const ok = drawAssetCrossfade(dc, ctx, 'modernInviteClosed', 'modernInviteOpen', openMix, {
-      zoomFrom: 1, zoomTo: 1,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a07/a08', shotLabel: '压纹婚礼请柬' });
+    const opened = openMix > 0 && drawAssetShot(dc, ctx, 'modernInviteOpen', { ...fixedShot, alpha: openMix });
+    if (!closed && !touched && !opened) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a07/a08', shotLabel: '压纹婚礼请柬' });
   }
 
   flushArtLayer(ctx);

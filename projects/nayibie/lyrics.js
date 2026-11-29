@@ -36,7 +36,7 @@ export const lyrics = [
       theme: 'light',
       ribbon: null,
       segments: [
-        { text: '不想去参加', x: 0.80, y: 0.24, size: 0.58, color: 'twilightInk', rot: -0.03 },
+        { text: '不想去参加', x: 0.84, y: 0.24, size: 0.58, color: 'twilightInk', rot: -0.03 },
         { text: '你的婚礼', x: 0.79, y: 0.82, size: 0.68, color: 'twilightInk', rot: 0.02 },
       ],
     },
