@@ -877,6 +877,12 @@ EDIT for a two-frame animation. IMAGE 1 is the exact clean background plate, IMA
 
 ### a04 · 依实拍校正握笔手势
 
-初版的笔尾伸出食指外侧，右手像在指尖捏笔。修订时参照同一视点的真实右手照片，校正手背朝向和虎口位置。手背斜向镜头，笔杆朝虎口回靠，拇、食指从两侧收住握位，其余指节自然遮挡。笔尖向右下轻触纸面，触点在幅宽约 46%、幅高约 73% 处。[握笔摄影参照](https://www.tiffanystorevn.com/blog/huong-dan-su-dung-but-may-dung-cach/) · [初版存档](media/124a_a04_pinched_pen_original.png) · [修订首帧](../assets/a04_modern_pen_01.png)
+初版的笔尾伸出食指外侧，右手像在指尖捏笔。修订时参照同一视点的真实右手照片，校正手背朝向和虎口位置。手背斜向镜头，笔杆朝虎口回靠，拇、食指从两侧收住握位，其余指节自然遮挡。笔尖向右下轻触纸面，触点在幅宽约 46%、幅高约 73% 处。[握笔摄影参照](https://www.tiffanystorevn.com/blog/huong-dan-su-dung-but-may-dung-cach/) · [初版存档](media/124a_a04_pinched_pen_original.png) · [前次握姿修订存档](media/137a_a04_prior_reverse_angle.png)
 
 项目检查通过。重新渲染并逐张核验第 2 章 15.38、16.65、17.62、18.35 秒，金尖和第一笔淡墨均清晰。18.35 秒的既有行楷经过上方笔杆，握位与触纸点在字下方。
+
+### a04 · 右后侧俯视执笔首帧
+
+以 a06 的黄昏桌边视点为参照，向后拉开取景。右手从右下角伸入，拇食指握住笔杆，中指收拢在握位下方。金尖向左上触纸，触点约在幅宽 61%、幅高 59% 处。沿展开书本的可见外缘估算，其投影占画幅约 43%（包含被手挡住的书面）。画面顶部约 42% 留出连续的烟蓝暮紫纸色。[前次反向握笔版](media/137a_a04_prior_reverse_angle.png) · [正式无字首帧](../assets/a04_modern_pen_01.png)
+
+第 2 章沿用原有缓推。已逐张核验 15.38、16.65、17.62、18.35 秒，笔尖与单道淡墨均清晰；18.35 秒的两行题词完整落在上方雾色中。项目检查通过。
