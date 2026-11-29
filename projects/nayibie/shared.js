@@ -309,6 +309,7 @@ export function drawSplitScreenAssets(dc, ctx, leftKey, rightKey, opts = {}) {
   dc.closePath();
   dc.clip();
   const hasL = drawAssetShot(dc, ctx, leftKey, leftOpts);
+  if (opts.leftParticles) drawEtherealParticles2D(dc, ctx, opts.leftParticles);
   dc.restore();
 
   // 右半屏
@@ -320,7 +321,12 @@ export function drawSplitScreenAssets(dc, ctx, leftKey, rightKey, opts = {}) {
   dc.lineTo(xBot, height);
   dc.closePath();
   dc.clip();
-  const hasR = drawAssetShot(dc, ctx, rightKey, rightOpts);
+  let hasR = drawAssetShot(dc, ctx, rightKey, rightOpts);
+  if (opts.rightNextKey && opts.rightMix > 0) {
+    // 在不透明首帧上叠入续帧，使两张原画中相同的纸色保持稳定。
+    const hasNext = drawAssetShot(dc, ctx, opts.rightNextKey, { ...rightOpts, alpha: opts.rightMix });
+    hasR = hasR || hasNext;
+  }
   dc.restore();
 
   // 纤细鎏金斜切分割线

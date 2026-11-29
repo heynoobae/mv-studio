@@ -48,6 +48,7 @@ export const config = {
     heroineSmile: 'assets/a22_heroine_smile_01_glance.png',
     heroineSmileRadiant: 'assets/a22b_heroine_smile_02_radiant.png',
     ancientScrollWrite: 'assets/a23_ancient_scroll_01.png',
+    ancientScrollPetals: 'assets/a23b_ancient_scroll_02_petals.png',
     starnightCouple: 'assets/a24_starnight_couple_moon.png',
     starnightButterflies: 'assets/a25_starnight_butterflies.png',
     starnightGazeHero: 'assets/a26_starnight_gaze_hero.png',

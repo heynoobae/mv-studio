@@ -34,10 +34,13 @@ export function draw(ctx) {
       splitX,
       slant: 0.07,
       leftOpts: { tNorm: n, zoomFrom: 1.02, zoomTo: 1.08, vignette: 0.16 },
-      rightOpts: { tNorm: n, zoomFrom: 1.0, zoomTo: 1.08, vignette: 0.10 },
+      leftParticles: { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'celadon', seed: 702 },
+      // 两帧共用固定取景，在左移后的笔锋与斜切线之间留出间距。
+      rightOpts: { zoomFrom: 1, zoomTo: 1, panXFrom: 0.03, panXTo: 0.03 },
+      rightNextKey: 'ancientScrollPetals',
+      rightMix: utils.smoothstep(79.00, 79.25, t),
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'celadon', assetId: 'a04 + a23', shotLabel: '双时空斜切分屏 · 为你奋笔疾书写我情深入骨' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'celadon', seed: 702 });
 
     // 82.12 - 83.14s: 呼应突出反拍，朱砂红绸高速掠过画面无缝切入 ch08 绀青星夜！
     if (t > 82.12) {
