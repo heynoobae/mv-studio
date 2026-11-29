@@ -517,3 +517,16 @@ Gate C v5.1 独立[暮色稿](../../../雨窗诗稿-烟雨青灰暮色.png)（16
 Edit this finished watercolor minimally. Glaze the whole ribbon with muted dried-rose crimson pigment, a dusty mid-value #a36371 with #774c59 at folds, to read as a soft poignant red at viewing size. Shift the closed square invitation a little to the lower left, wreath center x39% y53%. The bow is still tied at left lower paper edge and the shorter curled tail stays above the completely quiet bottom 20%. Keep the soft diagonal wet window light, white blind-embossed floral wreath, dark blue-gray scumbled desk, blurred corner of poem paper and pen nib, same matte rough-paper watercolor texture and overall 16:9 framing. One still, no text, no human, no hands.
 
 </details>
+
+### 《雨暮写诗》黄昏雨窗原画（2026-11-29）
+
+内置 ImageGen 使用 `a20_ancient_ferry_wide.png` 的粗纹冷压纸与湿画柔边，借 `47_gate_c_v5_pale_mist_watercolor.jpg` 定位左窗、书桌和男子的背影。蜜桃杏金余晖从雨窗延至桌面，奶茶粉信封与错开半张的象牙白内卡放在笔记本左侧。原画作为独立版本保存。[1664 × 936 无字 PNG](../assets/a03_modern_hero_writing_magic_hour.png)
+
+<details>
+<summary>生成提示词</summary>
+
+绘制单幅16:9满版横屏当代诗意插画《雨暮写诗》，一张能看到透明湿画笔触与矿物沉淀的手绘纸本水彩。参考图1 a20 仅取它细腻的传统冷压水彩纸粗纹、颜料在纸齿的沉积、湿中湿柔边、大面积会呼吸的淡洗和干笔焦点，不带入古装人物、江山、船或垂柳。参考图2 47_ 只沿用其机位与空间，左侧雨窗垂轻纱，右下的现代年轻男子以略高机位的四分之三后背朝我们，朝左下低头，桌面从近处向窗边延伸。现在是白昼最后几分钟的雨中黄昏，光色需要明显从参考图的苍白调整到柔和、清透、有分量的烟蓝暮靛和淡丁香暮紫，一抹渐熄的蜜桃杏金晚霞。用薄叠的粉蓝与蜜桃表达明亮又伤感的暮色，切勿高饱和粉紫或动漫赛璐璐。
+约55%为有空气感的烟蓝靛青、灰丁香、浅暮紫互相渗开；画面中上和右上合计约45%留作连贯、清透的暮色洗染大留白，纸纹可见，不画具体物件或云团。约30%的柔霞集中在左窗与桌沿：窗玻璃布着细小淅沥雨痕，轻纱透出远处低低一带、几乎消失在水汽里的夕照，淡蜜桃与杏金相融，向两端化入凉紫灰。不要画出太阳圆盘或硬光束；像暮霭里隔着潮湿空气望见河岸最后的余晖，不画桥和楼房。少许斜斜的霞光落在木纹与纸边，柔暖而安静。让观者感受到一天将尽与往事浮现。
+男子在中偏右，头部放在画高约48%附近以免侵占上部留白，利落短碎发，轻薄浅雾灰棉麻衬衫。后脑、后颈及衣肩形成清楚而自然的手绘剪影。面部完全朝纸面且被后脑或肩膀遮住，绝无眼鼻嘴、侧脸剪影、镜面倒影或可辨五官。右手自然握一支黑金钢笔，笔尖触在米白手工纸笔记本上，左手轻压书页；只许若有若无的淡墨笔触，绝无可读文字。极简温润浅胡桃木桌角局部用干笔触，边缘向暮色晕开。靠近笔记本左侧是一套清楚易读的双层现代西式婚礼请柬：横长而薄的淡奶茶粉/暖香槟色西式信封平放在桌上，封口半开，里面一张独立的暖象牙白邀请卡朝斜上方抽出近一半。信封与卡要有两个明显错开的轮廓和不同的纸色，切勿绘成方形厚卡或第二本书。只在露出的内卡一角有一小枝优雅淡粉白花，旁沿极纤细哑光淡金边，卡面其余留白。信封旁轻垂一缕细的淡粉香槟丝带。请柬在手以外清楚可见，人物在写笔记本，未触请柬。画面仅窗纱、雨痕、桌角、男子、笔记本和这一套信封卡。全幅传统水彩，纸面哑光，无写实摄影、3D、塑料高光、暗红血色、白花圈、电脑、灯、杯、烟具、城市细节、印章、可读字母汉字、水印、装饰边框或字幕。
+
+</details>

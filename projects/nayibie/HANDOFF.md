@@ -6,6 +6,7 @@
 
 ## 1. Current Status (Clean Session Handoff Checkpoint)
 - **Active Branch**: `main`
+- 《雨暮写诗》独立原画已核图（1664 × 936）。以 `47_` 的藏颜背影和桌面为构图，以 `a20` 的冷压水彩纸为媒介参照。左窗与桌沿承接蜜桃杏金的暮光，上方用烟蓝与丁香紫留白。奶茶粉信封露出半张带小花枝的象牙白内卡。[无字原画](assets/a03_modern_hero_writing_magic_hour.png)
 - **6 道色温闸门状态**：✅ **全部 6 道闸门已通过实拍锁版**（含最新锁版的 **Gate C v5.1 · 烟雨青灰纸本水彩 + 现实藏颜**，`a03_modern_hero_writing.png` 已入库并完成 `ch02` `12.6s` 实拍，左窗雨幕裁剪限定 `0%–34%`）。
 - **Approved Master Plan**: **v3.1 — 2 分钟零重复高密微动版（`0.00s → 119.98s` · 11 章 `S01`–`S11` · 暂定 44 镜 / 50 张工笔原画含 9 组同机位微动序列，可随质量弹性微调）**
 - **Audio Truth Source**: `那一别你眉轻抚/music_analysis.json`（GPT 实测：`BPM = 80.00`，1 拍 `0.75s`，1 小节 `3.00s`，强拍 `0.37 + 3.00 × n`，已勘误 `魂牵梦绕` / `算是奖励` / 末遍 `千百度`）
