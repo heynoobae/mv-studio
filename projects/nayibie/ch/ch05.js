@@ -10,7 +10,6 @@ export function draw(ctx) {
     drawPendingAssetCard,
     drawEtherealParticles2D,
     drawInkPortalOverlay2D,
-    beatPulse,
     flushArtLayer,
   } = shared;
 
@@ -21,15 +20,12 @@ export function draw(ctx) {
   }
 
   const dc = beginArtLayer(ctx);
-  const pulse = beatPulse(t, 0.75, 0.37, 6.5);
 
   if (t < 50.95) {
-    const n = utils.invLerp(47.93, 50.95, t);
     const ok = drawAssetShot(dc, ctx, 'modernPenHover', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.09 + pulse * 0.008, vignette: 0.28,
+      zoomFrom: 1, zoomTo: 1,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a17', shotLabel: '笔尖悬停凝墨特写' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 4, butterflies: 0, goldDust: 20, mode: 'modern', seed: 501 });
   } else if (t < 54.06) {
     const n = utils.invLerp(50.95, 54.06, t);
     const ok = drawAssetShot(dc, ctx, 'inkDropPaper', {

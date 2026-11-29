@@ -27,6 +27,7 @@ export const config = {
     modernPenCloseup: 'assets/a04_modern_pen_01.png',
     modernInviteClosed: 'assets/a07_modern_invite_01_closed_twilight.png',
     modernInviteTouch: 'assets/a07b_modern_invite_02_touch.png',
+    modernPenHover: 'assets/a17_ink_01_hover.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
     browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
     browCaress: 'assets/closeup_brow_caress.png',
