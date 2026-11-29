@@ -33,11 +33,11 @@ export const lyrics = [
     pace: 'fast',
     poetic: {
       layout: 'split-wings',
-      theme: 'dark',
+      theme: 'light',
       ribbon: null,
       segments: [
-        { text: '不想去参加', x: 0.20, y: 0.19, size: 0.58, color: 'inkDeep', rot: -0.03 },
-        { text: '你的婚礼', x: 0.79, y: 0.82, size: 0.68, color: 'warmIvory', rot: 0.02 },
+        { text: '不想去参加', x: 0.80, y: 0.24, size: 0.58, color: 'twilightInk', rot: -0.03 },
+        { text: '你的婚礼', x: 0.79, y: 0.82, size: 0.68, color: 'twilightInk', rot: 0.02 },
       ],
     },
   },
@@ -49,12 +49,12 @@ export const lyrics = [
     pace: 'fast',
     poetic: {
       layout: 'vertical-right',
-      theme: 'dark',
+      theme: 'light',
       anchorX: 0.86,
       anchorY: 0.34,
-      ribbon: 'right-drape',
+      ribbon: null,
       segments: [
-        { text: '去做个嘉宾', col: 0, size: 0.78, color: 'warmIvory' },
+        { text: '去做个嘉宾', col: 0, size: 0.78, color: 'twilightInk' },
       ],
     },
   },

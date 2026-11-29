@@ -26,7 +26,7 @@
   - `assets/a02_modern_desk_empty.png`（`modernDeskEmpty`，1664 × 936）。`ch01` 的 `8.37–11.94s` 从斜侧微俯看向空书桌。摊开的米白笔记本尚未落笔，左侧是带淡绯灰丝带的未启请柬，右侧是黑金钢笔。此镜已移除金尘叠层，保留中上方与右上方的青灰留白。
   - `assets/a03_modern_hero_writing.png` (`modernHeroWriting` · GPT Gate C v5.1 · ✅ **已锁版 · `12.6s` 实拍通过**；烟雨青灰 45%–55% 纸本水彩 + 现实藏颜，左窗雨幕已裁剪 `0%–34%`，旧版 3D 风格与 v5 亮白版已归档 `media/46`, `media/47`)
   - 《雨夜写诗》蓝金雨光版已按独立 PNG 核图。桌上半开的香槟色信封斜露花枝象牙卡，人物以四分之三背影藏颜。正式镜头沿用上列 Gate C v5.1 原画。[独立原画，1664 × 936](assets/a03_modern_hero_writing_amber_rain.png)
-  - 暖象牙奶杏色棉纸中央以哑光淡香槟金细线画出交叠双戒，两枝金叶留出呼吸空间。左下玫瑰豆沙红细丝带结上有一枚暗绯红圆形火漆，边缘勾淡金。第 2 章沿用左上雨窗斜光、右上虚焦诗纸与黑金笔尖，底部约 18% 的青灰桌面供字幕使用。[a07 婚礼请柬母本 v3，1664 × 936](assets/a07_modern_invite_01_closed.png)
+  - `a07`《雨暮未启请柬》为第 2 章拆启序列第 1/4 帧，`modernInviteClosed` 已接入。约 40° 斜俯，信封中心约在画幅 (42%, 46%)，宽约 44%，丝带末端落在画高约 72.5%。奶茶粉薄信封合拢，淡金花枝、浅玫瑰香槟蜡印与淡粉香槟细丝带随左窗杏金余晖入画。右上约 28% 与底部 22% 的烟蓝暮紫木桌留给深暮靛行楷。[无字母本，1664 × 936](assets/a07_modern_invite_01_closed_twilight.png) · [旧版双戒构图](assets/a07_modern_invite_01_closed.png)
   - `assets/a19_dream_red_veil.png` (`dreamRedVeil` · Gemini Batch 1 · ✅ 已入库并完成 `ch05` `56.8s` 实拍，同步修掉 `sweeping-gold` 穿脸金线)
   - `assets/a20c_brow_caress_01_approach.png` (`browCaressApproach` · Gemini Batch 1 · ✅ 已入库并接入 `ch06` 3 帧微动，`61.3s` 实拍通过)
   - `assets/closeup_brow_caress.png` (`browCaress` · Antigravity · ✅ 已实拍 `62.0s`；人物造型参照，质感标杆以 `a20`/`a24`/`a29` 为准)
@@ -64,7 +64,7 @@
 | Chapter | File | Time Range | Assets Ready / Total | Status | Verified Preview `t` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `3/3`（片头、a01 黄昏雨窗、a02 空书桌均已实拍） | `verified` | `2.2`, `4.38`, `6.37`, `7.37`, `8.36`, `8.38`, `10.15`, `11.92` |
-| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` v3 双戒婚礼请柬，待 `a07b`、`a08`） | `in_progress` | `12.6`, `20.84`, `21.10`, `22.28`, `23.35` |
+| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` 黄昏未启请柬，待 `a07b`、`a07c`、`a08`） | `in_progress` | `12.6`（写诗），`20.84`、`21.55`、`22.28`、`23.35`（黄昏请柬） |
 | ch03 | `ch/ch03.js` | `23.74s - 35.58s` | `0/6` (含伞2帧 + 哭湿3帧 + 轻笑回忆) | `pending` | - |
 | ch04 | `ch/ch04.js` | `35.58s - 47.93s` | `0/6` (含 1.5s 反拍蒙太奇) | `pending` | - |
 | ch05 | `ch/ch05.js` | `47.93s - 59.12s` | `1/5` (✅ a19 墨雾红纱倩影已实拍，待心跳与墨滴3帧) | `in_progress` | `56.8` |

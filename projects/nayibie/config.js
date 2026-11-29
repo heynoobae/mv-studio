@@ -24,7 +24,7 @@ export const config = {
     modernWindowRain: 'assets/a01_modern_window_rain_dusk.png',
     modernDeskEmpty: 'assets/a02_modern_desk_empty.png',
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
-    modernInviteClosed: 'assets/a07_modern_invite_01_closed.png',
+    modernInviteClosed: 'assets/a07_modern_invite_01_closed_twilight.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
     browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
     browCaress: 'assets/closeup_brow_caress.png',
@@ -56,6 +56,7 @@ export const config = {
     silkWhite: '#fbfcfa',
 
     // 现代清冷琉璃雨夜
+    twilightInk: '#2f3a56',
     modernAbyss: '#101d2e',
     modernIndigo: '#192e47',
     modernGlass: '#29496b',
