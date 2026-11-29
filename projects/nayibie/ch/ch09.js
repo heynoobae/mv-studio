@@ -15,8 +15,16 @@ export function draw(ctx) {
   drawStarNightBase(ctx, { moonX: width * 0.56, moonY: height * 0.42, moonRadius: width * 0.25 });
   const dc = beginArtLayer(ctx);
 
-  if (t < 101.65) {
-    const n = utils.invLerp(95.15, 101.65, t);
+  if (t < 98.67) {
+    // 95.15 - 98.67s: 「那一别你眉轻抚」绀青夜伸手触碰飘散绯红轻纱特写（右侧 35% 干净夜空留白）
+    const n = utils.invLerp(95.15, 98.67, t);
+    const ok = drawAssetShot(dc, ctx, 'starnightHandReach', {
+      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: -0.008, panXTo: 0.008, vignette: 0.14,
+    });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a24b', shotLabel: '星夜天青广袖伸手触碰飘散红纱' });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'star', seed: 904 });
+  } else if (t < 101.65) {
+    const n = utils.invLerp(98.67, 101.65, t);
     const ok = drawAssetShot(dc, ctx, 'starnightParting', {
       tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: 0.01, panXTo: -0.015, vignette: 0.20,
     });

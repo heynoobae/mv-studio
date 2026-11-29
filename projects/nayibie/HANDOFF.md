@@ -4,19 +4,29 @@
 > **Rule**: Always read this file first when resuming, and update it before every commit / session handoff.
 > **Workspace Isolation Rule**: NEVER read, search, or reference any other song folders (`知我/`, `三国恋/`, `我的美丽/`, `HeyKong/`, etc.). Only access shared docs, `engine/`, `projects/_template/`, `那一别你眉轻抚/`, and `projects/nayibie/`.
 
-## 1. Current Status (Clean Session Handoff Checkpoint)
+## 1. Current Status (Clean Session Handoff Checkpoint · 2026-11-29 20:15)
 - **Active Branch**: `main`
-- 《雨暮写诗》独立原画已核图（1664 × 936）。以 `47_` 的藏颜背影和桌面为构图，以 `a20` 的冷压水彩纸为媒介参照。左窗与桌沿承接蜜桃杏金的暮光，上方用烟蓝与丁香紫留白。奶茶粉信封露出半张带小花枝的象牙白内卡。[无字原画](assets/a03_modern_hero_writing_magic_hour.png)
-- **6 道色温闸门状态**：✅ **全部 6 道闸门已通过实拍锁版**（含最新锁版的 **Gate C v5.1 · 烟雨青灰纸本水彩 + 现实藏颜**，`a03_modern_hero_writing.png` 已入库并完成 `ch02` `12.6s` 实拍，左窗雨幕裁剪限定 `0%–34%`）。
-- **Approved Master Plan**: **v3.1 — 2 分钟零重复高密微动版（`0.00s → 119.98s` · 11 章 `S01`–`S11` · 暂定 44 镜 / 50 张工笔原画含 9 组同机位微动序列，可随质量弹性微调）**
+- **全片核心进度总览**：
+  - ✅ **古风与收尾线大丰收（质感与实拍全面锁定，零返工）**：已实拍入库 **15 张**古风/尾奏原画——`ch06` 眉轻抚 3 帧微动全齐（`5/6` 仅差 `a21` 远帆）、`ch07` 女主嫣然一笑 2 帧微动（`2/4`）、`ch08` 满月星夜 + `a26`/`a26b`/`a26c` 180° 正反打三连镜与拆词排版封神（`4/5` 仅差 `a25` 金蝶）、`ch09` `a24b` 伸手触红纱 + `a29` 重山（`2/6`）、`ch10` 千百度（`1/1 verified`）、`ch11` `a30` v2.1 淡杏斜光无损版 + 终幕落印（`2/4`）。
+  - 🔄 **现代线（`ch01`–`ch05`）正处于「大师色盘三选一」最终定调关口**：
+    - 排雷实录：旧版 50% 单调灰蓝（`v5.1`）+ 白花圈方卡被抓出“像葬礼”（`83_`）、方形双戒卡“不像请柬”（`85_`）、三色白昼版带出阳光森林“太像度假”（`86_`）、纯冷深蓝配斑驳暗红信封“像纸嫁衣冥婚鬼片”（`87_`、`88_`）；
+    - **已落盘 2 张大师色盘试稿（`1664×936` 无损 PNG，均改用「双层半抽香槟花枝婚礼请柬」+ A+C 藏颜背影 + 粗纹冷压纸哑光水彩）**：
+      - **试稿 A（梵高《罗纳河上的星夜》× 阿部智幸 · 钴蓝雨夜 + 融化暖金光斑）**：[a03_modern_hero_writing_amber_rain.png](assets/a03_modern_hero_writing_amber_rain.png)
+      - **试稿 B（莫奈 × 新海诚《秒速 5 厘米》· 魔幻暮紫蓝靛 + 蜜桃霞粉）**：[a03_modern_hero_writing_magic_hour.png](assets/a03_modern_hero_writing_magic_hour.png)
+      - **试稿 C（惠斯勒《蓝与金夜曲》）**：如用户在新会话发来则三张并排盲选。
+- **Approved Master Plan**: **v3.2 — 2 分钟真动画级高密微动版（`0.00s → 119.98s` · 11 章 `S01`–`S11`）**：实测 GPT 额度充裕，**从原 50 张升级至约 65–70 张**（不盲目碎切，把核心 `★` 同机位微动序列扩充至 **4–5 帧**，含墨滴入梦 5 帧、写诗 4 帧、请柬 4 帧、古境挥毫 4 帧、红衣化瓣 4 帧、晨光梦醒 4 帧）。
 - **Audio Truth Source**: `那一别你眉轻抚/music_analysis.json`（GPT 实测：`BPM = 80.00`，1 拍 `0.75s`，1 小节 `3.00s`，强拍 `0.37 + 3.00 × n`，已勘误 `魂牵梦绕` / `算是奖励` / 末遍 `千百度`）
-- **Multi-Model Verdict (Phase 0 Locked)**:
-  - **GPT**：✅ A 级主力（负责 32 张：宋画全景/中景/重山/静物微动序列 + 现代暮雨与晨光场景；已交付多张定妆原画，额度充裕 50+/天）
-  - **Gemini 桌面端 / Antigravity**：✅ A 级主力（负责 18 张：核心人脸大特写与同机位微表情连动 + `mv-studio` MCP 逐章写代码/看图验收；已交付基准原画 `closeup_brow_caress.png` 与 `a22`）
+- **Multi-Model Verdict (Locked)**:
+  - **GPT**：✅ A 级主力（古风全景/中景/重山/静物道具 4–5 帧微动序列 + 现代场景；实测额度极充裕）
+  - **Gemini 桌面端**：✅ A 级主力（古风核心人脸大特写、像素级同机位微表情连动、藏颜局部特写）
+  - **Antigravity**：✅ 统筹导演 + 提示词打磨 + 引擎代码/排版/实拍验收 + 归档提交（**严格尽量不调用本机 `image-generator` 生图**）
   - **Kimi**：❌ 淘汰（C 级，不参与生图）
-- **Assets on Disk (12 张已入库实拍)**:
+- **Assets on Disk**
+  - `assets/a01_modern_window_rain.png`（`modernWindowRain`，1664 × 936）。左窗薄纱和雨痕约占四成，右侧留连续雾蓝灰纸纹。镜内缓推 3%，动态雨仅在横向 22%–40% 的玻璃区域。
+  - `assets/a02_modern_desk_empty.png`（`modernDeskEmpty`，1664 × 936）。`ch01` 的 `8.37–11.94s` 从斜侧微俯看向空书桌。摊开的米白笔记本尚未落笔，左侧是带淡绯灰丝带的未启请柬，右侧是黑金钢笔。此镜已移除金尘叠层，保留中上方与右上方的青灰留白。
   - `assets/a03_modern_hero_writing.png` (`modernHeroWriting` · GPT Gate C v5.1 · ✅ **已锁版 · `12.6s` 实拍通过**；烟雨青灰 45%–55% 纸本水彩 + 现实藏颜，左窗雨幕已裁剪 `0%–34%`，旧版 3D 风格与 v5 亮白版已归档 `media/46`, `media/47`)
-  - [a07 雨夜请柬特写 v2](assets/a07_modern_invite_01_closed.png)（`modernInviteClosed`，1664 × 936）。象牙白请柬斜置在左下视觉点，左上雨窗冷光掠过素白花环压纹，枯玫瑰绯灰红丝带垂向左侧。右上虚写诗纸和黑金笔尖，右下压入青黛，底部约 18% 留给字幕。
+  - 《雨夜写诗》蓝金雨光版已按独立 PNG 核图。桌上半开的香槟色信封斜露花枝象牙卡，人物以四分之三背影藏颜。正式镜头沿用上列 Gate C v5.1 原画。[独立原画，1664 × 936](assets/a03_modern_hero_writing_amber_rain.png)
+  - 暖象牙奶杏色棉纸中央以哑光淡香槟金细线画出交叠双戒，两枝金叶留出呼吸空间。左下玫瑰豆沙红细丝带结上有一枚暗绯红圆形火漆，边缘勾淡金。第 2 章沿用左上雨窗斜光、右上虚焦诗纸与黑金笔尖，底部约 18% 的青灰桌面供字幕使用。[a07 婚礼请柬母本 v3，1664 × 936](assets/a07_modern_invite_01_closed.png)
   - `assets/a19_dream_red_veil.png` (`dreamRedVeil` · Gemini Batch 1 · ✅ 已入库并完成 `ch05` `56.8s` 实拍，同步修掉 `sweeping-gold` 穿脸金线)
   - `assets/a20c_brow_caress_01_approach.png` (`browCaressApproach` · Gemini Batch 1 · ✅ 已入库并接入 `ch06` 3 帧微动，`61.3s` 实拍通过)
   - `assets/closeup_brow_caress.png` (`browCaress` · Antigravity · ✅ 已实拍 `62.0s`；人物造型参照，质感标杆以 `a20`/`a24`/`a29` 为准)
@@ -26,15 +36,19 @@
   - `assets/a22_heroine_smile_01_glance.png` (`heroineSmile` · Antigravity · ✅ 已通过 Gate D1 实拍 `73.0s`)
   - `assets/a22b_heroine_smile_02_radiant.png` (`heroineSmileRadiant` · Gemini Batch 1 · ✅ 已入库并接入 `ch07` 2 帧微表情连动，`76.2s` 实拍通过)
   - `assets/a24_starnight_couple_moon.png` (`starnightCouple` · GPT · ✅ **已通过 Gate B v2 实拍 `85.0s` 锁定 · 全片质感北极星 2**)
+  - `assets/a24b_starnight_hand_reach.png` (`starnightHandReach` · Gemini · ✅ 已入库并接入 `ch09` `95.15–98.67s`，`96.8s` 实拍通过)
+  - `assets/a26_starnight_gaze_hero.png` (`starnightGazeHero` · Gemini · ✅ 已入库并接入 `ch08` 正反打 A `89.14–90.85s`，`90.0s` 右竖排避脸实拍通过)
+  - `assets/a26b_starnight_gaze_heroine.png` (`starnightGazeHeroine` · Gemini · ✅ 已入库并接入 `ch08` 正反打 B `90.85–92.55s`，`91.8s` 左竖排避脸实拍通过)
+  - `assets/a26c_starnight_both_close.png` (`starnightGazeBoth` · Gemini · ✅ 已入库并接入 `ch08` 双人同框 `92.55–95.15s`，`93.8s` 顶排避脸实拍通过)
   - `assets/a29_mountains_vast.png` (`mountainsVast` · GPT · ✅ **已通过 Gate D2 实拍 `105.1s` 锁定 · 全片质感北极星 3**)
   - `assets/a30_dawn_01_desk.png` (`modernDawnDesk` · GPT Gate D3 v2.1 · ✅ **已用无损 `1664×936` 淡杏斜光纸本水彩版替换入库并完成 `ch11` `113.0s` 实拍验收**；旧版写实图与冷雾初稿已归档 `media/60`, `media/61`)
 - **Next Immediate Action（新会话直接从这里无缝接续！）**:
-  1. **待用户确认本轮实拍后提交里程碑 commit**（Gemini Batch 1 四连发 `a22b`/`a20c`/`a20d`/`a19` + `ch05`/`ch06`/`ch07` 微动叠化与排版修复 + Gate D3 v2.1 `a30` 淡杏晨光纸本水彩升级 `113.0s` 实拍）；
-  2. **双线全并发推进下一波原画**：
-     - **GPT 线（3 张 `【可并发】`）**：现代线 Batch 1 首轮（`a01` 烟雨落地窗 / `a02` 极简空桌角 / `a07` 请柬帧 1/3）；
-     - **Gemini 桌面端线（4 张 `【可并发】`）**：绀青星夜高潮凝眸批（`a26` 男主凝望 / `a26b` 女主回眸 / `a26c` 同框近景 / `a24b` 伸手触红纱，均基于已锁 `a24`）。
-     - **请柬序列**：下一帧 `a07b` 以 `a07` v2 为底，让指尖轻触枯玫瑰丝带。锁定请柬四角、窗光雨痕和右上笔尖，`a08` 沿用同一机位微启。
-  3. 每收到原画立刻转存 `projects/nayibie/assets/`、在 `config.js` 注册 key、接入对应 `chXX.js`（含 9 组 `★` 同机位微动 `drawAssetCrossfade`）并运行 `npm run render -- --project nayibie --preview-t <sec>` 实拍把关；严格遵守**一镜 1~2 焦点 + 85 分「1 生 + 1 微调」止损线**，每验收一批更新本文件与 `RAW_LOG.md` 并 `git commit`。
+  1. **首要动作（现代线大师色盘三选一定案）**：直接用 `read_file` 并排审阅已落盘的 **试稿 A（`assets/a03_modern_hero_writing_amber_rain.png`）**、**试稿 B（`assets/a03_modern_hero_writing_magic_hour.png`）**（以及用户若已生成的试稿 C），客观点评后请用户三选一锁死现代线唯一大师色盘 + 「双层半抽香槟花枝婚礼请柬」造型！
+  2. **道具与色温全片连贯同步**：现代色盘与双层请柬一锤定音后，按胜出母本同步更新 `a01` / `a02` / `a03` / `a07`（4 帧请柬序列），并**切记对已封神的 `ch11` `a30_dawn_01_desk.png` 做 1 次局部替换**（只把桌上旧方形白卡换成同款双层请柬，保留 95% 完美的淡杏晨光与花瓣构图）。
+  3. **开启 65–70 张「真动画级」双线全并发生产**（每条提示词强制标清 `【可并发】` / `【需串联：等 X 过关后】`）：
+     - **古风速通收尾（可随时并发）**：GPT 补齐 `a21` 远帆（令 `ch06` `6/6` 整章完结！）+ `a25` 星夜金蝶（令 `ch08` `5/5` 整章完结！）+ `a23` 古境挥毫 4 帧 + `a27`/`a28`；
+     - **现代线 4–5 帧高密微动**：落笔写诗 4 帧、请柬拆启 4 帧、墨滴入梦 5 帧，以及 Gemini 现代 A+C 现实藏颜 Batch 2。
+  4. **跨端协同铁律**：收到用户上传的 GPT JPG 前，必须先检查 `projects/nayibie/assets/` 是否已有 GPT 直写的 `1664×936` 无损 PNG，严禁用低分 JPG 覆盖高分原图！
 
 ## 2. Per-Zone Look-Dev Gate Tracker
 | 色温区 | 覆盖章节 | 闸门首图 | 归属 | 状态 |
@@ -49,17 +63,17 @@
 ## 3. Chapter Progress (`0.00s → 119.98s`, 11 Formal Chapters)
 | Chapter | File | Time Range | Assets Ready / Total | Status | Verified Preview `t` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `1/3` (片头已验，待 a01/a02) | `in_progress` | `2.2` |
-| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` v2 雨夜请柬，待 `a07b`、`a08`） | `in_progress` | `12.6`, `20.84`, `21.10`, `22.28`, `23.35` |
+| ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `3/3`（片头、a01 雨窗、a02 空书桌均已实拍） | `verified` | `2.2`, `4.38`, `6.37`, `7.37`, `8.36`, `8.38`, `10.15`, `11.92` |
+| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` v3 双戒婚礼请柬，待 `a07b`、`a08`） | `in_progress` | `12.6`, `20.84`, `21.10`, `22.28`, `23.35` |
 | ch03 | `ch/ch03.js` | `23.74s - 35.58s` | `0/6` (含伞2帧 + 哭湿3帧 + 轻笑回忆) | `pending` | - |
 | ch04 | `ch/ch04.js` | `35.58s - 47.93s` | `0/6` (含 1.5s 反拍蒙太奇) | `pending` | - |
 | ch05 | `ch/ch05.js` | `47.93s - 59.12s` | `1/5` (✅ a19 墨雾红纱倩影已实拍，待心跳与墨滴3帧) | `in_progress` | `56.8` |
 | ch06 | `ch/ch06.js` | `59.12s - 71.13s` | `5/6` (✅ 眉轻抚3帧微动全齐 + a20 + a20b，仅差 a21 远帆) | `in_progress` | `61.3`, `62.0`, `64.8`, `67.5` |
 | ch07 | `ch/ch07.js` | `71.13s - 83.14s` | `2/4` (✅ a22→a22b 嫣然2帧微动已实拍，待古境长卷2帧) | `in_progress` | `73.0`, `76.2` |
-| ch08 | `ch/ch08.js` | `83.14s - 95.15s` | `1/5` (✅ Gate B v2 已实拍锁版 + 金蝶 + 凝眸3帧) | `in_progress` | `85.0` |
-| ch09 | `ch/ch09.js` | `95.15s - 106.73s` | `1/6`（✅ a29 无字首图已入库并实拍） | `in_progress` | `105.1` |
+| ch08 | `ch/ch08.js` | `83.14s - 95.15s` | `4/5` (✅ Gate B v2 + a26/a26b/a26c 正反打三连镜全实拍通过，仅差 a25 金蝶) | `in_progress` | `85.0`, `90.0`, `91.8`, `93.8` |
+| ch09 | `ch/ch09.js` | `95.15s - 106.73s` | `2/6`（✅ a24b 伸手触红纱 + a29 重山已实拍，待 a27/a27b/a28/a29b） | `in_progress` | `96.8`, `105.1` |
 | ch10 | `ch/ch10.js` | `106.73s - 111.48s` | `1/1` (纯水彩天青「千百度」留白空镜) | `verified` | `109.0` |
-| ch11 | `ch/ch11.js` | `111.48s - 119.98s` | `2/4`（a30 v2 独立原画已核图，待接入；a30b、a30c 待补） | `in_progress` | `113.0`（旧版 a30）, `118.2`（终幕） |
+| ch11 | `ch/ch11.js` | `111.48s - 119.98s` | `2/4`（✅ a30 v2.1 淡杏斜光纸本水彩 + 终幕落印已实拍，待 a30b/a30c） | `in_progress` | `113.0`, `118.2` |
 
 ## 4. Locked Visual & Technical Rules (Zero Context Loss)
 - **全片最高质感北极星（2026-11-29 审美觉醒锁定）**：以 **`a20_ancient_ferry_wide.png` + `a24_starnight_couple_moon.png` + `a29_mountains_vast.png`** 为全片唯一媒介标杆——**粗纹宣纸/冷压水彩纸哑光矿物颗粒 + 湿画法朦胧柔边 + 35%~60% 大面积留白呼吸感 + 零数码塑胶高光/零 3D 样板间渲染**。现代线正式升级为 **「A+C 路线」**：① **现实藏颜**（`ch01`–`ch05` 只见背影/手/轮廓/静物，彻底断绝现代男主言情脸/太娘隐患，把惊艳容颜留到 `ch06` 入梦揭晓）；② **冷雾青灰近单色纸本水彩**（低饱和雾灰蓝/月白留白 + 仅请柬丝带一缕淡暖点睛，告别蓝橙恐怖/言情封面感）。
@@ -72,7 +86,8 @@
 - **后续统一精修备忘（不阻塞原画，等 6 道闸门收口后统一处理）**：① 现代底部 `Songti SC` 字幕与古风 `Xingkai SC` 风格割裂，后续统一换装同源手写/行书字体或导出无字 1080p 母带；② 深蓝星夜底色上的 `lyrics.js` 第 220 行「谁入蛊」(`vermilionBright`) 改为高亮绢白 (`silkWhite`) + 仅留朱砂印点睛；③ Antigravity 本机 `image-generator` 429 配额于 `2026-11-29 ~18:55` 后重置（`ch02.js` 雨窗裁剪已完成 `0%–34%`）。
 
 ## 5. 幕后分享全量素材仓维护协议（Making-of Living Archive）
-- **档案位置**：`projects/nayibie/making_of/RAW_LOG.md` + `projects/nayibie/making_of/media/`。请柬原母本和雨窗斜光习作分别存于 `82_a07_v1_flat_light.png`、`83_a07_v2_rainlight_study.png`。
+- **全片排版与去阴森铁律（2026-11-29 新锁）**：① `shared.js` `drawPoeticCalligraphy` 已彻底废弃旧版硬黑偏移重影（`+3,+4` 鬼片字边），改为极柔散射微光晕；② **现代段（`ch02`–`ch05`）彻底零朱砂印章**（红印章仅属于片头、古风诗境关键句与终章落款）；③ 现代段不再用普通居中白字宋体，改用与全片统一的非对称留白行楷排版；④ `diag-stair`/`split-wings` 字号务必控制在 `0.64–0.76`（对齐竖排 `0.78×` 视觉粗细，防横排显粗显大）；⑤ 如需升级文字动态感，后续可在 `shared.js` 增加逐字水墨轻浮显现并导 8 秒真 `.mp4` 实看。
+- **档案位置**：`projects/nayibie/making_of/RAW_LOG.md` 与 `projects/nayibie/making_of/media/`（已永久归档至 **`88_`**，后续新归档从 **`89_`** 起编！含请柬“葬礼→手账→冥婚鬼片”全套黑历史 `82_`–`88_`）。
 - **强制滚动追加规则（面向所有后续 Antigravity / Gemini 桌面端会话）**：
   1. **严禁丢失黑历史**：每当生成了坑爹图、鬼图、画风翻车图、提示词跑偏图或报错截图，**在覆盖或重绘之前必须先编号拷贝一份到 `projects/nayibie/making_of/media/`**；
   2. **无损记录不提前剪裁**：每完成一个阶段里程碑、遇到一次有趣翻车/反转、调整方案或产出高光对比帧，在更新本 `HANDOFF.md` 时，同步按 `RAW_LOG.md` 底部的标准模板追加一条完整实录（只做归类与增量记录，暂不套死分享文章结构，等成片后再做减法）。

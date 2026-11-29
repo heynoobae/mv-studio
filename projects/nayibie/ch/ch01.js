@@ -9,7 +9,6 @@ export function draw(ctx) {
     drawAssetShot,
     drawPendingAssetCard,
     drawRainOverlay2D,
-    drawEtherealParticles2D,
     drawCinnabarSeal2D,
     flushArtLayer,
     unit,
@@ -57,26 +56,29 @@ export function draw(ctx) {
     const ok = drawAssetShot(dc, ctx, 'modernWindowRain', {
       tNorm: shotNorm,
       zoomFrom: 1.0,
-      zoomTo: 1.06,
-      panXFrom: -0.01,
-      panXTo: 0.01,
-      vignette: 0.22,
+      zoomTo: 1.03,
     });
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a01', shotLabel: '现代琉璃雨窗特写' });
-    drawRainOverlay2D(dc, ctx, { intensity: 0.9, glassDrops: 16, seed: 102 });
+    // 只在白纱与雾色留白之间的玻璃上叠一层淡雨。
+    dc.save();
+    dc.beginPath();
+    dc.rect(width * 0.22, 0, width * 0.18, height);
+    dc.clip();
+    dc.globalAlpha = 0.32;
+    drawRainOverlay2D(dc, ctx, { intensity: 0.5, glassDrops: 8, seed: 102 });
+    dc.restore();
   } else {
-    // 8.37 - 11.94s: 书桌白纸与绯红请柬空景（a02）
+    // 8.37 - 11.94s: 雨夜空桌，象牙白请柬的丝带是唯一暖色。
     const shotNorm = utils.invLerp(8.37, 11.94, t);
     const ok = drawAssetShot(dc, ctx, 'modernDeskEmpty', {
       tNorm: shotNorm,
       zoomFrom: 1.02,
       zoomTo: 1.08,
-      panXFrom: 0.015,
+      panXFrom: 0.005,
       panXTo: -0.015,
-      vignette: 0.24,
+      vignette: 0.10,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a02', shotLabel: '书桌宣笺与绯红请柬空景' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 14, mode: 'modern', seed: 103 });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a02', shotLabel: '雨夜无人空书桌' });
   }
 
   // 0.00 - 0.55s 黑场柔和淡入（卡 0.37s 第一声琴音）

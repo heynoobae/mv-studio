@@ -716,9 +716,21 @@ export function drawPoeticCalligraphy(ctx, lyric) {
 
   const isDark = poetic.theme === 'dark';
   const baseSize = Math.round(height * 0.098);
-  const shadowColor = isDark ? 'rgba(8, 16, 28, 0.62)' : 'rgba(244, 246, 242, 0.55)';
   const segs = poetic.segments || [];
   const layout = poetic.layout || 'diag-stair';
+  const applySoftHalo = () => {
+    if (isDark) {
+      dc.shadowColor = 'rgba(10, 20, 34, 0.30)';
+      dc.shadowBlur = 10 * s;
+      dc.shadowOffsetX = 0;
+      dc.shadowOffsetY = 1.5 * s;
+    } else {
+      dc.shadowColor = 'rgba(244, 246, 242, 0.45)';
+      dc.shadowBlur = 6 * s;
+      dc.shadowOffsetX = 0;
+      dc.shadowOffsetY = 0;
+    }
+  };
 
   dc.save();
   drawPoeticFlourishes2D(dc, ctx, poetic, fade, s);
@@ -751,8 +763,7 @@ export function drawPoeticCalligraphy(ctx, lyric) {
       chars.forEach((ch, ci) => {
         const cy = ay + ci * fontSize * 1.02 + col * 38 * s + (1 - segIn) * 14 * s;
         if (cy > maxBottomY) maxBottomY = cy;
-        dc.fillStyle = shadowColor;
-        dc.fillText(ch, cx + 2.2 * s, cy + 3 * s);
+        applySoftHalo();
         dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
         dc.fillText(ch, cx, cy);
       });
@@ -793,8 +804,7 @@ export function drawPoeticCalligraphy(ctx, lyric) {
       lastX = sx;
       lastY = sy;
 
-      dc.fillStyle = shadowColor;
-      dc.fillText(seg.text, 3 * s, 4 * s);
+      applySoftHalo();
       dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
       dc.fillText(seg.text, 0, 0);
       dc.restore();
@@ -836,8 +846,7 @@ export function drawPoeticCalligraphy(ctx, lyric) {
       lastX = sx;
       lastY = sy;
 
-      dc.fillStyle = shadowColor;
-      dc.fillText(seg.text, 2.5 * s, 3.5 * s);
+      applySoftHalo();
       dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
       dc.fillText(seg.text, 0, 0);
       dc.restore();
@@ -870,25 +879,61 @@ export function drawLyrics(ctx) {
   if (lyric && lyric.poetic) {
     drawPoeticCalligraphy(ctx, lyric);
   } else if (lyric && lyric.text) {
-    const fadeIn = utils.smoothstep(lyric.start, lyric.start + 0.22, t);
-    const fadeOut = 1 - utils.smoothstep(lyric.end - 0.22, lyric.end, t);
+    const fadeIn = utils.smoothstep(lyric.start, lyric.start + 0.28, t);
+    const fadeOut = 1 - utils.smoothstep(lyric.end - 0.24, lyric.end, t);
     const alpha = Math.min(fadeIn, fadeOut);
 
     if (alpha > 0.01) {
       const s = unit(ctx);
       const dc = g.drawingContext;
-      const fontSize = Math.round(config.height * 0.035);
-      const x = config.width / 2;
-      const y = config.height * 0.93;
+      const fontSize = Math.round(config.height * 0.0275);
+      const tracking = fontSize * 0.26;
+      const chars = [...lyric.text];
+      const cx = config.width * 0.5;
+      const cy = config.height * 0.915 + (1 - fadeIn) * 6 * s;
 
       dc.save();
-      dc.font = `${fontSize}px "Songti SC", "STSong", "Noto Serif SC", serif`;
+      dc.font = `300 ${fontSize}px "Songti SC", "STSong", "Noto Serif SC", serif`;
       dc.textAlign = 'center';
-      dc.textBaseline = 'bottom';
-      dc.fillStyle = `rgba(10, 18, 30, ${(alpha * 0.68).toFixed(3)})`;
-      dc.fillText(lyric.text, x + 2 * s, y + 3 * s);
-      dc.fillStyle = `rgba(244, 248, 250, ${(alpha * 0.96).toFixed(3)})`;
-      dc.fillText(lyric.text, x, y);
+      dc.textBaseline = 'middle';
+
+      const widths = chars.map((ch) => dc.measureText(ch).width);
+      const totalW = widths.reduce((acc, w) => acc + w, 0) + tracking * Math.max(0, chars.length - 1);
+
+      // 极克制的东方诗笺细线与枯玫瑰微点（呼应请柬丝带与副歌金丝，去普通外挂字幕感）
+      const lineGap = 24 * s;
+      const lineLen = 34 * s;
+      const leftEnd = cx - totalW * 0.5 - lineGap;
+      const rightStart = cx + totalW * 0.5 + lineGap;
+
+      dc.strokeStyle = `rgba(234, 236, 232, ${(alpha * 0.34).toFixed(3)})`;
+      dc.lineWidth = Math.max(1, 1.0 * s);
+      dc.beginPath();
+      dc.moveTo(leftEnd - lineLen, cy);
+      dc.lineTo(leftEnd, cy);
+      dc.moveTo(rightStart, cy);
+      dc.lineTo(rightStart + lineLen, cy);
+      dc.stroke();
+
+      // 细线内端各落一粒极小低饱和淡绯微点，精致收束
+      dc.fillStyle = `rgba(216, 152, 150, ${(alpha * 0.62).toFixed(3)})`;
+      dc.beginPath();
+      dc.arc(leftEnd + 6 * s, cy, 2.0 * s, 0, Math.PI * 2);
+      dc.arc(rightStart - 6 * s, cy, 2.0 * s, 0, Math.PI * 2);
+      dc.fill();
+
+      // 柔雾阴影 + 温润月白淡银字色（彻底告别生硬黑影）
+      dc.shadowColor = `rgba(16, 28, 42, ${(alpha * 0.45).toFixed(3)})`;
+      dc.shadowBlur = 14 * s;
+      dc.shadowOffsetX = 0;
+      dc.shadowOffsetY = 2 * s;
+      dc.fillStyle = `rgba(246, 247, 245, ${(alpha * 0.93).toFixed(3)})`;
+
+      let cursorX = cx - totalW * 0.5;
+      for (let i = 0; i < chars.length; i++) {
+        dc.fillText(chars[i], cursorX + widths[i] * 0.5, cy);
+        cursorX += widths[i] + tracking;
+      }
       dc.restore();
     }
   }

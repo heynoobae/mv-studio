@@ -21,6 +21,8 @@ export const config = {
   sealFont: 'Baoli SC, Weibei SC, serif',
   // 仅声明本地已落盘的高清工笔水彩原画；后续按 ASSETS_PLAN.md 分批补图后同步在此注册 key
   assets: {
+    modernWindowRain: 'assets/a01_modern_window_rain.png',
+    modernDeskEmpty: 'assets/a02_modern_desk_empty.png',
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
     modernInviteClosed: 'assets/a07_modern_invite_01_closed.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
@@ -32,6 +34,10 @@ export const config = {
     heroineSmile: 'assets/a22_heroine_smile_01_glance.png',
     heroineSmileRadiant: 'assets/a22b_heroine_smile_02_radiant.png',
     starnightCouple: 'assets/a24_starnight_couple_moon.png',
+    starnightGazeHero: 'assets/a26_starnight_gaze_hero.png',
+    starnightGazeHeroine: 'assets/a26b_starnight_gaze_heroine.png',
+    starnightGazeBoth: 'assets/a26c_starnight_both_close.png',
+    starnightHandReach: 'assets/a24b_starnight_hand_reach.png',
     modernDawnDesk: 'assets/a30_dawn_01_desk.png',
     mountainsVast: 'assets/a29_mountains_vast.png',
   },
@@ -42,6 +48,8 @@ export const config = {
     vermilion: '#cf3e38',
     vermilionBright: '#e3554b',
     vermilionDeep: '#96282a',
+    dustyRose: '#edd0ca',
+    warmIvory: '#f6efe3',
     goldSilk: '#e8c067',
     goldBright: '#f6dfa1',
     moonWhite: '#f4f6f2',

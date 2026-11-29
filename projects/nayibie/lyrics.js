@@ -2,14 +2,62 @@
 // 规则：现代男声段采用底部克制 Songti SC 电影字幕；古风女声副歌采用非固定位置/多变构图的 Xingkai SC 诗意行楷，底部字幕自动隐退防打架
 export const lyrics = [
   // === S02: 主歌一 · 低声写诗 (11.94 - 23.74) ===
-  { start: 11.89, end: 13.24, text: '我把回忆写成诗', singer: 'male', pace: 'fast' },
+  {
+    start: 11.89,
+    end: 13.24,
+    text: '我把回忆写成诗',
+    singer: 'male',
+    pace: 'fast',
+    poetic: {
+      layout: 'diag-stair',
+      theme: 'dark',
+      anchorX: 0.43,
+      anchorY: 0.29,
+      ribbon: null,
+      segments: [
+        { text: '我把回忆', dx: -0.08, dy: -0.05, size: 0.64, color: 'warmIvory', rot: -0.03 },
+        { text: '写成诗', dx: 0.05, dy: 0.06, size: 0.74, color: 'goldBright', rot: 0.01 },
+      ],
+    },
+  },
   { start: 13.24, end: 14.68, text: '来纪念我们的曾经', singer: 'male', pace: 'fast' },
   { start: 14.73, end: 16.23, text: '那些故事兜兜转转', singer: 'male', pace: 'fast' },
   { start: 16.23, end: 17.80, text: '从开始一直到如今', singer: 'male', pace: 'fast' },
   { start: 17.82, end: 19.41, text: '我也曾拼了命挽留', singer: 'male', pace: 'fast' },
   { start: 19.43, end: 20.78, text: '只是并不甘心', singer: 'male', pace: 'fast' },
-  { start: 20.83, end: 22.47, text: '不想去参加你的婚礼', singer: 'male', pace: 'fast' },
-  { start: 22.64, end: 23.69, text: '去做个嘉宾', singer: 'male', pace: 'fast' },
+  {
+    start: 20.83,
+    end: 22.47,
+    text: '不想去参加你的婚礼',
+    singer: 'male',
+    pace: 'fast',
+    poetic: {
+      layout: 'split-wings',
+      theme: 'dark',
+      ribbon: null,
+      segments: [
+        { text: '不想去参加', x: 0.20, y: 0.19, size: 0.58, color: 'inkDeep', rot: -0.03 },
+        { text: '你的婚礼', x: 0.79, y: 0.82, size: 0.68, color: 'warmIvory', rot: 0.02 },
+      ],
+    },
+  },
+  {
+    start: 22.64,
+    end: 23.69,
+    text: '去做个嘉宾',
+    singer: 'male',
+    pace: 'fast',
+    poetic: {
+      layout: 'vertical-right',
+      theme: 'dark',
+      anchorX: 0.86,
+      anchorY: 0.34,
+      ribbon: 'right-drape',
+      segments: [
+        { text: '去做个嘉宾', col: 0, size: 0.78, color: 'warmIvory' },
+      ],
+    },
+  },
 
   // === S03: 主歌一 · 重鼓说唱推进 (23.74 - 35.58) ===
   { start: 23.69, end: 25.58, text: '脑海里回荡你的声音', singer: 'male', pace: 'fast' },
@@ -223,20 +271,52 @@ export const lyrics = [
   },
   {
     start: 89.14,
+    end: 90.85,
+    text: '恍若隔世的梦',
+    singer: 'female',
+    pace: 'slow',
+    poetic: {
+      layout: 'vertical-right',
+      theme: 'dark',
+      anchorX: 0.85,
+      anchorY: 0.18,
+      ribbon: 'right-drape',
+      segments: [
+        { text: '恍若隔世的梦', col: 0, size: 0.96, color: 'starMoonHalo' },
+      ],
+    },
+  },
+  {
+    start: 90.85,
+    end: 92.55,
+    text: '恍若隔世的梦',
+    singer: 'female',
+    pace: 'slow',
+    poetic: {
+      layout: 'vertical-left',
+      theme: 'dark',
+      anchorX: 0.14,
+      anchorY: 0.18,
+      ribbon: 'left-drape',
+      segments: [
+        { text: '恍若隔世的梦', col: 0, size: 0.96, color: 'starMoonHalo' },
+      ],
+    },
+  },
+  {
+    start: 92.55,
     end: 95.10,
-    text: '恍若隔世的梦 回首凝眸相顾',
+    text: '回首凝眸相顾',
     singer: 'female',
     pace: 'sustained',
     poetic: {
-      layout: 'diag-stair',
+      layout: 'split-wings',
       theme: 'dark',
-      anchorX: 0.28,
-      anchorY: 0.24,
-      ribbon: 'sweeping-gold',
+      ribbon: null,
       seal: '凝眸',
       segments: [
-        { text: '恍若隔世的梦', dx: -0.06, dy: -0.04, size: 0.98, color: 'starMoonHalo', rot: -0.03 },
-        { text: '回首凝眸相顾', dx: 0.12, dy: 0.11, size: 1.08, color: 'silkWhite', rot: 0.01 },
+        { text: '回首', x: 0.18, y: 0.22, size: 0.68, color: 'starMoonHalo', rot: -0.04 },
+        { text: '凝眸相顾', x: 0.80, y: 0.18, size: 0.72, color: 'silkWhite', rot: 0.02 },
       ],
     },
   },
