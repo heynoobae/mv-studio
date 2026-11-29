@@ -704,3 +704,18 @@ Make one local edit to this finished 16:9 paper watercolor. Where the pale blush
 EDIT for a two-frame animation. IMAGE 1 is the exact clean background plate, IMAGE 2 shows the correct fingertips gesture at the correct ribbon point, but its hand is too large and its cuff hides the far upper-right paper and pen. Use IMAGE 1 as the untouched canvas. Put a smaller, slender version of that same elegant right hand pointing downward to the ribbon: maintain the pad of the index finger and thumb softly touching the very same ribbon point at x60.5%, y42% on Image 1. PIVOT the hand around the fingertip contact so the wrist comes from the TOP edge of the picture, around x74–80%, rather than traversing from the right edge. Angle from upper right down to lower left. The palm must be short and narrow in perspective, hand gracefully foreshortened as it reaches downward from above. Only a very slim little sliver of fog-gray linen cuff clipped by the top border, no extended forearm. Keep the entire hand in the slender diagonal between the contact and the top edge (most of the bounding rectangle stays empty); only ~4% of total picture area contains the new form. Do not draw anything new in the rightmost 16%, where the existing blurry original corner of paper and black/gold pen must remain fully visible exactly as it is in Image 1. Grazing touch only: not picking up the ribbon, just a tiny flex. Preserve the original watercolor hand anatomy and the slight tension in the opposing thumb and index, no face or other body parts. All paper, twig, wax, lilac shadows and peach reflections, envelope folds, left ribbon tail and 22% bottom margin must be pixel-registered with the master. No new seals, writing, marks. A single final landscape animation frame 16:9.
 
 </details>
+
+### a23 · 古境奋笔首帧
+
+以古渡图的白昼天青、月白纸色与湿画边缘为准，从眉轻抚图取男主衣饰。湘妃竹笔从右上向左下落纸，笔锋约在画宽 58%、画高 78% 处。1664 × 936 的成品由生成原图居中裁边得到，保留区域逐像素一致。[无字母本](../assets/a23_ancient_scroll_01.png)
+
+第七章按现有斜切线合成了现代钢笔与古境毛笔。77.70 秒两支笔尖同时入画。79.90 和 81.40 秒现有「情深入骨」中的「情」与毛笔锋侧相叠，移动斜边也在和声段裁去现代钢笔尖。此项留给分屏合成排版，后续三帧沿用本幅原画的留白与机位。
+
+<details>
+<summary>内置图像生成提示词</summary>
+
+《古境奋笔》——请从图1的原画媒材与图2的服装样本重构一幅完全不同机位的单张宋画白昼案头近景，成品比例16:9横屏，1664×936。单幅、全出血画面，无文字。图1是唯一色彩和纸本笔触参照：以其高明度月白纸色、冰玉淡天青、极少量湖青石色，复现粗纹哑光宣纸纤维间不均匀的矿物颜料与松秀虚实的湿边。图2只参考男子月白青袍叠穿的领缘与轻盈广袖质地、长发玉簪的造型体系，头与簪都在画外，不取人物肖像或描线风格。
+机位在案头上方斜俯约45度，近到只看到执笔的右手、腕、宽大的天青袖口、右侧出框的衣袍局部和最右边缘零星垂落的几缕乌黑长发。古装男主在右边微俯，看不见头脸。以写字为焦点，从右伸出的手腕自然悬起，手指修长，画出可信优雅的中国毛笔执笔法，拇指和食指夹住素湘妃竹笔杆、中指钩握，取少量天然竹斑，笔管为一根直杆，方向从右上向左下。尖锋落纸位于画宽约62%、画高约67%，握笔手位于画宽约73%处，使右半屏即使被斜裁，仍能看完整只手、笔尖和起笔处。笔锋是软毫，尖端刚触纸稍屈，只带出一缕很短且略有锋芒的淡青墨，墨沿一边微微渗进纤维。一笔初触纸面的时间感，只有单一的非文字符号性笔触。视线从垂袖与腕经笔杆到笔尖，端凝而有力。
+月白长卷在案头横向铺展，借卷端微翘的纸筒、极淡接触投影和近处少量斜走的纸缘读出长卷与案面之间的层次，案角只露一带安静的素木灰色，保持宋画节制。案角仅一两枚浅绯薄瓣有透纸的红，点在下部且稀疏。叠袖内层月白，宽外袖为透明矿物天青薄洗，随着松垂袖褶局部积色；虚实浓淡有变化。手和笔用极细而时断时续的淡墨与赭线提神，柔润而非动漫线条。全画约45%留给左上及中上的连续空白，由月白宣纸自然过渡到极淡冰玉色水雾，供以后排歌词。此处没有字、山水、纹饰或物体。以几笔矿物色洗出近窗白昼的明透气息，非黄旧色。全部为实体纸上水彩手绘的视觉。不要把示例两人、脸、山峦、舟或柳树搬入画面。不要实际画分屏、斜切线、第二画面或歌词。不要墨砚笔架等附加物，严禁书法、成行痕迹、伪字、印章、水印、画框、现代物品、3D或高光。
+
+</details>
