@@ -78,6 +78,7 @@
      - 其余资产满幅章节（`ch02`–`ch05`、`ch07`、`ch09`）同步应用 `ch06`/`ch08` 的“跳过被遮挡 `p5.brush` 水洗”优化，全片渲染提速 15–30×；
      - 保留第四波备选静态提示词（若走路线 2 或需补全缺镜 `a04`/`a07b`/`a30c`/`a10c`/`a14`/`a16`/`a29b`，手部特写归 Gemini、无手大景归 GPT）。
   3. **跨端协同与归档铁律**：收到 GPT JPG 前先核查本地 `assets/` 无损 PNG；幕后仓已编至 **`150_`**，新归档从 **`151_`** 起顺编。
+  4. **磁盘待验新图提醒（GPT 严格只写 PNG 未改代码）**：本地 `projects/nayibie/assets/` 已新落盘 5 张未跟踪无损 PNG（`a14_modern_empty_room.png`、`a16_modern_desk_overhead.png`、`a18b_ink_03_bloom_wide.png`、`a27c_starnight_parting_03_dissolve.png`、`a29b_mountains_dawn_mist.png`），均适合作为任意路线的关键帧/空镜资产，新会话拍板方向后一并目检验收并顺编归档。
 
 ## 2. Per-Zone Look-Dev Gate Tracker
 | 色温区 | 覆盖章节 | 闸门首图 | 归属 | 状态 |
