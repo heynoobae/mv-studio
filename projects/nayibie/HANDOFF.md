@@ -44,6 +44,7 @@
   - `assets/a26c_starnight_both_close.png` (`starnightGazeBoth` · Gemini · ✅ 已入库并接入 `ch08` 双人同框 `92.55–95.15s`，`93.8s` 顶排避脸实拍通过)
   - `assets/a29_mountains_vast.png` (`mountainsVast` · GPT · ✅ **已通过 Gate D2 实拍 `105.1s` 锁定 · 全片质感北极星 3**)
   - `assets/a30_dawn_01_desk.png` (`modernDawnDesk` · GPT Gate D3 v2.1 · ✅ **已用无损 `1664×936` 淡杏斜光纸本水彩版替换入库并完成 `ch11` `113.0s` 实拍验收**；旧版写实图与冷雾初稿已归档 `media/60`, `media/61`)
+  - a30 v3 独立核验稿把桌边的白花环方卡换成暖香槟粉薄信封，斜露淡粉花枝象牙内卡。与母本逐像素比对，95.11687% 的像素 RGB 完全相同。后续选版可直接对照两张原画。第十一章当前使用上列 v2.1。[v3 独立原画，1664 × 936](assets/a30_dawn_01_desk_v3.png)
 - **Next Immediate Action（新会话直接从这里无缝接续！）**:
   1. **首要动作（现代线大师色盘三选一定案）**：直接用 `read_file` 并排审阅已落盘的 **试稿 A（`assets/a03_modern_hero_writing_amber_rain.png`）**、**试稿 B（`assets/a03_modern_hero_writing_magic_hour.png`）**（以及用户若已生成的试稿 C），客观点评后请用户三选一锁死现代线唯一大师色盘 + 「双层半抽香槟花枝婚礼请柬」造型！
   2. **道具与色温全片连贯同步**：现代色盘与双层请柬一锤定音后，按胜出母本同步更新 `a01` / `a02` / `a03` / `a07`（4 帧请柬序列），并**切记对已封神的 `ch11` `a30_dawn_01_desk.png` 做 1 次局部替换**（只把桌上旧方形白卡换成同款双层请柬，保留 95% 完美的淡杏晨光与花瓣构图）。
