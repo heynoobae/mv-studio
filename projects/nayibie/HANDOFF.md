@@ -15,6 +15,7 @@
   - **Kimi**：❌ 淘汰（C 级，不参与生图）
 - **Assets on Disk (12 张已入库实拍)**:
   - `assets/a03_modern_hero_writing.png` (`modernHeroWriting` · GPT Gate C v5.1 · ✅ **已锁版 · `12.6s` 实拍通过**；烟雨青灰 45%–55% 纸本水彩 + 现实藏颜，左窗雨幕已裁剪 `0%–34%`，旧版 3D 风格与 v5 亮白版已归档 `media/46`, `media/47`)
+  - [a07 雨夜请柬特写 v2](assets/a07_modern_invite_01_closed.png)（`modernInviteClosed`，1664 × 936）。象牙白请柬斜置在左下视觉点，左上雨窗冷光掠过素白花环压纹，枯玫瑰绯灰红丝带垂向左侧。右上虚写诗纸和黑金笔尖，右下压入青黛，底部约 18% 留给字幕。
   - `assets/a19_dream_red_veil.png` (`dreamRedVeil` · Gemini Batch 1 · ✅ 已入库并完成 `ch05` `56.8s` 实拍，同步修掉 `sweeping-gold` 穿脸金线)
   - `assets/a20c_brow_caress_01_approach.png` (`browCaressApproach` · Gemini Batch 1 · ✅ 已入库并接入 `ch06` 3 帧微动，`61.3s` 实拍通过)
   - `assets/closeup_brow_caress.png` (`browCaress` · Antigravity · ✅ 已实拍 `62.0s`；人物造型参照，质感标杆以 `a20`/`a24`/`a29` 为准)
@@ -31,6 +32,7 @@
   2. **双线全并发推进下一波原画**：
      - **GPT 线（3 张 `【可并发】`）**：现代线 Batch 1 首轮（`a01` 烟雨落地窗 / `a02` 极简空桌角 / `a07` 请柬帧 1/3）；
      - **Gemini 桌面端线（4 张 `【可并发】`）**：绀青星夜高潮凝眸批（`a26` 男主凝望 / `a26b` 女主回眸 / `a26c` 同框近景 / `a24b` 伸手触红纱，均基于已锁 `a24`）。
+     - **请柬序列**：下一帧 `a07b` 以 `a07` v2 为底，让指尖轻触枯玫瑰丝带。锁定请柬四角、窗光雨痕和右上笔尖，`a08` 沿用同一机位微启。
   3. 每收到原画立刻转存 `projects/nayibie/assets/`、在 `config.js` 注册 key、接入对应 `chXX.js`（含 9 组 `★` 同机位微动 `drawAssetCrossfade`）并运行 `npm run render -- --project nayibie --preview-t <sec>` 实拍把关；严格遵守**一镜 1~2 焦点 + 85 分「1 生 + 1 微调」止损线**，每验收一批更新本文件与 `RAW_LOG.md` 并 `git commit`。
 
 ## 2. Per-Zone Look-Dev Gate Tracker
@@ -47,7 +49,7 @@
 | Chapter | File | Time Range | Assets Ready / Total | Status | Verified Preview `t` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | ch01 | `ch/ch01.js` | `0.00s - 11.94s` | `1/3` (片头已验，待 a01/a02) | `in_progress` | `2.2` |
-| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `1/7`（✅ Gate C v5.1 已实拍锁版 + 笔尖2帧 + 请柬3帧） | `in_progress` | `12.6` |
+| ch02 | `ch/ch02.js` | `11.94s - 23.74s` | `2/7`（`a03` 写诗、`a07` v2 雨夜请柬，待 `a07b`、`a08`） | `in_progress` | `12.6`, `20.84`, `21.10`, `22.28`, `23.35` |
 | ch03 | `ch/ch03.js` | `23.74s - 35.58s` | `0/6` (含伞2帧 + 哭湿3帧 + 轻笑回忆) | `pending` | - |
 | ch04 | `ch/ch04.js` | `35.58s - 47.93s` | `0/6` (含 1.5s 反拍蒙太奇) | `pending` | - |
 | ch05 | `ch/ch05.js` | `47.93s - 59.12s` | `1/5` (✅ a19 墨雾红纱倩影已实拍，待心跳与墨滴3帧) | `in_progress` | `56.8` |
@@ -69,7 +71,7 @@
 - **后续统一精修备忘（不阻塞原画，等 6 道闸门收口后统一处理）**：① 现代底部 `Songti SC` 字幕与古风 `Xingkai SC` 风格割裂，后续统一换装同源手写/行书字体或导出无字 1080p 母带；② 深蓝星夜底色上的 `lyrics.js` 第 220 行「谁入蛊」(`vermilionBright`) 改为高亮绢白 (`silkWhite`) + 仅留朱砂印点睛；③ Antigravity 本机 `image-generator` 429 配额于 `2026-11-29 ~18:55` 后重置（`ch02.js` 雨窗裁剪已完成 `0%–34%`）。
 
 ## 5. 幕后分享全量素材仓维护协议（Making-of Living Archive）
-- **档案位置**：`projects/nayibie/making_of/RAW_LOG.md` + `projects/nayibie/making_of/media/`（目前已永久归档 Session 01–02 共 26 个阶段与 63 张全量过程图，编号 `01`–`63`，后续新归档从 `64_` 起编）。
+- **档案位置**：`projects/nayibie/making_of/RAW_LOG.md` + `projects/nayibie/making_of/media/`。请柬原母本和雨窗斜光习作分别存于 `82_a07_v1_flat_light.png`、`83_a07_v2_rainlight_study.png`。
 - **强制滚动追加规则（面向所有后续 Antigravity / Gemini 桌面端会话）**：
   1. **严禁丢失黑历史**：每当生成了坑爹图、鬼图、画风翻车图、提示词跑偏图或报错截图，**在覆盖或重绘之前必须先编号拷贝一份到 `projects/nayibie/making_of/media/`**；
   2. **无损记录不提前剪裁**：每完成一个阶段里程碑、遇到一次有趣翻车/反转、调整方案或产出高光对比帧，在更新本 `HANDOFF.md` 时，同步按 `RAW_LOG.md` 底部的标准模板追加一条完整实录（只做归类与增量记录，暂不套死分享文章结构，等成片后再做减法）。

@@ -22,6 +22,7 @@ export const config = {
   // 仅声明本地已落盘的高清工笔水彩原画；后续按 ASSETS_PLAN.md 分批补图后同步在此注册 key
   assets: {
     modernHeroWriting: 'assets/a03_modern_hero_writing.png',
+    modernInviteClosed: 'assets/a07_modern_invite_01_closed.png',
     dreamRedVeil: 'assets/a19_dream_red_veil.png',
     browCaressApproach: 'assets/a20c_brow_caress_01_approach.png',
     browCaress: 'assets/closeup_brow_caress.png',

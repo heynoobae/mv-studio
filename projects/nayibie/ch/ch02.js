@@ -1,5 +1,5 @@
 // Chapter 02 — 主歌一 · 低声写诗与请柬 (11.94s - 23.74s, S02)
-// 11.94s 男声贴耳写诗 → 执笔特写 → 侧颜微怔 → 20.83s 绯红请柬合→启双帧叠化
+// 11.94s 男声贴耳写诗 → 执笔特写 → 侧颜微怔 → 20.83s 象牙白压纹请柬
 export function draw(ctx) {
   const { width, height, t, utils, shared } = ctx;
   const {
@@ -43,14 +43,13 @@ export function draw(ctx) {
     if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a06', shotLabel: '垂眸微怔侧颜' });
     drawRainOverlay2D(dc, ctx, { intensity: 0.55, glassDrops: 8, seed: 203 });
   } else {
-    // 20.83 - 23.74s: 「不想去参加你的婚礼 / 去做个嘉宾」绯红请柬合拢→微启双帧叠化
+    // 后续微动帧沿用 a07 的固定机位。
     const n = utils.invLerp(20.83, 23.74, t);
-    const openMix = utils.smoothstep(0.32, 0.78, n);
+    const openMix = ctx.assets?.modernInviteOpen ? utils.smoothstep(0.32, 0.78, n) : 0;
     const ok = drawAssetCrossfade(dc, ctx, 'modernInviteClosed', 'modernInviteOpen', openMix, {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.08, vignette: 0.26,
+      zoomFrom: 1, zoomTo: 1,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a07/a08', shotLabel: '绯红烫金婚礼请柬微启' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 18, mode: 'modern', seed: 204 });
+    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'modern', assetId: 'a07/a08', shotLabel: '压纹婚礼请柬' });
   }
 
   flushArtLayer(ctx);
