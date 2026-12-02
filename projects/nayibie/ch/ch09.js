@@ -13,7 +13,6 @@ export function draw(ctx) {
     drawClipOrAsset(dc, ctx, 'ch09_s1_a24b', 'starnightHandReach', {
       zoomFrom: 1, zoomTo: 1, alpha: 1,
     });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 8, mode: 'star', seed: 904 });
   }
 
   if (t >= 98.30 && t < 101.75) {

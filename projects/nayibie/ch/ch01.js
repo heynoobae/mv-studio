@@ -31,7 +31,7 @@ export function draw(ctx) {
       dc.save();
       dc.textAlign = 'center';
       dc.textBaseline = 'middle';
-      dc.font = `${Math.round(height * 0.088)}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
+      dc.font = `${Math.round(height * 0.088)}px "ZhiMangXing", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif`;
       dc.shadowColor = `rgba(248, 244, 242, ${(a * 0.70).toFixed(3)})`;
       dc.shadowBlur = 12 * s;
       dc.shadowOffsetX = 0;

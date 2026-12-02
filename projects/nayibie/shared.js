@@ -231,9 +231,14 @@ export function drawAssetShot(dc, ctx, assetKey, opts = {}) {
   return drawCoverShot(dc, ctx, src, img.width, img.height, opts);
 }
 
-export function drawClipOrAsset(dc, ctx, clipId, fallbackAssetKey, opts = {}) {
+export function getLoadedClipFrame(clipId) {
   const frame = globalThis.__MV_CLIP_FRAMES__?.[clipId];
-  if (!dc || !frame?.complete || !(frame.naturalWidth > 0)) {
+  return frame?.complete && frame.naturalWidth > 0 ? frame : null;
+}
+
+export function drawClipOrAsset(dc, ctx, clipId, fallbackAssetKey, opts = {}) {
+  const frame = getLoadedClipFrame(clipId);
+  if (!dc || !frame) {
     return drawAssetShot(dc, ctx, fallbackAssetKey, opts);
   }
   return drawCoverShot(dc, ctx, frame, frame.naturalWidth, frame.naturalHeight, opts);
@@ -831,6 +836,13 @@ function drawPoeticFlourishes2D(dc, ctx, poetic, fade, s) {
   dc.restore();
 }
 
+const paceTiming = {
+  fast:      { charStep: 0.045, charFade: 0.24 },
+  medium:    { charStep: 0.075, charFade: 0.32 },
+  slow:      { charStep: 0.110, charFade: 0.38 },
+  sustained: { charStep: 0.135, charFade: 0.42 },
+};
+
 export function drawPoeticCalligraphy(ctx, lyric) {
   const { p, t, width, height, utils } = ctx;
   const g = p.__lyricOverlay;
@@ -839,8 +851,8 @@ export function drawPoeticCalligraphy(ctx, lyric) {
   const dc = g.drawingContext;
   const poetic = lyric.poetic;
   const s = unit(ctx);
-  const fadeIn = utils.smoothstep(lyric.start, lyric.start + 0.35, t);
-  const fadeOut = 1 - utils.smoothstep(lyric.end - 0.35, lyric.end, t);
+  const fadeIn = utils.smoothstep(lyric.start, lyric.start + 0.16, t);
+  const fadeOut = 1 - utils.smoothstep(lyric.end - 0.28, lyric.end, t);
   const fade = Math.min(fadeIn, fadeOut) * 246;
   if (fade <= 1) return;
 
@@ -850,10 +862,12 @@ export function drawPoeticCalligraphy(ctx, lyric) {
   const vertical = layout === 'vertical-right' || layout === 'vertical-left';
   const split = layout === 'split-wings';
   const delay = vertical ? 0.25 : split ? 0.22 : 0.24;
+  const { charStep, charFade } = paceTiming[lyric.pace] || paceTiming.medium;
   const anchorX = width * (poetic.anchorX ?? (vertical ? (layout === 'vertical-right' ? 0.85 : 0.14) : 0.24));
   const anchorY = height * (poetic.anchorY ?? (vertical ? 0.17 : 0.24));
   const columnStep = (layout === 'vertical-left' ? 104 : -104) * s;
   const sealSize = (vertical || split ? 48 : 46) * s;
+  let lastCharStart = -Infinity;
   let sealX = anchorX;
   let sealY = anchorY;
 
@@ -864,7 +878,7 @@ export function drawPoeticCalligraphy(ctx, lyric) {
 
   (poetic.segments || []).forEach((seg, idx) => {
     const chars = [...seg.text];
-    const segStart = lyric.start + idx * delay;
+    const segStart = seg.at ?? (lyric.start + idx * delay);
     const fontSize = Math.round(baseSize * (vertical ? 0.78 : 1) * (seg.size || 1));
     const ink = hexToRgb(resolveColor(ctx, seg.color || (isDark ? 'silkWhite' : 'inkDeep')));
     const mix = seg.colorTo
@@ -878,7 +892,7 @@ export function drawPoeticCalligraphy(ctx, lyric) {
     );
 
     dc.save();
-    dc.font = `${fontSize}px "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif`;
+    dc.font = `${fontSize}px "ZhiMangXing", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif`;
     dc.shadowColor = `rgba(${halo.join(', ')}, ${utils.lerp(0.30, 0.45, lightHalo)})`;
     dc.shadowOffsetX = 0;
     dc.shadowOffsetY = (1 - lightHalo) * 1.5 * s;
@@ -903,16 +917,19 @@ export function drawPoeticCalligraphy(ctx, lyric) {
 
     let prefix = '';
     chars.forEach((ch, ci) => {
-      const charStart = segStart + ci * 0.085;
-      const charIn = utils.smoothstep(charStart, charStart + 0.38, t);
+      const charStart = Array.isArray(seg.charAts) && Number.isFinite(seg.charAts[ci])
+        ? seg.charAts[ci]
+        : segStart + ci * (seg.charStep ?? charStep);
+      lastCharStart = Math.max(lastCharStart, charStart);
+      if (!vertical) prefix += ch;
+      const charIn = utils.smoothstep(charStart, charStart + (seg.charFade ?? charFade), t);
       if (charIn === 0) return;
       let x = 0;
       let y = (1 - charIn) * 10 * s;
       if (vertical) {
         y += ci * fontSize * 1.02;
       } else {
-        // Prefix advances retain kerning, even before the last glyph appears.
-        prefix += ch;
+        // Retain the advances of all preceding glyphs, including any with a later onset.
         x = dc.measureText(prefix).width - (lineWidth + dc.measureText(ch).width) * 0.5;
       }
       dc.shadowBlur = (utils.lerp(10, 6, lightHalo) + (1 - charIn) * 4) * s;
@@ -923,10 +940,14 @@ export function drawPoeticCalligraphy(ctx, lyric) {
   });
 
   if (poetic.seal) {
-    drawCinnabarSeal2D(dc, {
-      x: sealX, y: sealY + (vertical ? 70 * s : 0),
-      size: sealSize, text: poetic.seal, alpha: fade * 0.92,
-    });
+    const sealStart = poetic.sealAt ?? ((Number.isFinite(lastCharStart) ? lastCharStart : lyric.start) + 0.12);
+    const sealIn = utils.smoothstep(sealStart, sealStart + 0.28, t);
+    if (sealIn > 0.01) {
+      drawCinnabarSeal2D(dc, {
+        x: sealX, y: sealY + (vertical ? 70 * s : 0),
+        size: sealSize, text: poetic.seal, alpha: Math.min(fade, sealIn * 246) * 0.92,
+      });
+    }
   }
   dc.restore();
 }

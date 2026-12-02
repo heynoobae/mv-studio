@@ -48,7 +48,7 @@ export function draw(ctx) {
       dc.save();
       dc.textAlign = 'center';
       dc.textBaseline = 'middle';
-      dc.font = `${Math.round(height * 0.072)}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
+      dc.font = `${Math.round(height * 0.072)}px "ZhiMangXing", "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif`;
       dc.fillStyle = `rgba(31, 45, 54, ${(a * 0.92).toFixed(3)})`;
       dc.fillText('那一别你眉轻抚', width * 0.50, height * 0.45);
 
