@@ -4,6 +4,10 @@
 > **Rule**: Always read this file first when resuming, and update it before every commit / session handoff.
 > **Workspace Isolation Rule**: NEVER read, search, or reference any other song folders (`知我/`, `三国恋/`, `我的美丽/`, `HeyKong/`, etc.). Only access shared docs, `engine/`, `projects/_template/`, `那一别你眉轻抚/`, and `projects/nayibie/`.
 
+## 2026-12-02 · 空渡孤影原画
+
+[g03《空渡孤影独望烟江》](assets/g03_empty_ferry_lone_figure.png) 已解码核验为 1664×936 无损 PNG。画面沿用 a20 的右岸斜柳和远山，天青男主独自负手望江，湿石上四片残瓣，远处一叶孤舟，左侧至中上方连续留白。按分镜表，后续制作 ch04 的 35.58–38.92s 镜头时使用此图作为 Flow 首帧。
+
 ## 2026-12-02 · 古桥回眸原画
 
 [g01《烟雨古桥闻声回眸》](assets/g01_ancient_rain_bridge_meet.png) 已落盘，已解码核验 1664×936 无损 PNG，并目视核对两人远近、闻声侧影与右上题字留白。参照 a20 的衣饰和日间色盘、a29 的粗纹纸感。下次制作 ch03 时，可按路线 3 分镜在 24.37s 重鼓处接入此图，届时核验章节预览。
