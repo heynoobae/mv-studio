@@ -14,6 +14,8 @@
 
 ## 当前交接 · 路线 3 Phase B 艺术终审封神通过（2026-12-02 · Windows）
 
+- **第二轮字体试妆待总导演选定。** [96.80 秒竖排](.previews/font_test/ch09_96.80_vertical_fonts_round2.png) 与 [105.30 秒横排](.previews/font_test/ch09_105.30_horizontal_fonts_round2.png) 均为 1280 × 720，四格依次为志莽行书、鸿雷行书简体、演示秋鸿楷和江西拙楷。浏览器报告每款均使用该字库绘制全部 7 个竖排字和 6 个横排字。复现命令为 `node projects/nayibie/.previews/font_test/render_font_test.mjs --round2`。
+  - 鸿雷行书简体 2.00 采用作者的免费商用声明；江西拙楷文件内部版本为 1.000，采用作者的免费商用声明，原作者限制公开提供字库下载。两款均在本机 fonts 目录。演示秋鸿楷随附 [SIL OFL 1.1](fonts/Slideqiuhong-OFL.txt)。[鸿雷行书作者发布页](https://mp.weixin.qq.com/s/3X9j26oaVfwaZ9GcROMPWw) · [演示字体授权发布仓](https://github.com/maoken-fonts/slidefont) · [江西拙楷作者发布页](https://mp.weixin.qq.com/s/H_jrZJIHwNCSyUncVpyXUQ)
 - **字体与歌词审定材料已就绪。** [竖排试妆](.previews/font_test/ch09_96.80_vertical_fonts.png) 与 [横排试妆](.previews/font_test/ch09_105.30_horizontal_fonts.png) 每格 1280 × 720，Bakudai 的「轻、为」回退到本机 KaiTi。[分段起音审定表](scratch_lyric_timing_audit.md) 收录 35 条目标歌词、73 个候选落点。下一步由总导演选字并复听分段，重点核对 ch08「回首」声头早于当前显示窗约 1.16 秒。
 
 - **✅ 路线 3 正式锁死 & `ch09` 11.58 秒样板间艺术终审满分通过！**：
