@@ -13,10 +13,19 @@ const ROOT = path.resolve(PROJECT, '../..');
 const FRAMES = path.join(PROJECT, 'frames_route3');
 const PREVIEWS = path.join(PROJECT, '.previews');
 const CLIPS = {
+  ch05_s2_a17_to_a18b: { file: 'clips/ch05_s2_a17_to_a18b.mp4', start: 49.18, end: 54.15, mode: 'fit' },
+  ch05_s3_a19: { file: 'clips/ch05_s3_a19.mp4', start: 53.60, end: 59.12, mode: 'trim' },
+  ch06_s2_a20c_to_a20d: { file: 'clips/ch06_s2_a20c_to_a20d.mp4', start: 60.85, end: 65.25, mode: 'fit' },
+  ch07_s1_a22_to_a22b: { file: 'clips/ch07_s1_a22_to_a22b.mp4', start: 71.13, end: 77.72, mode: 'trim' },
+  ch08_s1_a24: { file: 'clips/ch08_s1_a24.mp4', start: 83.14, end: 86.62, mode: 'trim' },
+  ch08_s2_a25: { file: 'clips/ch08_s2_a25.mp4', start: 86.20, end: 89.20, mode: 'trim' },
+  ch08_s5_a26c: { file: 'clips/ch08_s5_a26c.mp4', start: 92.14, end: 95.15, mode: 'trim' },
   ch09_s1_a24b: { file: 'clips/ch09_s1_a24b.mp4', start: 95.15, end: 98.75, mode: 'trim' },
   ch09_s2_a27_to_a27c: { file: 'clips/ch09_s2_a27_to_a27c.mp4', start: 98.30, end: 101.75, mode: 'fit' },
 };
-const PREVIEW_TIMES = [96.80, 98.52, 100.20, 102.50, 105.30];
+const PREVIEW_TIMES = [
+  48.60, 51.60, 56.50, 62.60, 75.50, 80.50, 85.00, 87.80, 93.20, 96.80, 100.20, 105.30, 108.90,
+];
 const EPSILON = 1e-8;
 const frameName = (n, digits) => 'frame_' + String(n).padStart(digits, '0') + '.png';
 
@@ -214,7 +223,7 @@ async function main() {
     for (const t of PREVIEW_TIMES) {
       if (t < start || t >= end) continue;
       const i = Math.min(total - 1, Math.round((t - start) * fps));
-      fs.copyFileSync(path.join(FRAMES, frameName(i, 6)), path.join(PREVIEWS, 'route3_ch09_' + t.toFixed(2) + '.png'));
+      fs.copyFileSync(path.join(FRAMES, frameName(i, 6)), path.join(PREVIEWS, 'route3_half_' + t.toFixed(2) + '.png'));
     }
     fs.renameSync(tempOut, out);
     console.log('Wrote ' + out + ' (' + total + ' frames, ' + ((performance.now() - started) / 1000).toFixed(2) + ' s elapsed)');
