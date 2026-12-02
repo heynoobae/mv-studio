@@ -10,3 +10,6 @@ node_modules/
 **/frames/
 **/output/
 **/assets/raw/
+projects/*/clips/
+projects/*/.clip_frames/
+projects/*/frames_route3/

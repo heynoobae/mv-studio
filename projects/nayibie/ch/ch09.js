@@ -1,53 +1,79 @@
 // Chapter 09 — 副歌四叠 · 一叶障目山重水复 (95.15s - 106.73s, S09)
-// 95.15s 隔雾渐远 → 101.78s 一叶障目赤叶虚焦特写 → 103.48s 为你山重水复层峦大远景
 export function draw(ctx) {
   const { width, height, t, utils, shared } = ctx;
   const {
-    drawStarNightBase,
-    beginArtLayer,
-    drawAssetShot,
-    drawPendingAssetCard,
-    drawEtherealParticles2D,
-    drawInkPortalOverlay2D,
-    flushArtLayer,
+    beginArtLayer, drawClipOrAsset, drawAssetShot, drawEtherealParticles2D,
+    drawMistVeilTransition2D, drawPetalSweepTransition2D, drawInkPortalOverlay2D, flushArtLayer,
   } = shared;
 
-  drawStarNightBase(ctx, { moonX: width * 0.56, moonY: height * 0.42, moonRadius: width * 0.25 });
+  ctx.p.background(shared.PALETTE.starAbyss);
   const dc = beginArtLayer(ctx);
 
-  if (t < 98.67) {
-    // 95.15 - 98.67s: 「那一别你眉轻抚」绀青夜伸手触碰飘散绯红轻纱特写（右侧 35% 干净夜空留白）
-    const n = utils.invLerp(95.15, 98.67, t);
-    const ok = drawAssetShot(dc, ctx, 'starnightHandReach', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.06, panXFrom: -0.008, panXTo: 0.008, vignette: 0.14,
+  if (t < 98.75) {
+    drawClipOrAsset(dc, ctx, 'ch09_s1_a24b', 'starnightHandReach', {
+      zoomFrom: 1, zoomTo: 1, alpha: 1,
     });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a24b', shotLabel: '星夜天青广袖伸手触碰飘散红纱' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 22, butterflies: 2, goldDust: 28, mode: 'star', seed: 904 });
-  } else if (t < 101.65) {
-    // 四帧共用一个固定机位，花瓣与金粉随原画递进。
-    const fixedShot = { zoomFrom: 1, zoomTo: 1 };
-    const ok = drawAssetShot(dc, ctx, 'starnightParting', fixedShot);
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a27', shotLabel: '红衣渐入天青月雾深处' });
-    const petalMix = utils.smoothstep(99.20, 99.54, t);
-    if (petalMix > 0) drawAssetShot(dc, ctx, 'starnightPartingPetals', { ...fixedShot, alpha: petalMix });
-  } else if (t < 103.48) {
-    const n = utils.invLerp(101.65, 103.48, t);
-    const ok = drawAssetShot(dc, ctx, 'singleLeafMist', {
-      tNorm: n, zoomFrom: 1.0, zoomTo: 1.08, vignette: 0.14,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a28', shotLabel: '宛若一叶障目 · 前景赤叶特写' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 16, mode: 'star', seed: 902 });
-  } else {
-    const n = utils.invLerp(103.48, 106.73, t);
-    const ok = drawAssetShot(dc, ctx, 'mountainsVast', {
-      tNorm: n, zoomFrom: 1.07, zoomTo: 1.0, panYFrom: 0.015, panYTo: -0.015, vignette: 0.16,
-    });
-    if (!ok) drawPendingAssetCard(dc, ctx, { theme: 'star', assetId: 'a29', shotLabel: '为你山重水复 · 壮阔云海重山孤舟' });
-    drawEtherealParticles2D(dc, ctx, { petalCount: 30, butterflies: 3, goldDust: 34, mode: 'star', seed: 917 });
+    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 8, mode: 'star', seed: 904 });
+  }
 
-    // 105.60 - 106.73s: 向 ch10 清透月白宣纸「千百度」留白空镜柔和溶亮
-    if (t > 105.60) {
-      drawInkPortalOverlay2D(dc, ctx, utils.invLerp(105.60, 106.73, t), {
+  if (t >= 98.30 && t < 101.75) {
+    const m1 = utils.smoothstep(98.30, 98.75, t);
+    drawClipOrAsset(dc, ctx, 'ch09_s2_a27_to_a27c', 'starnightParting', {
+      zoomFrom: 1, zoomTo: 1, alpha: m1,
+    });
+    if (t > 98.30 && t < 98.75) {
+      drawMistVeilTransition2D(dc, ctx, m1, { color: '#7db5c4', maxAlpha: 0.34 });
+    }
+  }
+
+  if (t >= 101.35 && t < 103.58) {
+    const m2 = utils.smoothstep(101.35, 101.75, t);
+    const n3 = utils.invLerp(101.35, 103.58, t);
+    drawAssetShot(dc, ctx, 'singleLeafMist', {
+      tNorm: n3, zoomFrom: 1.015, zoomTo: 1.022, panXFrom: 0.003, panXTo: -0.004,
+      panYFrom: -0.004, panYTo: 0.005, alpha: m2, vignette: 0.10,
+    });
+
+    // 雾心在画底轻移，椭圆上缘止于画高 68%，渐隐处仍透出纸纹。
+    dc.save();
+    dc.globalAlpha *= m2;
+    dc.save();
+    dc.translate(width * (0.44 + Math.sin(n3 * Math.PI * 0.5) * 0.12), height);
+    dc.scale(width * 0.86, height * 0.32);
+    const mist = dc.createRadialGradient(0, 0, 0, 0, 0, 1);
+    mist.addColorStop(0, 'rgba(140, 199, 198, 0.13)');
+    mist.addColorStop(0.55, 'rgba(140, 199, 198, 0.06)');
+    mist.addColorStop(1, 'rgba(140, 199, 198, 0)');
+    dc.fillStyle = mist;
+    dc.fillRect(-1, -1, 2, 1);
+    dc.restore();
+    drawEtherealParticles2D(dc, ctx, { petalCount: 0, butterflies: 0, goldDust: 8, mode: 'star', seed: 902 });
+    dc.restore();
+
+    if (t > 101.35 && t < 101.75) drawPetalSweepTransition2D(dc, ctx, m2, { seed: 928 });
+  }
+
+  if (t >= 103.15) {
+    const m3 = utils.smoothstep(103.15, 103.58, t);
+    const n4 = utils.invLerp(103.15, 106.73, t);
+    const shotOpts = {
+      tNorm: n4, zoomFrom: 1.032, zoomTo: 1.0, panYFrom: 0.008, panYTo: -0.006,
+      alpha: m3, vignette: utils.lerp(0.12, 0.02, n4), clampPanToCover: true,
+    };
+    drawAssetShot(dc, ctx, 'mountainsVast', shotOpts);
+    const dawnMix = utils.smoothstep(104.25, 105.85, t);
+    if (dawnMix > 0) drawAssetShot(dc, ctx, 'mountainsDawnMist', { ...shotOpts, alpha: m3 * dawnMix });
+
+    dc.save();
+    dc.globalAlpha *= m3 * (1 - dawnMix);
+    drawEtherealParticles2D(dc, ctx, { petalCount: 5, butterflies: 0, goldDust: 12, mode: 'star', seed: 917 });
+    dc.restore();
+
+    if (t > 103.15 && t < 103.58) {
+      drawMistVeilTransition2D(dc, ctx, m3, { color: '#cfe4e2', maxAlpha: 0.42 });
+    }
+    if (t > 105.75) {
+      drawInkPortalOverlay2D(dc, ctx, utils.invLerp(105.75, 106.73, t), {
         cx: width * 0.5, cy: height * 0.45, color: 'celadonPaper',
       });
     }

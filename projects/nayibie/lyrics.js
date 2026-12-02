@@ -601,7 +601,7 @@ export const lyrics = [
       theme: 'dark',
       anchorX: 0.85,
       anchorY: 0.17,
-      ribbon: 'right-drape',
+      ribbon: null,
       segments: [
         { text: '那一别你眉轻抚', col: 0, size: 0.96, color: 'silkWhite' },
       ],
@@ -649,10 +649,10 @@ export const lyrics = [
     poetic: {
       layout: 'split-wings',
       theme: 'dark',
-      ribbon: 'sweeping-gold',
+      ribbon: null,
       segments: [
-        { text: '为你', x: 0.20, y: 0.17, size: 0.88, color: 'starMoonHalo', rot: -0.04 },
-        { text: '山重水复', x: 0.76, y: 0.23, size: 1.18, color: 'silkWhite', rot: 0.02 },
+        { text: '为你', x: 0.20, y: 0.17, size: 0.88, color: 'starMoonHalo', colorTo: 'celadonDeep', colorStart: 104.35, colorEnd: 105.65, rot: -0.04 },
+        { text: '山重水复', x: 0.76, y: 0.23, size: 1.18, color: 'silkWhite', colorTo: 'inkDeep', colorStart: 104.35, colorEnd: 105.65, rot: 0.02 },
       ],
     },
   },

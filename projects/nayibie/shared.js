@@ -225,10 +225,22 @@ export function drawStarNightBase(ctx, opts = {}) {
 // ============================================================================
 
 export function drawAssetShot(dc, ctx, assetKey, opts = {}) {
-  const { assets, width, height, utils } = ctx;
-  const img = assets?.[assetKey];
+  const img = ctx.assets?.[assetKey];
   const src = img?.canvas || img?.elt;
-  if (!dc || !img || !img.width || !src) return false;
+  if (!dc || !img?.width || !src) return false;
+  return drawCoverShot(dc, ctx, src, img.width, img.height, opts);
+}
+
+export function drawClipOrAsset(dc, ctx, clipId, fallbackAssetKey, opts = {}) {
+  const frame = globalThis.__MV_CLIP_FRAMES__?.[clipId];
+  if (!dc || !frame?.complete || !(frame.naturalWidth > 0)) {
+    return drawAssetShot(dc, ctx, fallbackAssetKey, opts);
+  }
+  return drawCoverShot(dc, ctx, frame, frame.naturalWidth, frame.naturalHeight, opts);
+}
+
+function drawCoverShot(dc, ctx, src, sourceWidth, sourceHeight, opts) {
+  const { width, height, utils } = ctx;
 
   const {
     tNorm = ctx.progress,
@@ -249,7 +261,7 @@ export function drawAssetShot(dc, ctx, assetKey, opts = {}) {
   const panX = utils.lerp(panXFrom, panXTo, e);
   const panY = utils.lerp(panYFrom, panYTo, e);
 
-  const imgAspect = img.width / img.height;
+  const imgAspect = sourceWidth / sourceHeight;
   const canvasAspect = width / height;
   let drawW = width * zoom;
   let drawH = height * zoom;
@@ -258,8 +270,11 @@ export function drawAssetShot(dc, ctx, assetKey, opts = {}) {
 
   dc.save();
   dc.globalAlpha = Math.max(0, Math.min(1, alpha));
-  const cx = width * 0.5 + panX * width;
-  const cy = height * 0.5 + panY * height;
+  // Constrain the camera to the image bleed when a full-frame shot pulls back to 1:1.
+  const bleedX = Math.max(0, (drawW - width) * 0.5);
+  const bleedY = Math.max(0, (drawH - height) * 0.5);
+  const cx = width * 0.5 + (opts.clampPanToCover ? utils.clamp(panX * width, -bleedX, bleedX) : panX * width);
+  const cy = height * 0.5 + (opts.clampPanToCover ? utils.clamp(panY * height, -bleedY, bleedY) : panY * height);
   dc.drawImage(src, cx - drawW * 0.5, cy - drawH * 0.5, drawW, drawH);
 
   if (tintHex && tintAlpha > 0.005) {
@@ -494,6 +509,23 @@ export function drawRainOverlay2D(dc, ctx, opts = {}) {
   dc.restore();
 }
 
+function drawWatercolorPetal(dc, x, y, sz, rot, alpha) {
+  dc.save();
+  dc.translate(x, y);
+  dc.rotate(rot);
+  const pGrad = dc.createLinearGradient(0, -sz, 0, sz);
+  pGrad.addColorStop(0, `rgba(235, 98, 86, ${alpha.toFixed(3)})`);
+  pGrad.addColorStop(1, `rgba(182, 42, 44, ${(alpha * 0.72).toFixed(3)})`);
+  dc.fillStyle = pGrad;
+  dc.beginPath();
+  dc.moveTo(0, -sz);
+  dc.bezierCurveTo(sz * 0.72, -sz * 0.35, sz * 0.48, sz * 0.55, 0, sz);
+  dc.bezierCurveTo(-sz * 0.48, sz * 0.55, -sz * 0.72, -sz * 0.35, 0, -sz);
+  dc.closePath();
+  dc.fill();
+  dc.restore();
+}
+
 export function drawEtherealParticles2D(dc, ctx, opts = {}) {
   const { width, height, t, utils } = ctx;
   const s = unit(ctx);
@@ -519,20 +551,7 @@ export function drawEtherealParticles2D(dc, ctx, opts = {}) {
     const rot = t * (0.7 + rng() * 0.9) + sway;
     const alpha = 0.40 + rng() * 0.44;
 
-    dc.save();
-    dc.translate(x * width, y * height);
-    dc.rotate(rot);
-    const pGrad = dc.createLinearGradient(0, -sz, 0, sz);
-    pGrad.addColorStop(0, `rgba(235, 98, 86, ${alpha.toFixed(3)})`);
-    pGrad.addColorStop(1, `rgba(182, 42, 44, ${(alpha * 0.72).toFixed(3)})`);
-    dc.fillStyle = pGrad;
-    dc.beginPath();
-    dc.moveTo(0, -sz);
-    dc.bezierCurveTo(sz * 0.72, -sz * 0.35, sz * 0.48, sz * 0.55, 0, sz);
-    dc.bezierCurveTo(-sz * 0.48, sz * 0.55, -sz * 0.72, -sz * 0.35, 0, -sz);
-    dc.closePath();
-    dc.fill();
-    dc.restore();
+    drawWatercolorPetal(dc, x * width, y * height, sz, rot, alpha);
   }
 
   for (let i = 0; i < butterflies; i++) {
@@ -575,6 +594,62 @@ export function drawEtherealParticles2D(dc, ctx, opts = {}) {
     dc.fill();
   }
 
+  dc.restore();
+}
+
+export function drawMistVeilTransition2D(dc, ctx, progress, opts = {}) {
+  const { width, height, utils } = ctx;
+  const p = utils.clamp(progress);
+  if (p === 0 || p === 1) return;
+  const env = Math.sin(p * Math.PI);
+  const rgb = hexToRgb(resolveColor(ctx, opts.color ?? '#8cc7c6')).join(', ');
+  const maxAlpha = opts.maxAlpha ?? 0.36;
+  // Two drifting elliptical washes overlap; the transparent edges leave the shot visible.
+  const washes = [
+    [0.28 + p * 0.28, 0.41 + Math.sin(p * Math.PI) * 0.07, 0.71, 0.39, 0.56],
+    [0.78 - p * 0.30, 0.63 - p * 0.08, 0.78, 0.27, 0.44],
+  ];
+  for (const [cx, cy, rx, ry, strength] of washes) {
+    dc.save();
+    dc.translate(cx * width, cy * height);
+    dc.scale(rx * width, ry * height);
+    const wash = dc.createRadialGradient(0, 0, 0, 0, 0, 1);
+    wash.addColorStop(0, `rgba(${rgb}, ${maxAlpha * env * strength})`);
+    wash.addColorStop(0.52, `rgba(${rgb}, ${maxAlpha * env * strength * 0.55})`);
+    wash.addColorStop(1, `rgba(${rgb}, 0)`);
+    dc.fillStyle = wash;
+    dc.fillRect(-1, -1, 2, 2);
+    dc.restore();
+  }
+}
+
+export function drawPetalSweepTransition2D(dc, ctx, progress, opts = {}) {
+  if (progress <= 0 || progress >= 1) return;
+  const { width, height, utils } = ctx;
+  const s = unit(ctx);
+  const rng = utils.createRng(opts.seed || 928);
+  const env = Math.sin(progress * Math.PI);
+  const sweepX = width * utils.lerp(-0.38, 1.38, progress);
+  dc.save();
+  dc.globalAlpha *= env;
+  const veil = dc.createLinearGradient(
+    sweepX - width * 0.19, height * 0.38, sweepX + width * 0.19, height * 0.62
+  );
+  veil.addColorStop(0, 'rgba(207, 62, 56, 0)');
+  veil.addColorStop(0.5, 'rgba(207, 62, 56, 0.095)');
+  veil.addColorStop(1, 'rgba(207, 62, 56, 0)');
+  dc.fillStyle = veil;
+  dc.fillRect(0, 0, width, height);
+  for (let i = 0; i < 18; i++) {
+    const offset = rng() - 0.5;
+    const level = rng();
+    const phase = rng() * Math.PI * 2;
+    const x = sweepX + (offset * 0.44 + (0.5 - level) * 0.18) * width;
+    const y = (level - 0.09 * progress + 0.06 * Math.sin(phase + progress * 3.4)) * height;
+    const size = (5 + rng() * 14) * s;
+    const rotation = phase + progress * (1.5 + rng() * 2);
+    drawWatercolorPetal(dc, x, y, size, rotation, 0.24 + rng() * 0.40);
+  }
   dc.restore();
 }
 
@@ -771,153 +846,88 @@ export function drawPoeticCalligraphy(ctx, lyric) {
 
   const isDark = poetic.theme === 'dark';
   const baseSize = Math.round(height * 0.098);
-  const segs = poetic.segments || [];
   const layout = poetic.layout || 'diag-stair';
-  const applySoftHalo = () => {
-    if (isDark) {
-      dc.shadowColor = 'rgba(10, 20, 34, 0.30)';
-      dc.shadowBlur = 10 * s;
-      dc.shadowOffsetX = 0;
-      dc.shadowOffsetY = 1.5 * s;
-    } else {
-      dc.shadowColor = 'rgba(244, 246, 242, 0.45)';
-      dc.shadowBlur = 6 * s;
-      dc.shadowOffsetX = 0;
-      dc.shadowOffsetY = 0;
-    }
-  };
+  const vertical = layout === 'vertical-right' || layout === 'vertical-left';
+  const split = layout === 'split-wings';
+  const delay = vertical ? 0.25 : split ? 0.22 : 0.24;
+  const anchorX = width * (poetic.anchorX ?? (vertical ? (layout === 'vertical-right' ? 0.85 : 0.14) : 0.24));
+  const anchorY = height * (poetic.anchorY ?? (vertical ? 0.17 : 0.24));
+  const columnStep = (layout === 'vertical-left' ? 104 : -104) * s;
+  const sealSize = (vertical || split ? 48 : 46) * s;
+  let sealX = anchorX;
+  let sealY = anchorY;
 
   dc.save();
   drawPoeticFlourishes2D(dc, ctx, poetic, fade, s);
+  dc.textAlign = 'center';
+  dc.textBaseline = 'middle';
 
-  if (layout === 'vertical-right' || layout === 'vertical-left') {
-    const ax = width * (poetic.anchorX ?? (layout === 'vertical-right' ? 0.85 : 0.14));
-    const ay = height * (poetic.anchorY ?? 0.17);
-    const colGap = 104 * s;
-    const dir = layout === 'vertical-left' ? 1 : -1;
-    let lastColX = ax;
-    let maxBottomY = ay;
+  (poetic.segments || []).forEach((seg, idx) => {
+    const chars = [...seg.text];
+    const segStart = lyric.start + idx * delay;
+    const fontSize = Math.round(baseSize * (vertical ? 0.78 : 1) * (seg.size || 1));
+    const ink = hexToRgb(resolveColor(ctx, seg.color || (isDark ? 'silkWhite' : 'inkDeep')));
+    const mix = seg.colorTo
+      ? utils.smoothstep(seg.colorStart ?? lyric.start, seg.colorEnd ?? lyric.end, t)
+      : 0;
+    const target = seg.colorTo ? hexToRgb(resolveColor(ctx, seg.colorTo)) : ink;
+    const rgb = ink.map((v, i) => Math.round(utils.lerp(v, target[i], mix))).join(', ');
+    const lightHalo = isDark ? mix : 1;
+    const halo = [10, 20, 34].map((v, i) =>
+      Math.round(utils.lerp(v, [244, 246, 242][i], lightHalo))
+    );
 
-    segs.forEach((seg, idx) => {
-      const segIn = utils.smoothstep(lyric.start + idx * 0.25, lyric.start + idx * 0.25 + 0.35, t);
-      const a = Math.min(fade, segIn * 246) / 255;
-      if (a <= 0.01) return;
+    dc.save();
+    dc.font = `${fontSize}px "Xingkai SC", "STXingkai", "Kaiti SC", "STKaiti", "KaiTi", serif`;
+    dc.shadowColor = `rgba(${halo.join(', ')}, ${utils.lerp(0.30, 0.45, lightHalo)})`;
+    dc.shadowOffsetX = 0;
+    dc.shadowOffsetY = (1 - lightHalo) * 1.5 * s;
 
-      const [r, gr, b] = hexToRgb(resolveColor(ctx, seg.color || (isDark ? 'silkWhite' : 'inkDeep')));
-      const fontSize = Math.round(baseSize * 0.78 * (seg.size || 1));
+    let lineWidth = 0;
+    if (vertical) {
       const col = seg.col ?? idx;
-      const cx = ax + dir * col * colGap;
-      lastColX = cx;
-      const chars = [...seg.text];
-
-      dc.save();
-      dc.font = `${fontSize}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
-      dc.textAlign = 'center';
-      dc.textBaseline = 'middle';
-
-      chars.forEach((ch, ci) => {
-        const cy = ay + ci * fontSize * 1.02 + col * 38 * s + (1 - segIn) * 14 * s;
-        if (cy > maxBottomY) maxBottomY = cy;
-        applySoftHalo();
-        dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
-        dc.fillText(ch, cx, cy);
-      });
-      dc.restore();
-    });
-
-    if (poetic.seal) {
-      drawCinnabarSeal2D(dc, {
-        x: lastColX,
-        y: maxBottomY + 70 * s,
-        size: 48 * s,
-        text: poetic.seal,
-        alpha: fade * 0.92,
-      });
-    }
-  } else if (layout === 'split-wings') {
-    let lastX = width * 0.8;
-    let lastY = height * 0.56;
-    let lastW = 240 * s;
-
-    segs.forEach((seg, idx) => {
-      const segIn = utils.smoothstep(lyric.start + idx * 0.22, lyric.start + idx * 0.22 + 0.34, t);
-      const a = Math.min(fade, segIn * 246) / 255;
-      if (a <= 0.01) return;
-
-      const [r, gr, b] = hexToRgb(resolveColor(ctx, seg.color || (isDark ? 'silkWhite' : 'inkDeep')));
-      const fontSize = Math.round(baseSize * (seg.size || 1));
-      const sx = width * (seg.x ?? 0.5);
-      const sy = height * (seg.y ?? 0.4) + (1 - segIn) * 16 * s;
-
-      dc.save();
-      dc.translate(sx, sy);
+      const x = anchorX + columnStep * col;
+      const y = anchorY + col * 38 * s;
+      dc.translate(x, y);
+      sealX = x;
+      sealY = Math.max(sealY, y + (chars.length - 1) * fontSize * 1.02);
+    } else {
+      const x = split ? width * (seg.x ?? 0.5) : anchorX + width * (seg.dx || 0);
+      const y = split ? height * (seg.y ?? 0.4) : anchorY + height * (seg.dy || 0);
+      dc.translate(x, y);
       dc.rotate(seg.rot || 0);
-      dc.font = `${fontSize}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
-      dc.textAlign = 'center';
-      dc.textBaseline = 'middle';
-      lastW = dc.measureText(seg.text).width;
-      lastX = sx;
-      lastY = sy;
-
-      applySoftHalo();
-      dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
-      dc.fillText(seg.text, 0, 0);
-      dc.restore();
-    });
-
-    if (poetic.seal) {
-      drawCinnabarSeal2D(dc, {
-        x: lastX + lastW * 0.5 + 48 * s,
-        y: lastY + 4 * s,
-        size: 48 * s,
-        text: poetic.seal,
-        alpha: fade * 0.92,
-      });
+      lineWidth = dc.measureText(seg.text).width;
+      sealX = x + lineWidth * 0.5 + sealSize;
+      sealY = y + 4 * s;
     }
-  } else {
-    const ax = width * (poetic.anchorX ?? 0.24);
-    const ay = height * (poetic.anchorY ?? 0.24);
-    let lastX = ax;
-    let lastY = ay;
-    let lastW = 300 * s;
 
-    segs.forEach((seg, idx) => {
-      const segIn = utils.smoothstep(lyric.start + idx * 0.24, lyric.start + idx * 0.24 + 0.34, t);
-      const a = Math.min(fade, segIn * 246) / 255;
-      if (a <= 0.01) return;
-
-      const [r, gr, b] = hexToRgb(resolveColor(ctx, seg.color || (isDark ? 'silkWhite' : 'inkDeep')));
-      const fontSize = Math.round(baseSize * (seg.size || 1));
-      const sx = ax + width * (seg.dx || 0);
-      const sy = ay + height * (seg.dy || 0) + (1 - segIn) * 14 * s;
-
-      dc.save();
-      dc.translate(sx, sy);
-      dc.rotate(seg.rot || 0);
-      dc.font = `${fontSize}px "Xingkai SC", "STXingkai", "Kaiti SC", serif`;
-      dc.textAlign = 'center';
-      dc.textBaseline = 'middle';
-      lastW = dc.measureText(seg.text).width;
-      lastX = sx;
-      lastY = sy;
-
-      applySoftHalo();
-      dc.fillStyle = `rgba(${r}, ${gr}, ${b}, ${a.toFixed(3)})`;
-      dc.fillText(seg.text, 0, 0);
-      dc.restore();
+    let prefix = '';
+    chars.forEach((ch, ci) => {
+      const charStart = segStart + ci * 0.085;
+      const charIn = utils.smoothstep(charStart, charStart + 0.38, t);
+      if (charIn === 0) return;
+      let x = 0;
+      let y = (1 - charIn) * 10 * s;
+      if (vertical) {
+        y += ci * fontSize * 1.02;
+      } else {
+        // Prefix advances retain kerning, even before the last glyph appears.
+        prefix += ch;
+        x = dc.measureText(prefix).width - (lineWidth + dc.measureText(ch).width) * 0.5;
+      }
+      dc.shadowBlur = (utils.lerp(10, 6, lightHalo) + (1 - charIn) * 4) * s;
+      dc.fillStyle = `rgba(${rgb}, ${Math.min(fade, charIn * 246) / 255})`;
+      dc.fillText(ch, x, y);
     });
+    dc.restore();
+  });
 
-    if (poetic.seal) {
-      drawCinnabarSeal2D(dc, {
-        x: lastX + lastW * 0.5 + 46 * s,
-        y: lastY + 4 * s,
-        size: 46 * s,
-        text: poetic.seal,
-        alpha: fade * 0.92,
-      });
-    }
+  if (poetic.seal) {
+    drawCinnabarSeal2D(dc, {
+      x: sealX, y: sealY + (vertical ? 70 * s : 0),
+      size: sealSize, text: poetic.seal, alpha: fade * 0.92,
+    });
   }
-
   dc.restore();
 }
 
