@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -36,7 +36,7 @@ for (const file of jsFiles) {
 }
 
 try {
-  const cfgMod = await import(path.join(projectDir, 'config.js'));
+  const cfgMod = await import(pathToFileURL(path.join(projectDir, 'config.js')).href);
   const cfg = cfgMod.config;
   if (!cfg || !Array.isArray(cfg.chapters) || cfg.chapters.length === 0) {
     errors.push('config.js must export config.chapters with at least one chapter.');

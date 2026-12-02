@@ -1,0 +1,702 @@
+{
+  "title": "那一别你眉轻抚",
+  "artists": [
+    "C.D",
+    "Cathy月月"
+  ],
+  "audio_file": "C.D,Cathy月月 - 那一别你眉轻抚.mp3",
+  "lyric_source": "歌词.txt",
+  "unit": "seconds",
+  "duration": 210.29,
+  "measurement": {
+    "reference": "以本地原版 MP3 的播放起点为零点。48 kHz 立体声，320 kbps。封装时长 210.288 秒，去除编码首尾填充后的 PCM 时长约 210.259 秒。",
+    "method": "以原混音和两路 UVR 人声分离结果交叉测量。SenseVoice 中文 CTC 按字强制对齐，以 Vosk 词边界、Whisper 独立识别与人声频谱复核。另用 YAMNet 作无词段音色复核。对拖音另查主唱谐波。节拍来自整曲分频谱通量与自相关。",
+    "timing": "start 目标为可辨开口前约 0.05 秒。end 标记主唱收音。相邻连唱如需提前显示下句，以同一边界交接。数字保留百分之一秒。连唱、伴奏遮蔽和混响会造成数帧的边界判断差异。",
+    "singer": "按主唱声部标记。同声部叠录或尾音和声沿用主唱标签。"
+  },
+  "lyrics": [
+    {
+      "start": 11.89,
+      "end": 13.24,
+      "text": "我把回忆写成诗",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 13.24,
+      "end": 14.68,
+      "text": "来纪念我们的曾经",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 14.73,
+      "end": 16.23,
+      "text": "那些故事兜兜转转",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 16.23,
+      "end": 17.80,
+      "text": "从开始一直到如今",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 17.82,
+      "end": 19.41,
+      "text": "我也曾拼了命挽留",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 19.43,
+      "end": 20.78,
+      "text": "只是并不甘心",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 20.83,
+      "end": 22.47,
+      "text": "不想去参加你的婚礼",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 22.64,
+      "end": 23.69,
+      "text": "去做个嘉宾",
+      "singer": "male",
+      "section": "verse1a"
+    },
+    {
+      "start": 23.69,
+      "end": 25.58,
+      "text": "脑海里回荡你的声音",
+      "singer": "male",
+      "section": "verse1b"
+    },
+    {
+      "start": 25.58,
+      "end": 26.91,
+      "text": "梦里我哭湿眼睛",
+      "singer": "male",
+      "section": "verse1b"
+    },
+    {
+      "start": 27.15,
+      "end": 30.07,
+      "text": "我知道分开这个结果彼此都有原因",
+      "singer": "male",
+      "section": "verse1b"
+    },
+    {
+      "start": 30.08,
+      "end": 32.70,
+      "text": "那些逝去的光阴 有多温馨",
+      "singer": "male",
+      "section": "verse1b"
+    },
+    {
+      "start": 32.75,
+      "end": 35.05,
+      "text": "直到现在还是刻骨铭心",
+      "singer": "male",
+      "section": "verse1b"
+    },
+    {
+      "start": 35.53,
+      "end": 36.25,
+      "text": "后来",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 36.25,
+      "end": 38.88,
+      "text": "我的生活再没有你",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 38.92,
+      "end": 40.57,
+      "text": "一个人时想你",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 40.57,
+      "end": 41.92,
+      "text": "会偷偷哭泣",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 41.92,
+      "end": 43.59,
+      "text": "你的出现是我积攒",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 43.59,
+      "end": 44.73,
+      "text": "很久的运气",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 44.76,
+      "end": 46.53,
+      "text": "但这种运气算是惩罚",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 46.53,
+      "end": 47.87,
+      "text": "还算是奖励",
+      "singer": "male",
+      "section": "verse1c"
+    },
+    {
+      "start": 47.88,
+      "end": 49.38,
+      "text": "你偷走我心跳",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 49.38,
+      "end": 50.95,
+      "text": "怎能一笔勾销",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 50.95,
+      "end": 52.39,
+      "text": "你明知思念难熬",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 52.40,
+      "end": 54.02,
+      "text": "徒留我终老",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 54.06,
+      "end": 55.61,
+      "text": "你嫣然一笑",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 55.61,
+      "end": 59.07,
+      "text": "让我魂牵梦绕",
+      "singer": "male",
+      "section": "pre"
+    },
+    {
+      "start": 59.07,
+      "end": 62.55,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 62.55,
+      "end": 65.15,
+      "text": "我不入蛊谁入蛊",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 65.15,
+      "end": 71.08,
+      "text": "爱尽千帆归来余生以命相护",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 71.08,
+      "end": 74.72,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 74.94,
+      "end": 77.66,
+      "text": "一笑却胜无数",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 77.77,
+      "end": 79.46,
+      "text": "为你奋笔疾书",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 79.46,
+      "end": 83.09,
+      "text": "写我情深入骨",
+      "singer": "female",
+      "section": "chorus1a"
+    },
+    {
+      "start": 83.09,
+      "end": 86.55,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 86.55,
+      "end": 89.14,
+      "text": "我不入蛊谁入蛊",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 89.14,
+      "end": 95.10,
+      "text": "恍若隔世的梦 回首凝眸相顾",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 95.10,
+      "end": 98.67,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 98.92,
+      "end": 101.65,
+      "text": "一眼相知相熟",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 101.78,
+      "end": 103.48,
+      "text": "宛若一叶障目",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 103.48,
+      "end": 106.43,
+      "text": "为你山重水复",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 106.68,
+      "end": 111.48,
+      "text": "千百度",
+      "singer": "female",
+      "section": "chorus1b"
+    },
+    {
+      "start": 119.93,
+      "end": 121.24,
+      "text": "我把回忆写成诗",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 121.24,
+      "end": 122.73,
+      "text": "来纪念我们的曾经",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 122.76,
+      "end": 124.23,
+      "text": "那些故事兜兜转转",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 124.23,
+      "end": 125.76,
+      "text": "从开始一直到如今",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 125.79,
+      "end": 127.41,
+      "text": "我也曾拼了命挽留",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 127.43,
+      "end": 128.74,
+      "text": "只是并不甘心",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 128.80,
+      "end": 130.58,
+      "text": "不想去参加你的婚礼",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 130.63,
+      "end": 131.64,
+      "text": "去做个嘉宾",
+      "singer": "male",
+      "section": "verse2a"
+    },
+    {
+      "start": 131.69,
+      "end": 133.55,
+      "text": "脑海里回荡你的声音",
+      "singer": "male",
+      "section": "verse2b"
+    },
+    {
+      "start": 133.55,
+      "end": 134.92,
+      "text": "梦里我哭湿眼睛",
+      "singer": "male",
+      "section": "verse2b"
+    },
+    {
+      "start": 135.15,
+      "end": 138.08,
+      "text": "我知道分开这个结果彼此都有原因",
+      "singer": "male",
+      "section": "verse2b"
+    },
+    {
+      "start": 138.08,
+      "end": 140.73,
+      "text": "那些逝去的光阴 有多温馨",
+      "singer": "male",
+      "section": "verse2b"
+    },
+    {
+      "start": 140.77,
+      "end": 142.99,
+      "text": "直到现在还是刻骨铭心",
+      "singer": "male",
+      "section": "verse2b"
+    },
+    {
+      "start": 142.99,
+      "end": 146.53,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 146.53,
+      "end": 149.14,
+      "text": "我不入蛊谁入蛊",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 149.14,
+      "end": 155.06,
+      "text": "爱尽千帆归来余生以命相护",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 155.06,
+      "end": 158.76,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 158.96,
+      "end": 161.64,
+      "text": "一笑却胜无数",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 161.76,
+      "end": 163.43,
+      "text": "为你奋笔疾书",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 163.43,
+      "end": 167.08,
+      "text": "写我情深入骨",
+      "singer": "female",
+      "section": "chorus2a"
+    },
+    {
+      "start": 167.08,
+      "end": 170.53,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 170.53,
+      "end": 173.15,
+      "text": "我不入蛊谁入蛊",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 173.15,
+      "end": 179.09,
+      "text": "恍若隔世的梦 回首凝眸相顾",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 179.09,
+      "end": 182.68,
+      "text": "那一别你眉轻抚",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 182.93,
+      "end": 185.64,
+      "text": "一眼相知相熟",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 185.78,
+      "end": 187.45,
+      "text": "宛若一叶障目",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 187.45,
+      "end": 190.42,
+      "text": "为你山重水复",
+      "singer": "female",
+      "section": "chorus2b"
+    },
+    {
+      "start": 190.68,
+      "end": 195.96,
+      "text": "千百度",
+      "singer": "female",
+      "section": "chorus2b"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01",
+      "name": "前奏",
+      "start": 0.00,
+      "end": 11.89,
+      "cue": "开场至第一次男声开口前。"
+    },
+    {
+      "id": "ch02",
+      "name": "Verse 1A",
+      "start": 11.89,
+      "end": 23.69,
+      "cue": "从「我把回忆写成诗」进入第一次讲述。"
+    },
+    {
+      "id": "ch03",
+      "name": "Verse 1B + 1C",
+      "start": 23.69,
+      "end": 47.88,
+      "cue": "「脑海里回荡你的声音」起。「后来」仍由男声承接。"
+    },
+    {
+      "id": "ch04",
+      "name": "Pre-Chorus",
+      "start": 47.88,
+      "end": 59.07,
+      "cue": "在「你偷走我心跳」前进过渡段。"
+    },
+    {
+      "id": "ch05",
+      "name": "Chorus 1 上",
+      "start": 59.07,
+      "end": 83.09,
+      "cue": "在女声第一次唱「那一别」前切入，保留弱起。"
+    },
+    {
+      "id": "ch06",
+      "name": "Chorus 1 下及间奏",
+      "start": 83.09,
+      "end": 119.93,
+      "cue": "第三次「那一别」开启下半，第一遍「千百度」与之后的无词间奏归这一章。"
+    },
+    {
+      "id": "ch07",
+      "name": "Verse 2A + 2B",
+      "start": 119.93,
+      "end": 142.99,
+      "cue": "男声重唱「我把回忆写成诗」时返回主歌。"
+    },
+    {
+      "id": "ch08",
+      "name": "Chorus 2 上",
+      "start": 142.99,
+      "end": 167.08,
+      "cue": "「刻骨铭心」后直接进入末次女声副歌。"
+    },
+    {
+      "id": "ch09",
+      "name": "Chorus 2 下",
+      "start": 167.08,
+      "end": 195.96,
+      "cue": "末次副歌第三次「那一别」至「千百度」收音。"
+    },
+    {
+      "id": "ch10",
+      "name": "尾奏",
+      "start": 195.96,
+      "end": 210.29,
+      "cue": "「度」的主唱拖音收束后进入尾奏，镜头可跨过余响。"
+    }
+  ],
+  "lyric_audit": {
+    "source_nonempty_lines": 69,
+    "aligned_lines": 70,
+    "changes": [
+      {
+        "section": "pre",
+        "source": "让我魂牵梦萦",
+        "sung": "让我魂牵梦绕",
+        "evidence": "混音和分离人声的无提示识别均得到「绕」，独立识别与尾音共振峰也支持 ao 韵。原词文件保留原文。"
+      },
+      {
+        "section": "chorus2b",
+        "source": null,
+        "sung": "千百度",
+        "evidence": "末遍「为你山重水复」后能分出三个音节。两遍分离人声均独立识别到「千百度」，「度」各有一段拖腔。"
+      }
+    ],
+    "uncertain": [
+      {
+        "section": "verse1c",
+        "start": 46.53,
+        "end": 47.87,
+        "source": "还算是奖励",
+        "observation": "「罚」的元音后直接出现「算」的擦音。无提示识别与多个短切片更倾向「算是奖励」。无法可靠分离一个独立的「还」，字幕暂保留原稿。"
+      }
+    ],
+    "other": "其余各行均找到对应唱句。同音字的写法沿用原稿。",
+    "nonlexical_passages": [
+      {
+        "start": 0.00,
+        "end": 11.89,
+        "kind": "intro",
+        "observation": "前奏，无可辨唱词或独立主唱哼唱。"
+      },
+      {
+        "start": 111.48,
+        "end": 119.93,
+        "kind": "interlude",
+        "observation": "女声「度」的主线收束后，间奏保留滑音和重复旋律，约 111.75 与 117.75 秒的高音音型相隔 6.00 秒重现。两种分离模型对该音色归属不一致，无稳定的真人哼唱或新词证据。"
+      },
+      {
+        "start": 195.96,
+        "end": 210.29,
+        "kind": "outro",
+        "observation": "「度」主唱收束后仍有余响。约 195.96–199.50 秒的长音有哼唱感，分离与声音分类结果也可能对应器乐，未确认有人另唱。约 200–203 秒未检出可信的新词，约 208.25 秒后接近数字静音。"
+      }
+    ]
+  },
+  "beat": {
+    "bpm": 80.00,
+    "beat_seconds": 0.75,
+    "meter": "4/4（按听感分组）",
+    "bar_seconds": 3.00,
+    "bar_grid_offset": 0.37,
+    "subdivision_seconds": 0.375,
+    "measurement": "四频带谱通量按 5 ms 取样。自相关在 0.375、0.750、1.500、3.000 秒处成峰。0.37 + 3.00 × n 秒附近为小节强拍。"
+  },
+  "visual_accents": [
+    {
+      "time": 60.37,
+      "audio": "第一次女声副歌弱起后的第一个小节重拍。",
+      "edit": "让墨滴在「那一别」开始时落下，到这一拍才铺满画面。"
+    },
+    {
+      "time": 61.10,
+      "audio": "第一遍标题句从「你」转入「眉」，有清楚的音高衔接。",
+      "edit": "切眉眼特写，到「抚」再让手指落下。"
+    },
+    {
+      "time": 84.37,
+      "audio": "副歌第三次标题句进入小节重拍，高频打击增强。",
+      "edit": "红绸在弱起时入画，这一拍扫过全幅。"
+    },
+    {
+      "time": 120.37,
+      "audio": "第二次男声已开口，间奏后此处高频打击突然抬起。",
+      "edit": "可让男声先入，再在这拍硬切回现实。"
+    },
+    {
+      "time": 144.37,
+      "audio": "末次副歌第一小节主拍，与 60.37 秒相隔 84.00 秒。",
+      "edit": "复用第一次副歌的构图，让这次的动作或人物位置发生变化。"
+    },
+    {
+      "time": 192.47,
+      "audio": "小节拍约在 192.37 秒，「度」的字头稍后进入，再转为长音。",
+      "edit": "停止快切，留住同一镜头走完最后的拖腔。"
+    }
+  ],
+  "arrangement": [
+    {
+      "start": 0.37,
+      "end": 48.37,
+      "observation": "前 12 秒整体约 −22.6 dBFS RMS，12.37–24.37 约 −18.5，36.37–48.37 约 −12.3。鼓击和人声逐步占满听觉空间。",
+      "editing_implication": "可从环境远景逐步转向人物近景。"
+    },
+    {
+      "start": 48.37,
+      "end": 84.37,
+      "observation": "过渡段 0.8–3.5 kHz 相对前 12 秒抬升约 6.9 dB。副歌前半的 3.5–7 kHz 再较过渡段抬升约 4.6 dB。",
+      "editing_implication": "过渡段可先缩短镜头，副歌第一次重拍再打开景别。"
+    },
+    {
+      "start": 108.37,
+      "end": 120.37,
+      "observation": "与此前 12 秒相比，25–120 Hz 低频和 3.5–7 kHz 高频分别下降约 12.3 和 12.8 dB。旋律仍持续，第二遍主歌进入后低频明显恢复。",
+      "editing_implication": "先留一个停顿，再用 120.37 秒的打击起音完成场景切换。"
+    },
+    {
+      "start": 144.37,
+      "end": 168.37,
+      "observation": "这一段与第一次副歌前半相比，四个分析频带的平均电平差均不超过 0.6 dB，乐句结构也重现。",
+      "editing_implication": "适合复现同一组眉眼或告别镜头，让画面内容承担变化。"
+    },
+    {
+      "start": 192.37,
+      "end": 210.29,
+      "observation": "接下来的 6 秒，25–120 Hz 低频比此前 12 秒低约 25 dB。中高持续音保留，整体随后淡出，约 208.25 秒起接近数字静音。",
+      "editing_implication": "最后一字可留在人物面部，主唱收音再交给空镜。"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer';
 import { createStaticServer } from './serve.mjs';
 
@@ -99,7 +99,7 @@ async function renderFullVideo(opts) {
     throw new Error(`Project not found: ${opts.project}`);
   }
 
-  const configMod = await import(path.join(projectDir, 'config.js'));
+  const configMod = await import(pathToFileURL(path.join(projectDir, 'config.js')).href);
   const cfg = {
     width: 1920,
     height: 1080,
