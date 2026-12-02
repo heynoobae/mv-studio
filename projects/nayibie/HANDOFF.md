@@ -4,6 +4,10 @@
 > **Rule**: Always read this file first when resuming, and update it before every commit / session handoff.
 > **Workspace Isolation Rule**: NEVER read, search, or reference any other song folders (`知我/`, `三国恋/`, `我的美丽/`, `HeyKong/`, etc.). Only access shared docs, `engine/`, `projects/_template/`, `那一别你眉轻抚/`, and `projects/nayibie/`.
 
+## 2026-12-02 · 古桥回眸原画
+
+[g01《烟雨古桥闻声回眸》](assets/g01_ancient_rain_bridge_meet.png) 已落盘，已解码核验 1664×936 无损 PNG，并目视核对两人远近、闻声侧影与右上题字留白。参照 a20 的衣饰和日间色盘、a29 的粗纹纸感。下次制作 ch03 时，可按路线 3 分镜在 24.37s 重鼓处接入此图，届时核验章节预览。
+
 ## 当前交接 · 路线 3 Phase B 艺术终审封神通过（2026-12-02 · Windows）
 
 - **✅ 路线 3 正式锁死 & `ch09` 11.58 秒样板间艺术终审满分通过！**：
