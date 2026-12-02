@@ -14,6 +14,8 @@
 
 ## 当前交接 · 路线 3 Phase B 艺术终审封神通过（2026-12-02 · Windows）
 
+- **字体与歌词审定材料已就绪。** [竖排试妆](.previews/font_test/ch09_96.80_vertical_fonts.png) 与 [横排试妆](.previews/font_test/ch09_105.30_horizontal_fonts.png) 每格 1280 × 720，Bakudai 的「轻、为」回退到本机 KaiTi。[分段起音审定表](scratch_lyric_timing_audit.md) 收录 35 条目标歌词、73 个候选落点。下一步由总导演选字并复听分段，重点核对 ch08「回首」声头早于当前显示窗约 1.16 秒。
+
 - **✅ 路线 3 正式锁死 & `ch09` 11.58 秒样板间艺术终审满分通过！**：
   - 第九章 [带原曲样片](output/pilot_ch09_route3_720p.mp4)（`95.15–106.73s` · `1280×720 @ 24fps` · `278` 帧 · H.264 + AAC 原曲）及 5 张关键核验帧已由 Antigravity 逐帧艺术终审通过并归档至 **`156_`–`160_`**！
   - **两段 Google Flow（Veo 3.1）试水片 100% 保住冷压粗纹水彩纸颗粒、零塑胶、零闪烁**：`clips/ch09_s1_a24b.mp4`（单首帧 97 分）与 `clips/ch09_s2_a27_to_a27c.mp4`（首尾帧红衣化瓣 100 分电影级神作，均在 `.gitignore` 不入 Git）；
